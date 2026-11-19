@@ -882,3 +882,5 @@ a.bd-tag:hover { border-color: var(--accent); color: var(--accent); }
   .startup-panel { padding: 24px 18px 22px; }
   .bd-inq .bd-form-row { flex-direction: column; align-items: stretch; }
 }
+/* 항목 수가 홀수면 마지막 카드를 한 줄 전체로 — 2열 격자에 빈칸이 생기지 않게 */
+.startup-points li:last-child:nth-child(odd) { grid-column: 1 / -1; }
