@@ -804,3 +804,81 @@ a.bd-tag:hover { border-color: var(--accent); color: var(--accent); }
 }
 .bd-write-who b { color: var(--fg-strong); }
 .bd-write .bd-form { background: none; border: 0; padding: 0; }
+
+/* ---------- 개인 창업자 앱·웹 무료 제작 (홈 섹션 + /board/inquiry/, 2026-11-19) ---------- */
+.home-startup { border-top: 1px solid var(--border-soft); padding: 54px 0; }
+.startup-panel {
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: 20px; padding: 34px 34px 30px;
+}
+.startup-panel h2 { margin: 0 0 10px; }
+.startup-panel > p { color: var(--muted); max-width: 66ch; margin: 0 0 22px; font-size: 1.02rem; }
+.startup-points { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.startup-points li {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 16px 16px 14px;
+}
+.startup-points b { display: block; color: var(--fg-strong); margin-bottom: 4px; line-height: 1.4; }
+.startup-points p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.6; }
+.startup-mark {
+  flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.startup-mark.extra { background: transparent; color: var(--muted); border-color: var(--border); }
+.startup-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.startup-cta p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 52ch; }
+.startup-points.compact { margin: 18px 0 20px; }
+
+/* 문의함 */
+.bd-inq-back { margin: 0 0 6px; font-size: 14px; }
+.bd-inq-lock {
+  margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.6;
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, var(--border)); color: var(--fg);
+}
+.bd-opt { font-weight: 400; color: var(--faint); }
+.bd-req { font-weight: 400; color: var(--accent); }
+.bd-inq .bd-form-row > label { flex: 1 1 0; }
+.bd-inq-plat { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.bd-inq-plat legend { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; padding: 0; }
+.bd-form .bd-inq-plat label { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--fg); }
+.bd-inq-plat input { width: 18px; height: 18px; accent-color: var(--accent); }
+.bd-inq-plat small { color: var(--faint); font-size: 12px; }
+.bd-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.bd-inq-done {
+  padding: 22px; border-radius: 14px; margin-bottom: 26px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+.bd-inq-done p { color: var(--muted); margin: 6px 0 14px; }
+.bd-inq-admin { margin-top: 10px; border-top: 1px solid var(--border-soft); padding-top: 22px; }
+.bd-inq-admin h2 { font-size: 1.2rem; margin: 0 0 14px; }
+.bd-inq-admin h2 span { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.bd-inq-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.bd-inq-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.bd-inq-item.st-new { border-left: 4px solid var(--accent); }
+.bd-inq-item.st-done { opacity: 0.6; }
+.bd-inq-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 13px; color: var(--muted); }
+.bd-inq-meta b { color: var(--fg-strong); font-size: 15px; }
+.bd-inq-meta time { margin-left: auto; color: var(--faint); }
+.bd-inq-sample { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--faint); }
+.bd-inq-contact { margin: 8px 0 4px; font-size: 14px; }
+.bd-inq-body { margin: 0 0 10px; white-space: pre-wrap; line-height: 1.6; font-size: 14.5px; }
+.bd-inq-actions { display: flex; gap: 8px; align-items: center; }
+.bd-inq-actions select {
+  font: inherit; font-size: 14px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
+}
+.bd-inq-foot { margin-top: 30px; font-size: 13px; color: var(--faint); text-align: right; }
+.bd-link { background: none; border: 0; padding: 0; font: inherit; color: var(--faint); text-decoration: underline; cursor: pointer; }
+.bd-inq-callout {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 12px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-elev)); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .startup-points { grid-template-columns: 1fr; }
+  .startup-panel { padding: 24px 18px 22px; }
+  .bd-inq .bd-form-row { flex-direction: column; align-items: stretch; }
+}

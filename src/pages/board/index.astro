@@ -25,6 +25,12 @@ import BoardWatchdog from '../../components/BoardWatchdog.astro';
       <div class="bd-auth" id="auth"></div>
     </header>
 
+    {/* 앱·웹 창업 개발문의(2026-11-19) — 공개 게시판이 아니라 익명·운영자 전용 문의함이라 탭이 아니라 링크로 둔다 */}
+    <div class="bd-inq-callout">
+      <span>🔒 <b>앱·웹 창업 개발문의</b> — 개인 창업 앱·웹 무료 제작. 익명으로 남기고 운영자만 봅니다.</span>
+      <a class="bd-btn bd-btn-sm bd-btn-primary" href="/board/inquiry/">문의 남기기 →</a>
+    </div>
+
     {/* ⚠️탭은 서버에서 미리 그려 둔다 — JS 가 늦게 붙어도 뼈대는 보이도록.
         선택 상태(aria-current)와 `?cat=` 은 JS 가 맞춘다. */}
     <nav class="bd-tabs" id="tabs" aria-label="게시판 분류">

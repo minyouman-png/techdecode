@@ -12,6 +12,7 @@
     "board:deploy-rules": "firebase deploy --only firestore:rules --project menewsoft-board",
     "board:flow": "JAVA_HOME=/opt/homebrew/opt/openjdk@25 PATH=\"/opt/homebrew/opt/openjdk@25/bin:$PATH\" firebase emulators:exec --only auth,firestore --project menewsoft-board \"python3 tools/board-flow-test.py\"",
     "board:e2e": "JAVA_HOME=/opt/homebrew/opt/openjdk@25 PATH=\"/opt/homebrew/opt/openjdk@25/bin:$PATH\" firebase emulators:exec --only auth,firestore --project menewsoft-board \"python3 tools/board-e2e.py\"",
+    "board:inquiry-e2e": "JAVA_HOME=/opt/homebrew/opt/openjdk@25 PATH=\"/opt/homebrew/opt/openjdk@25/bin:$PATH\" firebase emulators:exec --only auth,firestore --project menewsoft-board \"python3 tools/inquiry-e2e.py\"",
     "joss:test": "python3 tools/joss-rollingdice-selftest.py"
   },
   "dependencies": {

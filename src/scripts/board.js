@@ -450,6 +450,43 @@ export async function deleteComment(postId, commentId) {
   updateDoc(doc(db, 'posts', postId), { commentCount: increment(-1) }).catch(() => {});
 }
 
+/* ─────────────── 앱·웹 창업 개발문의(익명 작성 · 운영자만 읽기) ─────────────── */
+// ⚠️★연락처가 들어오는 곳이라 posts 와 다른 컬렉션이다. 읽기는 firestore.rules 가 운영자에게만
+//   연다(여기서 운영자 판정을 해도 보호가 아니다). 로그인 없이 쓸 수 있다.
+// ⚠️칸 목록·길이 제한은 firestore.rules 의 `match /inquiries` 와 같아야 한다.
+export const INQUIRIES = collection(db, 'inquiries');
+export const INQ_PLATFORMS = [
+  { key: 'android', label: '안드로이드 앱' },
+  { key: 'web', label: '웹사이트' },
+  { key: 'ios', label: '아이폰 앱(별도 비용)' },
+];
+export const INQ_STATUS = { new: '새 문의', contacted: '연락함', done: '완료' };
+
+export function submitInquiry({ name, contact, biz, platforms, body }) {
+  return addDoc(INQUIRIES, {
+    name: (name || '').trim().slice(0, 50),
+    contact: contact.trim(),
+    biz: (biz || '').trim().slice(0, 50),
+    platforms: platforms.filter((p) => INQ_PLATFORMS.some((x) => x.key === p)),
+    body: body.trim(),
+    status: 'new',
+    createdAt: serverTimestamp(),
+  });
+}
+
+export async function listInquiries() {
+  const snap = await getDocs(query(INQUIRIES, orderBy('createdAt', 'desc'), limit(200)));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+export function setInquiryStatus(id, status) {
+  return updateDoc(doc(db, 'inquiries', id), { status });
+}
+
+export function deleteInquiry(id) {
+  return deleteDoc(doc(db, 'inquiries', id));
+}
+
 /* ─────────────────────── 닉네임 설정 창 ─────────────────────── */
 
 // ⚠️★창을 Astro 페이지가 아니라 여기서 만든다 — 목록·상세 두 페이지가 똑같이 필요한데,

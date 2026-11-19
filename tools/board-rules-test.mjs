@@ -134,6 +134,34 @@ await check('본인 글 삭제', () => assertSucceeds(deleteDoc(doc(alice, 'post
 await check('운영자는 남의 글을 지운다', () => assertSucceeds(deleteDoc(doc(admin, 'posts/p3'))));
 await check('★이메일만 같은 계정은 남의 글을 못 지운다', () => assertFails(deleteDoc(doc(fakeAdmin, 'posts/p2b'))));
 
+console.log('\n■ 앱·웹 창업 개발문의(inquiries) — 익명으로 쓰고 운영자만 읽는다');
+const inq = (over = {}) => ({
+  name: '김사장', contact: '010-0000-0000', biz: '분식집', platforms: ['android', 'web'],
+  body: '주문 앱을 만들고 싶어요', status: 'new', createdAt: serverTimestamp(), ...over,
+});
+await check('비로그인이 문의를 남긴다', () => assertSucceeds(addDoc(collection(guest, 'inquiries'), inq())));
+await check('로그인 사용자도 문의를 남긴다', () => assertSucceeds(addDoc(collection(bob, 'inquiries'), inq())));
+await check('연락처 없으면 차단', () => assertFails(addDoc(collection(guest, 'inquiries'), inq({ contact: '' }))));
+await check('본문 3000자 초과 차단', () => assertFails(addDoc(collection(guest, 'inquiries'), inq({ body: 'ㄱ'.repeat(3001) }))));
+await check('모르는 칸을 끼워 넣으면 차단', () => assertFails(addDoc(collection(guest, 'inquiries'), inq({ seed: 'x' }))));
+await check('플랫폼에 엉뚱한 값 차단', () => assertFails(addDoc(collection(guest, 'inquiries'), inq({ platforms: ['android', 'hack'] }))));
+await check('처리 상태를 미리 done 으로 못 쓴다', () => assertFails(addDoc(collection(guest, 'inquiries'), inq({ status: 'done' }))));
+await check('작성 시각을 지어내면 차단', () => assertFails(addDoc(collection(guest, 'inquiries'), inq({ createdAt: new Date(2020, 1, 1) }))));
+await env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'inquiries/q1'), { ...inq(), createdAt: new Date() });
+});
+await check('★비로그인은 문의를 못 읽는다', () => assertFails(getDoc(doc(guest, 'inquiries/q1'))));
+await check('★로그인 사용자도 문의를 못 읽는다', () => assertFails(getDoc(doc(bob, 'inquiries/q1'))));
+await check('★로그인 사용자는 문의 목록도 못 본다', () => assertFails(getDocs(collection(bob, 'inquiries'))));
+await check('★이메일만 같은 계정은 못 읽는다', () => assertFails(getDoc(doc(fakeAdmin, 'inquiries/q1'))));
+await check('운영자는 문의를 읽는다', () => assertSucceeds(getDoc(doc(admin, 'inquiries/q1'))));
+await check('운영자는 문의 목록을 본다', () => assertSucceeds(getDocs(collection(admin, 'inquiries'))));
+await check('운영자는 처리 상태를 바꾼다', () => assertSucceeds(updateDoc(doc(admin, 'inquiries/q1'), { status: 'contacted' })));
+await check('운영자도 내용은 못 고친다', () => assertFails(updateDoc(doc(admin, 'inquiries/q1'), { body: '고침' })));
+await check('남이 상태를 못 바꾼다', () => assertFails(updateDoc(doc(bob, 'inquiries/q1'), { status: 'done' })));
+await check('남이 문의를 못 지운다', () => assertFails(deleteDoc(doc(guest, 'inquiries/q1'))));
+await check('운영자는 문의를 지운다', () => assertSucceeds(deleteDoc(doc(admin, 'inquiries/q1'))));
+
 await env.cleanup();
 console.log(`\n${fail ? '⛔' : '✅'} ${pass}건 통과 / ${fail}건 실패`);
 process.exit(fail ? 1 : 0);

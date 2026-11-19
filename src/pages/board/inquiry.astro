@@ -1,0 +1,194 @@
+---
+// 앱·웹 창업 개발문의 — **익명으로 남기고 운영자만 읽는** 문의함 (2026-11-19 사장님 지시).
+//
+// ⚠️★공개 게시판(posts)과 다르다. 연락처가 들어오므로 Firestore `inquiries` 컬렉션에 따로 쌓고,
+//   읽기·처리상태·삭제는 firestore.rules 가 운영자 UID 에게만 연다. 화면에서 목록을 숨기는 것은
+//   보호가 아니다 — 보호는 규칙이 한다(tools/board-rules-test.mjs '앱·웹 창업 개발문의' 19건).
+// ⚠️쓰는 사람은 로그인하지 않는다. 운영자는 이 페이지 맨 아래 '운영자 로그인'으로 들어오면
+//   폼 아래에 받은 문의 목록이 열린다.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BoardWatchdog from '../../components/BoardWatchdog.astro';
+import { startupKo as s } from '../../i18n/home';
+---
+<BaseLayout
+  lang="ko"
+  title="앱·웹 창업 개발문의"
+  description="소규모 개인 창업자를 위한 앱·웹 무료 제작 문의. 원하는 기능을 무료로 만들어 드리고, 앱에 광고 배너를 넣어 운영합니다. 연락처를 남겨 주시면 연락드립니다. 남긴 글은 운영자만 봅니다."
+>
+  <section class="wrap bd bd-inq">
+    <p class="bd-inq-back"><a href="/board/">← 게시판</a></p>
+    <h1>앱·웹 창업 개발문의</h1>
+    <p class="bd-lead">{s.lead}</p>
+
+    <ul class="startup-points compact">
+      {s.points.map((p) => (
+        <li>
+          <span class={`startup-mark${p.mark === '별도' ? ' extra' : ''}`}>{p.mark}</span>
+          <div><b>{p.title}</b><p>{p.body}</p></div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="bd-inq-lock">
+      🔒 이 게시판은 <b>로그인 없이 익명으로</b> 남길 수 있고, 남긴 글은 <b>운영자만</b> 볼 수 있습니다.
+      다른 방문자에게는 보이지 않습니다.
+    </div>
+
+    <form class="bd-form" id="inqForm" novalidate>
+      <div class="bd-form-row">
+        <label>
+          <span>상호 또는 이름 <span class="bd-opt">(선택)</span></span>
+          <input id="name" maxlength="50" placeholder="예: 원주 ○○분식 / 홍길동" autocomplete="organization" />
+        </label>
+        <label>
+          <span>업종 <span class="bd-opt">(선택)</span></span>
+          <input id="biz" maxlength="50" placeholder="예: 카페, 공방, 학원, 온라인 판매" />
+        </label>
+      </div>
+      <label>
+        <span>연락처 <span class="bd-req">(필수)</span></span>
+        <input id="contact" maxlength="100" placeholder="전화번호 또는 이메일" autocomplete="tel" required />
+      </label>
+      <fieldset class="bd-inq-plat">
+        <legend>만들고 싶은 것 <span class="bd-opt">(여러 개 고를 수 있어요)</span></legend>
+        <label><input type="checkbox" name="plat" value="android" checked /> 안드로이드 앱 <small>무료</small></label>
+        <label><input type="checkbox" name="plat" value="web" /> 웹사이트 <small>무료</small></label>
+        <label><input type="checkbox" name="plat" value="ios" /> 아이폰 앱 <small>별도 비용</small></label>
+      </fieldset>
+      <label>
+        <span>원하는 기능 · 하고 싶은 말 <span class="bd-req">(필수)</span></span>
+        <textarea id="body" rows="8" maxlength="3000"
+          placeholder="예: 네일숍을 혼자 운영합니다. 손님이 앱에서 날짜·시간을 골라 예약하고, 예약이 들어오면 제 폰으로 알림이 오면 좋겠어요."></textarea>
+      </label>
+      {/* 사람 눈에는 안 보이는 칸 — 자동 등록 프로그램이 채우면 조용히 버린다 */}
+      <input id="website" class="bd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="bd-hint">연락처는 상담 연락에만 쓰고, 다른 곳에 공개하거나 넘기지 않습니다.</p>
+      <div class="bd-form-actions">
+        <button type="submit" class="bd-btn bd-btn-primary" id="submitBtn">문의 남기기</button>
+        <span class="bd-hint" id="formMsg" role="status"></span>
+      </div>
+    </form>
+
+    <div class="bd-inq-done" id="doneBox" hidden>
+      <strong>문의를 받았습니다. 감사합니다!</strong>
+      <p>남겨 주신 연락처로 연락드리겠습니다. 이 글은 운영자만 볼 수 있습니다.</p>
+      <button type="button" class="bd-btn bd-btn-sm" id="againBtn">다른 문의 남기기</button>
+    </div>
+
+    {/* 운영자 전용 — 규칙이 운영자에게만 읽기를 열므로, 다른 사람이 열어도 목록은 오지 않는다 */}
+    <section class="bd-inq-admin" id="adminBox" hidden>
+      <h2>받은 문의 <span id="inqCount"></span></h2>
+      <ol class="bd-inq-list" id="inqList"></ol>
+    </section>
+
+    <p class="bd-inq-foot"><span id="adminAuth"></span></p>
+  </section>
+  <BoardWatchdog />
+</BaseLayout>
+
+<script>
+  import {
+    onUser, login, logout, isAdmin, esc, when,
+    submitInquiry, listInquiries, setInquiryStatus, deleteInquiry, INQ_PLATFORMS, INQ_STATUS,
+  } from '../../scripts/board.js';
+
+  const $ = (id) => document.getElementById(id);
+  const platLabel = (k) => INQ_PLATFORMS.find((p) => p.key === k)?.label ?? k;
+
+  $('inqForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const contact = $('contact').value.trim();
+    const body = $('body').value.trim();
+    const platforms = [...document.querySelectorAll('input[name=plat]:checked')].map((i) => i.value);
+    if (contact.length < 5) { $('formMsg').textContent = '연락받으실 전화번호나 이메일을 적어 주세요.'; $('contact').focus(); return; }
+    if (body.length < 5) { $('formMsg').textContent = '원하는 기능을 조금만 적어 주세요.'; $('body').focus(); return; }
+    if ($('website').value) { showDone(); return; }   // 자동 등록 프로그램
+
+    $('submitBtn').disabled = true;
+    $('formMsg').textContent = '보내는 중…';
+    try {
+      await submitInquiry({ name: $('name').value, biz: $('biz').value, contact, platforms, body });
+      $('inqForm').reset();
+      showDone();
+      if (admin) loadAdmin();
+    } catch (err) {
+      $('formMsg').textContent = '보내지 못했습니다. 잠시 뒤 다시 시도해 주세요. (' + (err.code || err.message) + ')';
+    } finally {
+      $('submitBtn').disabled = false;
+    }
+  });
+
+  function showDone() {
+    $('formMsg').textContent = '';
+    $('inqForm').hidden = true;
+    $('doneBox').hidden = false;
+    $('doneBox').scrollIntoView({ block: 'center' });
+  }
+  $('againBtn').addEventListener('click', () => {
+    $('doneBox').hidden = true;
+    $('inqForm').hidden = false;
+  });
+
+  /* ── 운영자 ── */
+  let admin = false;
+  onUser((u) => {
+    admin = isAdmin(u);
+    if (!u) {
+      $('adminAuth').innerHTML = '<button type="button" class="bd-link" id="adminLogin">운영자 로그인</button>';
+      $('adminLogin').addEventListener('click', login);
+    } else {
+      $('adminAuth').innerHTML = (admin ? '운영자로 로그인됨 · ' : '')
+        + '<button type="button" class="bd-link" id="adminLogout">로그아웃</button>';
+      $('adminLogout').addEventListener('click', logout);
+    }
+    $('adminBox').hidden = !admin;
+    if (admin) loadAdmin();
+  });
+
+  async function loadAdmin() {
+    $('inqList').innerHTML = '<li class="bd-empty">불러오는 중…</li>';
+    try {
+      const items = await listInquiries();
+      const fresh = items.filter((q) => q.status === 'new').length;
+      $('inqCount').textContent = `${items.length}건 · 새 문의 ${fresh}건`;
+      if (!items.length) { $('inqList').innerHTML = '<li class="bd-empty">아직 받은 문의가 없습니다.</li>'; return; }
+      $('inqList').innerHTML = items.map((q) => `
+        <li class="bd-inq-item st-${esc(q.status)}" data-id="${esc(q.id)}">
+          <div class="bd-inq-meta">
+            ${q.sample ? '<span class="bd-inq-sample">예시</span>' : ''}
+            <b>${esc(q.name || '(이름 없음)')}</b>
+            ${q.biz ? `<span>${esc(q.biz)}</span>` : ''}
+            <span>${esc((q.platforms || []).map(platLabel).join(' · '))}</span>
+            <time>${when(q.createdAt)}</time>
+          </div>
+          <p class="bd-inq-contact">연락처: <b>${esc(q.contact)}</b></p>
+          <p class="bd-inq-body">${esc(q.body)}</p>
+          <div class="bd-inq-actions">
+            <select data-act="status">
+              ${Object.entries(INQ_STATUS).map(([k, v]) => `<option value="${k}"${k === q.status ? ' selected' : ''}>${v}</option>`).join('')}
+            </select>
+            <button type="button" class="bd-btn bd-btn-sm" data-act="del">삭제</button>
+          </div>
+        </li>`).join('');
+    } catch (err) {
+      $('inqList').innerHTML = `<li class="bd-empty">문의를 불러오지 못했습니다 (${esc(err.code || err.message)})</li>`;
+    }
+  }
+
+  $('inqList').addEventListener('change', async (e) => {
+    const sel = e.target.closest('select[data-act=status]');
+    if (!sel) return;
+    const li = sel.closest('li');
+    try {
+      await setInquiryStatus(li.dataset.id, sel.value);
+      li.className = `bd-inq-item st-${sel.value}`;
+    } catch (err) { alert('상태를 바꾸지 못했습니다: ' + (err.code || err.message)); }
+  });
+  $('inqList').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-act=del]');
+    if (!b) return;
+    if (!confirm('이 문의를 지울까요? 되돌릴 수 없습니다.')) return;
+    try { await deleteInquiry(b.closest('li').dataset.id); loadAdmin(); }
+    catch (err) { alert('지우지 못했습니다: ' + (err.code || err.message)); }
+  });
+</script>

@@ -18,7 +18,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { languages, SITE_NAME, type Lang } from '../i18n/ui';
 import { useTranslations, localizeUrl, blogUrl } from '../i18n/utils';
-import { homeKo, pillarsKo, kidsGameSlugs } from '../i18n/home';
+import { homeKo, pillarsKo, kidsGameSlugs, startupKo as st } from '../i18n/home';
 import { shops, shopCopy, shopUrl, shopLocation, shopCategoryText } from '../i18n/shops';
 import { gamesFor, copyFor, gameUrl, playerUrl, gamesIndexUrl, gamesUi } from '../i18n/games';
 
@@ -101,6 +101,29 @@ const jsonLd = {
       <div class="dir-actions">
         <a class="btn" href={contactUrl}>{h.ctaPrimary}</a>
         <a class="dir-ghost" href="#games">{h.ctaSecondary} ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 개인 창업자 앱·웹 무료 제작 (2026-11-19) — 조건(광고 배너·아이폰/고난이도 별도 비용)을 숨기지 않는다 -->
+  <section class="home-startup" id="startup">
+    <div class="wrap">
+      <div class="startup-panel">
+        <p class="section-label">{st.label}</p>
+        <h2>{st.title}</h2>
+        <p>{st.lead}</p>
+        <ul class="startup-points">
+          {st.points.map((p) => (
+            <li>
+              <span class={`startup-mark${p.mark === '별도' ? ' extra' : ''}`}>{p.mark}</span>
+              <div><b>{p.title}</b><p>{p.body}</p></div>
+            </li>
+          ))}
+        </ul>
+        <div class="startup-cta">
+          <a class="btn" href={st.href}>{st.cta} →</a>
+          <p>{st.ctaNote}</p>
+        </div>
       </div>
     </div>
   </section>

@@ -153,5 +153,33 @@ service cloud.firestore {
           || (signedIn() && get(/databases/$(database)/documents/posts/$(postId)).data.authorUid == request.auth.uid);
       }
     }
+
+    // ── 앱·웹 창업 개발문의(/board/inquiry/, 2026-11-19) ─────────────────────
+    //
+    // ⚠️★사장님 지시: **익명으로 쓰고, 운영자만 읽는다.** 연락처(전화·메일)가 들어오므로
+    //   게시판(posts)처럼 공개하면 안 된다 — 그래서 posts 와 다른 컬렉션으로 뗐다.
+    //   로그인 없이 쓸 수 있어야 하므로 create 에 signedIn() 이 없다. 대신 칸·길이·값을
+    //   전부 여기서 묶는다(화면 검사는 F12 로 뚫린다).
+    // ⚠️읽기(get·list)는 운영자만. 쓴 사람도 자기 문의를 다시 못 본다(익명이라 누군지 모른다).
+    // ⚠️update 는 운영자가 처리 상태(status) 한 칸만 바꾼다.
+    match /inquiries/{id} {
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'contacted', 'done'];
+      allow create: if request.resource.data.keys().hasOnly(['name', 'contact', 'biz', 'platforms', 'body', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'contact', 'biz', 'platforms', 'body', 'status', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 50
+        && request.resource.data.biz is string && request.resource.data.biz.size() <= 50
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() >= 5 && request.resource.data.contact.size() <= 100
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 5 && request.resource.data.body.size() <= 3000
+        && request.resource.data.platforms is list
+        && request.resource.data.platforms.size() <= 3
+        && request.resource.data.platforms.hasOnly(['android', 'web', 'ios'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+    }
   }
 }
