@@ -1,0 +1,426 @@
+---
+// 스마트도큐먼트 앱 소개 페이지(`/apps/smartdocument/`, `/en/apps/smartdocument/`) — 2026-12-07
+// 소개 영상 + 쇼츠 + 기능 + 사용 매뉴얼(화면 캡처) + 자주 묻는 질문 + 설치.
+// ⚠️화면 캡처는 블로그 가이드와 같은 파일(`/blog-assets/smartdocument-guide/`)을 같이 쓴다.
+// ⚠️기능 설명은 스토어 문구(~/smartdocument/store/aso/listing_*_v2.txt)와 어긋나지 않게 고친다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_NAME } from '../i18n/ui';
+
+interface Props { lang: 'ko' | 'en'; }
+const { lang } = Astro.props;
+
+const PLAY = 'https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument';
+const IMG = '/blog-assets/smartdocument-guide/';
+const VIDEO = 'rbQ54Dn5Mw4';
+const SHORTS = ['EV8iwMHNVQM', 'etnnHG55WN0', 'VmkeG2MX9AM', 'VKeP1miyuZI'];
+const PRIVACY = 'https://minyouman-png.github.io/yujalegend-privacy/smartdocument/';
+
+const ko = {
+  metaTitle: '스마트도큐먼트 — 한글 뷰어·문서뷰어·HWP 편집 앱 소개와 사용 가이드',
+  metaDesc: '카톡으로 받은 한글(HWP·HWPX)·워드·엑셀·파워포인트·PDF를 폰 하나로 찾고, 열고, 고치고, 보내는 무료 안드로이드 앱. 소개 영상과 화면으로 보는 사용 매뉴얼.',
+  kicker: '미뉴소프트가 만든 앱 · Android · 무료',
+  name: '스마트도큐먼트',
+  tagline: '폰 속 모든 문서를, 한 손에.',
+  lead: '카톡·메일·다운로드로 받은 한글 파일과 워드·엑셀·파워포인트·PDF를 한 화면에 모아, 바로 열고 고치고 보냅니다. 회원가입도, 인터넷 연결도 필요 없어요.',
+  install: 'Google Play에서 무료로 받기',
+  toGuide: '사용 가이드 보기',
+  badges: ['무료', '회원가입 없음', '인터넷 없이도', '40여 가지 형식', '한국어·English·日本語·Español'],
+  toc: [['video', '소개 영상'], ['features', '주요 기능'], ['formats', '여는 형식'], ['guide', '사용 가이드'], ['faq', '자주 묻는 질문'], ['install', '설치']],
+  videoLabel: '소개 영상',
+  videoTitle: '1분 20초로 보는 스마트도큐먼트',
+  videoBody: '실제 앱 화면을 녹화했습니다. 문서 찾기부터 한글·엑셀 편집, PDF로 보내기, AI 요약까지 한 번에 보여 드려요.',
+  shortsTitle: '짧게 하나씩 보기 (쇼츠)',
+  shortsNames: ['카톡으로 받은 한글 파일, 폰에서 열기', '초성만 쳐도 찾는 문서 검색', '긴 문서는 AI에게 요약 맡기기', '폰에서 한글·엑셀·PPT 바로 고치기'],
+  featLabel: '주요 기능',
+  featTitle: '찾고, 읽고, 고치고, 보내기까지 앱 하나로',
+  features: [
+    ['🔎', '알아서 찾고 모아 줘요', '다운로드·카카오톡·문서 폴더 등 폰 전체의 문서를 찾아 한글·워드·엑셀·파워포인트·PDF로 나눠 보여 줍니다. 받은 곳(카톡·메일 등)도 표시해요.'],
+    ['✏️', '한글 파일도 폰에서 편집', 'HWP·HWPX를 열고 글자·굵게·크기·색·표를 고칩니다. 원래 서식은 그대로 두고 고친 곳만 바꿔 저장해요.'],
+    ['📊', '워드·엑셀·파워포인트', '워드는 글자·서식·표, 엑셀은 셀·수식·정렬·필터·자동 합계, 파워포인트는 글자·도형·슬라이드 순서와 전체 화면 발표까지.'],
+    ['ㅅ', '초성·본문까지 검색', '‘ㅅㅇㄱㅎ’만 쳐도 ‘사업계획서’를 찾고, 파일 이름뿐 아니라 문서 속 내용(PDF 포함)까지 찾아요.'],
+    ['📤', '받는 사람에 맞게 보내기', '원본 그대로, PDF로 바꿔서, 여러 개는 압축(ZIP)으로. 자주 쓰는 앱 6개는 맨 위에 고정됩니다.'],
+    ['🤖', 'AI에게 분석 맡기기', '요약·핵심 정리·표 분석·검토·쉽게 설명을 골라 Gemini·ChatGPT·Claude 앱으로 넘겨요. AI 앱이 못 받는 한글 파일은 PDF로 바꿔서 보냅니다.'],
+    ['🔐', '비밀번호 문서 열기', '카드·급여 명세서 PDF, 비밀번호 걸린 한글·워드·엑셀·파워포인트를 비밀번호를 넣어 보기 전용으로 엽니다.'],
+    ['🛡️', '원본은 안전하게', '저장할 때마다 이전 판을 폰 안에 보관해 언제든 되돌릴 수 있어요. 문서는 서버로 보내지 않고 폰 안에서만 처리합니다.'],
+  ],
+  forTitle: '이런 분께 맞아요',
+  forList: [
+    '학교 가정통신문·알림장 한글 파일을 폰으로 확인하는 학부모',
+    '공문·견적서·엑셀 파일을 이동 중에 열어 보고 고쳐야 하는 직장인',
+    '과제·발표 자료(워드·PPT)를 폰으로 보는 학생',
+    '무거운 오피스 앱 대신 가벼운 무료 문서뷰어를 찾는 분',
+  ],
+  fmtLabel: '여는 형식',
+  fmtTitle: '40여 가지 문서 형식을 엽니다',
+  formats: [
+    ['한글', 'HWP, HWPX, HWT·HWTX(서식), HML, HWP 3.0(한글 97 이전)'],
+    ['워드', 'DOCX, DOC, DOTX·DOCM, RTF, ODT, Pages'],
+    ['엑셀', 'XLSX, XLS, XLSB, XLSM·XLTX, CSV·TSV, ODS, 한셀(.cell), Numbers'],
+    ['파워포인트', 'PPTX, PPT, PPSX·POTX, ODP, 한쇼(.show), Keynote'],
+    ['기타', 'PDF, XPS, EPUB(전자책), TXT·MD'],
+  ],
+  fmtKind: '종류', fmtExt: '여는 형식',
+  guideLabel: '사용 가이드',
+  guideTitle: '화면으로 보는 사용 매뉴얼',
+  guideLead: '처음 설치부터 AI 분석까지, 실제 앱 화면을 따라가며 설명합니다.',
+  steps: [
+    { id: 'g1', title: '설치하고 처음 설정하기', imgs: [['0_setup.jpg', '처음 설정 화면: 문서를 어디서 찾을까요? 추천 폰 전체에서 찾기와 허용하러 가기 단추']],
+      body: ['Google Play에서 ‘스마트도큐먼트’ 또는 ‘한글 뷰어’로 검색해 설치합니다.', '처음 켜면 <b>‘문서를 어디서 찾을까요?’</b>를 한 번만 묻습니다. <b>폰 전체에서 찾기</b>(추천)를 누르고, 다음 화면에서 ‘권한 허용’을 켠 뒤 뒤로 가면 바로 문서를 모아 옵니다.', '특정 폴더만 골라도 됩니다. 다만 안드로이드는 Download 폴더 자체를 고르지 못하게 막아 두어, 다운로드한 문서까지 보려면 ‘폰 전체에서 찾기’가 편해요.'] },
+    { id: 'g2', title: '홈 화면에서 문서 찾기', imgs: [['1_home.jpg', '홈 화면: 위에 검색창, 아래에 전체·한글·워드·엑셀·파워포인트·PDF·최근·즐겨찾기 버튼과 문서 수']],
+      body: ['<b>전체·한글·워드·엑셀·파워포인트·PDF</b> 버튼을 누르면 그 종류 문서가 한 번에 나옵니다. 최근·즐겨찾기도 버튼 하나로 열어요.', '검색창은 파일 이름뿐 아니라 <b>본문 내용과 초성(ㅅㅇㄱㅎ)</b>까지 찾습니다.', '<b>정렬</b> 단추로 수정일·이름·크기·종류·<b>받은 곳(카카오톡·다운로드 등)</b>별로 보고, 기간·크기로 거를 수 있어요.', '문서 줄 끝 <b>⋮</b>를 누르면 편집·공유·이름 바꾸기·삭제 메뉴가 나옵니다. 홈의 <b>+</b>로 새 문서도 만들어요.'] },
+    { id: 'g3', title: '워드·한글 문서 읽고 고치기', imgs: [['2_word.jpg', '워드 문서 읽기 화면: 사업계획서의 제목, 굵은 글씨, 글머리 목록, 표']],
+      body: ['문서를 누르면 읽기 화면이 열리고, 오른쪽 위 <b>편집</b>을 누르면 고칠 수 있습니다.', '오타를 고쳐도 굵은 글씨·색 같은 서식이 그대로 남도록 <b>바뀐 부분만</b> 고쳐 저장해요.', '실행 취소·다시 실행, 찾기·바꾸기, 다른 이름으로 저장을 쓸 수 있습니다.'] },
+    { id: 'g4', title: '엑셀 고치기', imgs: [['3_excel.jpg', '엑셀 편집 화면: 셀 주소와 수식 입력줄, 표, 아래쪽 정렬·필터·자동 합계·행 추가 도구']],
+      body: ['셀을 눌러 값을 바꾸고, 수식 입력줄에서 SUM·AVERAGE·IF 같은 수식을 넣으면 바로 계산됩니다.', '아래 도구 줄에서 <b>정렬·필터·자동 합계·행/열 추가·삭제</b>를 합니다. 맨 아래 합계 줄은 정렬할 때 자리를 지켜요.'] },
+    { id: 'g5', title: '파워포인트 고치고 발표하기', imgs: [['4_ppt.jpg', '파워포인트 편집 화면: 슬라이드 미리보기와 텍스트 상자 편집칸, 슬라이드 이동·복제·삭제 단추']],
+      body: ['슬라이드마다 글자를 고치고, 순서 바꾸기·복제·삭제를 합니다.', '폰을 가로로 돌리면 <b>전체 화면 발표</b>로 슬라이드를 넘길 수 있어요.'] },
+    { id: 'g6', title: '보내기: 원본·PDF·압축', imgs: [['5_share.jpg', '공유 시트: 원본·PDF로·압축(ZIP) 선택 버튼과 자주 쓰는 앱 즐겨찾기']],
+      body: ['공유 단추를 누르면 <b>원본 / PDF로 / 압축(ZIP)</b>을 고릅니다.', '상대방 폰에 한글이나 오피스 앱이 없을 것 같으면 <b>PDF로</b> 보내세요.', '카카오톡·메일·드라이브 등 자주 쓰는 앱 6개는 즐겨찾기로 맨 위에 고정됩니다.'] },
+    { id: 'g7', title: 'AI에게 분석 맡기기', imgs: [['more.jpg', '더 보기 메뉴 맨 위의 AI에게 분석 맡기기'], ['aisheet.jpg', 'AI 앱과 맡길 일 고르기: 요약·핵심 정리·표 분석·검토·쉽게 설명'], ['guide.jpg', '보내기 전 안내 창'], ['gem_result.jpg', 'Gemini가 첨부 문서를 요약한 결과']],
+      caps: ['① 더 보기 → AI에게 분석 맡기기', '② AI 앱과 맡길 일 고르기', '③ 보내기 전 안내(한 번만)', '④ AI가 요약한 결과'],
+      body: ['문서를 열고 <b>더 보기 → AI에게 분석 맡기기</b>를 누릅니다.', '폰에 깔린 AI 앱(Gemini·ChatGPT·Claude 등)과 맡길 일(<b>요약 / 핵심 정리·할 일 / 표·숫자 분석 / 검토·교정 / 쉽게 설명</b>)을 고르면 AI 앱이 열리고 문서가 첨부됩니다.', 'AI 앱이 직접 못 받는 한글·파워포인트는 PDF로, 한셀·Numbers는 엑셀(XLSX)로 <b>자동으로 바꿔서</b> 넘겨요.', '<b>팁</b>: Gemini·Claude는 요청 문구를 자동으로 넣어 주지 않습니다. 문구가 미리 복사돼 있으니 입력창을 길게 눌러 ‘붙여넣기’ 하세요. ChatGPT는 자동으로 채워집니다.'] },
+    { id: 'g8', title: '비밀번호 걸린 문서 열기', imgs: [['password.jpg', '비밀번호가 걸린 PDF를 열 때 뜨는 비밀번호 입력 창']],
+      body: ['카드·급여 명세서 같은 PDF, 한글(HWP·HWPX·HWP 3.0), 워드·엑셀·파워포인트에 걸린 비밀번호를 넣으면 <b>보기 전용</b>으로 열립니다.', '원래 파일의 비밀번호는 그대로 둡니다. 비밀번호 없는 사본이 필요하면 <b>더 보기 → 다른 이름으로 저장</b>을 쓰세요.'] },
+    { id: 'g9', title: '설정', imgs: [['6_settings.jpg', '설정 화면: 언어, 문서 찾기, 사용 방법, 문서를 누르면']],
+      body: ['<b>문서를 누르면</b>: 물어보기 / 바로 보기 / 바로 편집 중에서 고릅니다.', '<b>이전 버전 보관</b>: 저장할 때마다 이전 내용을 보관해 ‘정보·버전 기록’에서 되돌립니다(5~50개).', '<b>본문 내용 검색</b>, <b>숨김 파일</b>, <b>지금 다시 찾기</b>, 언어 바꾸기, 처음 안내(사용 방법) 다시 보기도 여기에 있어요.'] },
+  ],
+  faqLabel: '자주 묻는 질문',
+  faq: [
+    ['카톡으로 받은 문서가 목록에 안 보여요.', '최근 안드로이드는 카카오톡 전용 폴더를 다른 앱이 읽지 못하게 막습니다. 카톡에서 문서를 연 뒤 <b>‘다른 앱으로 열기 → 스마트도큐먼트’</b>를 고르면 사본이 보관되어 다음부터 목록에 나옵니다.'],
+    ['문서가 밖으로 나가나요?', '읽기·고치기·검색은 모두 폰 안에서만 처리합니다. 문서가 밖으로 나가는 건 직접 공유하거나 ‘AI에게 분석 맡기기’로 AI 앱에 보낼 때뿐이에요.'],
+    ['‘모든 파일 접근’ 권한은 왜 필요한가요?', '폰 안의 문서를 찾아 보여 주는 데만 씁니다. 원하지 않으면 폴더만 골라서 쓸 수도 있어요.'],
+    ['정말 무료인가요?', '네, 무료입니다. 화면 아래에 배너 광고가 나올 수 있고, 설정에서 한 번 결제로 광고를 없앨 수 있어요.'],
+    ['안 열리는 문서도 있나요?', '작성자가 보호해 둔 배포용 한글 문서는 볼 수만 있고 고치거나 AI로 보낼 수 없습니다. 옛 워드(.doc)나 Apple 문서에 걸린 암호는 아직 열지 못해요. 안 열리거나 깨지는 문서가 있으면 아래 문의로 알려 주세요.'],
+    ['아이폰에서도 쓸 수 있나요?', '지금은 안드로이드 전용입니다.'],
+  ],
+  endTitle: '지금 무료로 받아 보세요',
+  endBody: 'Play 스토어에서 ‘스마트도큐먼트’나 ‘한글 뷰어’로 검색해도 됩니다. 써 보시고 별점과 한 줄 평을 남겨 주시면 큰 힘이 됩니다.',
+  more: [['/blog/smartdocument-guide-2026/', '글로 읽는 자세한 사용 가이드'], ['/contact/', '안 열리는 문서·기능 제안 문의'], [PRIVACY, '개인정보처리방침']],
+  ytLabel: '유튜브에서 보기',
+  trademark: '‘한글’, ‘HWP’는 한글과컴퓨터의, Word·Excel·PowerPoint는 Microsoft의 상표이며 스마트도큐먼트는 이 회사들과 관계가 없습니다.',
+};
+
+const en: typeof ko = {
+  metaTitle: 'SmartDocument — Document Reader & Editor for Android: Intro Video and User Guide',
+  metaDesc: 'A free Android app that finds, opens, edits and sends Word, Excel, PowerPoint, PDF and HWP files from one screen. Watch the intro video and follow the illustrated user guide.',
+  kicker: 'An app by MeNewSoft · Android · Free',
+  name: 'SmartDocument',
+  tagline: 'Every document on your phone, in one hand.',
+  lead: 'Files from chat apps, email and downloads — Word, Excel, PowerPoint, PDF and HWP — gathered on one screen so you can open, edit and send them in seconds. No sign-up, no internet connection needed.',
+  install: 'Get it free on Google Play',
+  toGuide: 'Read the guide',
+  badges: ['Free', 'No sign-up', 'Works offline', '40+ file types', 'English · 한국어 · 日本語 · Español'],
+  toc: [['video', 'Intro video'], ['features', 'Features'], ['formats', 'File types'], ['guide', 'User guide'], ['faq', 'FAQ'], ['install', 'Install']],
+  videoLabel: 'Intro video',
+  videoTitle: 'SmartDocument in 80 seconds',
+  videoBody: 'Recorded from the real app: finding documents, editing HWP and Excel files, sending as PDF and asking AI for a summary. (Narration in Korean.)',
+  shortsTitle: 'Short clips',
+  shortsNames: ['Open HWP files from chat apps', 'Find documents by what’s inside', 'Let AI summarize long documents', 'Edit HWP, Excel and PPT on your phone'],
+  featLabel: 'Features',
+  featTitle: 'Find, read, edit and send — all in one app',
+  features: [
+    ['🔎', 'Finds and sorts for you', 'Scans Downloads, messenger and document folders across the phone and groups files into Word, Excel, PowerPoint, PDF and HWP. Shows where each file came from.'],
+    ['✏️', 'Edit HWP, too', 'Open Korean HWP/HWPX files and change text, bold, size, colour and tables. Only what you changed is rewritten; the original formatting stays.'],
+    ['📊', 'Word, Excel, PowerPoint', 'Word: text, styles, tables. Excel: cells, formulas, sort, filter, AutoSum. PowerPoint: text, shapes, slide order and full-screen presenting.'],
+    ['🔍', 'Search inside documents', 'Find files not only by name but by the text inside them, PDFs included. Sort and filter by date, name, size, type and source.'],
+    ['📤', 'Send the right format', 'As the original, converted to PDF, or several files zipped. Your six favourite share targets stay pinned on top.'],
+    ['🤖', 'Ask AI to analyze', 'Pick summary, key points, table analysis, review or plain-language explanation and hand the file to Gemini, ChatGPT or Claude. Formats AI apps can’t read are converted first.'],
+    ['🔐', 'Open password-protected files', 'Enter the password to open protected PDFs, HWP, Word, Excel and PowerPoint files in read-only mode.'],
+    ['🛡️', 'Your originals stay safe', 'Every save keeps the previous version on the phone so you can roll back. Documents are processed on the phone, never sent to our servers.'],
+  ],
+  forTitle: 'Made for',
+  forList: [
+    'People who receive documents in chat apps and lose track of them',
+    'Workers who need to open and fix a quote or spreadsheet on the go',
+    'Students reading assignments and slides on their phone',
+    'Anyone who wants a light, free document reader instead of a heavy office suite',
+  ],
+  fmtLabel: 'File types',
+  fmtTitle: 'Opens 40+ document formats',
+  formats: [
+    ['Word', 'DOCX, DOC, DOTX·DOCM, RTF, ODT, Pages'],
+    ['Excel', 'XLSX, XLS, XLSB, XLSM·XLTX, CSV·TSV, ODS, Hancell (.cell), Numbers'],
+    ['PowerPoint', 'PPTX, PPT, PPSX·POTX, ODP, Hanshow (.show), Keynote'],
+    ['HWP (Korean)', 'HWP, HWPX, HWT·HWTX, HML, HWP 3.0'],
+    ['Other', 'PDF, XPS, EPUB, TXT·MD'],
+  ],
+  fmtKind: 'Type', fmtExt: 'Formats',
+  guideLabel: 'User guide',
+  guideTitle: 'Step-by-step manual',
+  guideLead: 'From first launch to AI analysis, following the real app screens. (Screenshots show the Korean interface; the app also runs in English, Japanese and Spanish.)',
+  steps: [
+    { id: 'g1', title: 'Install and first setup', imgs: [['0_setup.jpg', 'First-run setup: where should we look for documents, with Search the whole phone recommended']],
+      body: ['Search for “SmartDocument” on Google Play and install it.', 'On first launch the app asks once <b>where to look for documents</b>. Tap <b>Search the whole phone</b> (recommended), turn on the permission on the next screen and go back — your documents appear right away.', 'You can also pick specific folders. Android does not let apps pick the Download folder itself, so “Search the whole phone” is easier if you want downloaded files too.'] },
+    { id: 'g2', title: 'Find documents from the home screen', imgs: [['1_home.jpg', 'Home screen with search bar and buttons for All, HWP, Word, Excel, PowerPoint, PDF, Recent and Favourites']],
+      body: ['Tap <b>All, Word, Excel, PowerPoint, PDF</b> or <b>HWP</b> to see every document of that type. Recent and Favourites are one tap away.', 'The search bar looks at <b>file names and the text inside documents</b>.', 'Use <b>Sort</b> to order by date, name, size, type or <b>source</b> (messenger, Downloads…), and filter by period or size.', 'Tap <b>⋮</b> at the end of a row for edit, share, rename and delete. Tap <b>+</b> on the home screen to create a new document.'] },
+    { id: 'g3', title: 'Read and edit Word / HWP documents', imgs: [['2_word.jpg', 'Word document reading view with headings, bold text, bullet list and table']],
+      body: ['Tap a document to read it; tap <b>Edit</b> at the top right to change it.', 'Only the parts you changed are rewritten, so bold, colours and other formatting stay as they were.', 'Undo/redo, find & replace and Save as are all there.'] },
+    { id: 'g4', title: 'Edit Excel sheets', imgs: [['3_excel.jpg', 'Excel editing view with cell address, formula bar, table and toolbar for sort, filter, AutoSum and add row']],
+      body: ['Tap a cell to change its value; formulas such as SUM, AVERAGE and IF are calculated immediately.', 'The bottom toolbar does <b>sort, filter, AutoSum and add/delete rows and columns</b>. Total rows at the bottom stay in place when you sort.'] },
+    { id: 'g5', title: 'Edit and present PowerPoint', imgs: [['4_ppt.jpg', 'PowerPoint editing view with slide preview, text box editor and move, duplicate, delete buttons']],
+      body: ['Edit the text on each slide and reorder, duplicate or delete slides.', 'Turn the phone sideways to <b>present full screen</b>.'] },
+    { id: 'g6', title: 'Send: original, PDF or ZIP', imgs: [['5_share.jpg', 'Share sheet with Original, As PDF and ZIP options and pinned favourite apps']],
+      body: ['Tap Share and choose <b>Original / As PDF / ZIP</b>.', 'If the recipient may not have an office app, send it <b>as PDF</b>.', 'Your six most-used apps stay pinned at the top.'] },
+    { id: 'g7', title: 'Ask AI to analyze a document', imgs: [['more.jpg', 'More menu with Ask AI to analyze at the top'], ['aisheet.jpg', 'Choose an AI app and a task'], ['guide.jpg', 'Notice shown before sending'], ['gem_result.jpg', 'Gemini summarizing the attached document']],
+      caps: ['① More → Ask AI to analyze', '② Choose the AI app and task', '③ One-time notice', '④ The AI’s summary'],
+      body: ['Open a document and tap <b>More → Ask AI to analyze</b>.', 'Choose an installed AI app (Gemini, ChatGPT, Claude…) and a task — <b>summary, key points & to-dos, table & number analysis, review & proofreading, explain simply</b>. The AI app opens with the file attached.', 'Files AI apps can’t read are <b>converted automatically</b>: HWP and PowerPoint to PDF, Hancell and Numbers to XLSX.', '<b>Tip</b>: Gemini and Claude don’t fill in the request text automatically. It’s already copied for you — long-press the input box and paste. ChatGPT fills it in by itself.'] },
+    { id: 'g8', title: 'Open password-protected files', imgs: [['password.jpg', 'Password prompt shown when opening a protected PDF']],
+      body: ['Enter the password for protected PDFs (bank or payslip statements), HWP, Word, Excel or PowerPoint files and they open <b>read-only</b>.', 'The original file keeps its password. Need an unprotected copy? Use <b>More → Save as</b>.'] },
+    { id: 'g9', title: 'Settings', imgs: [['6_settings.jpg', 'Settings screen: language, document search, how to use, tap action']],
+      body: ['<b>When I tap a document</b>: ask / open to read / open to edit.', '<b>Keep previous versions</b>: each save keeps the old content so you can restore it from Info & version history (5–50 versions).', '<b>Search document text</b>, <b>hidden files</b>, <b>scan again now</b>, language and the intro tour are here too.'] },
+  ],
+  faqLabel: 'FAQ',
+  faq: [
+    ['A file I got in a messenger isn’t in the list.', 'Recent Android versions block other apps from reading some messengers’ private folders. Open the file in the messenger, choose <b>Share / Open with → SmartDocument</b>, and a copy is kept so it shows up from then on.'],
+    ['Do my documents leave the phone?', 'Reading, editing and searching all happen on the phone. A document only leaves when you share it yourself or send it to an AI app with “Ask AI to analyze”.'],
+    ['Why does it ask for “All files access”?', 'Only to find and list the documents on your phone. If you prefer, you can pick folders instead.'],
+    ['Is it really free?', 'Yes. A banner ad may appear at the bottom; a one-time purchase in Settings removes ads.'],
+    ['Are there files it can’t open?', 'Distribution-protected HWP files can be viewed but not edited or sent to AI. Passwords on old Word (.doc) and Apple documents aren’t supported yet. If something won’t open or looks broken, please tell us.'],
+    ['Is there an iPhone version?', 'Not yet — SmartDocument is Android only for now.'],
+  ],
+  endTitle: 'Get it free today',
+  endBody: 'You can also search “SmartDocument” on Google Play. If it helps you, a rating and a short review make a big difference.',
+  more: [['/en/blog/smartdocument-guide-2026/', 'Full written guide'], ['/en/contact/', 'Report a file or suggest a feature'], [PRIVACY, 'Privacy policy']],
+  ytLabel: 'Watch on YouTube',
+  trademark: 'Word, Excel and PowerPoint are trademarks of Microsoft; “Hangul” and “HWP” are trademarks of Hancom. SmartDocument is not affiliated with these companies.',
+};
+
+const c = lang === 'ko' ? ko : en;
+const alternates = { ko: '/apps/smartdocument/', en: '/en/apps/smartdocument/' };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: lang === 'ko' ? '스마트도큐먼트 (SmartDocument)' : 'SmartDocument',
+  operatingSystem: 'Android',
+  applicationCategory: 'BusinessApplication',
+  description: c.metaDesc,
+  image: 'https://menewsoft.com/apps/smartdocument/icon.png',
+  installUrl: PLAY,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: 'https://menewsoft.com/' },
+  video: { '@type': 'VideoObject', name: c.videoTitle, description: c.videoBody, thumbnailUrl: `https://i.ytimg.com/vi/${VIDEO}/hqdefault.jpg`, embedUrl: `https://www.youtube.com/embed/${VIDEO}`, uploadDate: '2026-12-07' },
+};
+---
+<BaseLayout lang={lang} titleFull={c.metaTitle} description={c.metaDesc} alternates={alternates} image="/apps/smartdocument/og.jpg" jsonLd={jsonLd}>
+  <div class="sd">
+    <section class="sd-hero">
+      <div class="wrap sd-hero-in">
+        <div class="sd-hero-text">
+          <p class="kicker">{c.kicker}</p>
+          <div class="sd-title"><img src="/apps/smartdocument/icon.png" width="72" height="72" alt="" /><h1>{c.name}</h1></div>
+          <p class="sd-tag">{c.tagline}</p>
+          <p class="sd-lead">{c.lead}</p>
+          <div class="sd-actions">
+            <a class="btn sd-play" href={PLAY} target="_blank" rel="noopener">▶ {c.install}</a>
+            <a class="dir-ghost" href="#guide">{c.toGuide} ↓</a>
+          </div>
+          <ul class="sd-badges">{c.badges.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      </div>
+      <nav class="wrap sd-toc">{c.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    </section>
+
+    <section id="video" class="sd-sec">
+      <div class="wrap">
+        <p class="section-label">{c.videoLabel}</p>
+        <h2>{c.videoTitle}</h2>
+        <p class="sd-muted">{c.videoBody}</p>
+        <div class="sd-video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${VIDEO}?rel=0`} title={c.videoTitle} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <h3 class="sd-h3">{c.shortsTitle}</h3>
+        <div class="sd-shorts">
+          {SHORTS.map((id, i) => (
+            <figure>
+              <button type="button" class="sd-short" data-yt={id} aria-label={c.shortsNames[i]}>
+                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+                <span class="sd-playbtn" aria-hidden="true">▶</span>
+              </button>
+              <figcaption>{c.shortsNames[i]}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="sd-small"><a href={`https://www.youtube.com/watch?v=${VIDEO}`} target="_blank" rel="noopener">{c.ytLabel} ↗</a></p>
+      </div>
+    </section>
+
+    <section id="features" class="sd-sec sd-alt">
+      <div class="wrap">
+        <p class="section-label">{c.featLabel}</p>
+        <h2>{c.featTitle}</h2>
+        <div class="sd-feats">
+          {c.features.map(([icon, t, b]) => (
+            <div class="sd-feat"><span class="sd-ico">{icon}</span><b>{t}</b><p>{b}</p></div>
+          ))}
+        </div>
+        <div class="sd-for">
+          <b>{c.forTitle}</b>
+          <ul>{c.forList.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats" class="sd-sec">
+      <div class="wrap">
+        <p class="section-label">{c.fmtLabel}</p>
+        <h2>{c.fmtTitle}</h2>
+        <table class="sd-table">
+          <thead><tr><th>{c.fmtKind}</th><th>{c.fmtExt}</th></tr></thead>
+          <tbody>{c.formats.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="guide" class="sd-sec sd-alt">
+      <div class="wrap">
+        <p class="section-label">{c.guideLabel}</p>
+        <h2>{c.guideTitle}</h2>
+        <p class="sd-muted">{c.guideLead}</p>
+        <ol class="sd-steps-toc">{c.steps.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+        {c.steps.map((s, i) => (
+          <article class={`sd-step${s.imgs.length > 1 ? ' multi' : ''}`} id={s.id}>
+            <div class="sd-step-text">
+              <span class="sd-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <ul>{s.body.map((p) => <li set:html={p} />)}</ul>
+            </div>
+            <div class="sd-step-imgs">
+              {s.imgs.map(([f, alt], j) => (
+                <figure>
+                  <img src={IMG + f} alt={alt} loading="lazy" />
+                  {s.caps && <figcaption>{s.caps[j]}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="faq" class="sd-sec">
+      <div class="wrap sd-narrow">
+        <p class="section-label">{c.faqLabel}</p>
+        {c.faq.map(([q, a]) => (
+          <details class="sd-faq"><summary>{q}</summary><p set:html={a} /></details>
+        ))}
+      </div>
+    </section>
+
+    <section id="install" class="sd-sec sd-end">
+      <div class="wrap sd-narrow">
+        <img src="/apps/smartdocument/icon.png" width="64" height="64" alt="" />
+        <h2>{c.endTitle}</h2>
+        <p class="sd-muted">{c.endBody}</p>
+        <a class="btn sd-play" href={PLAY} target="_blank" rel="noopener">▶ {c.install}</a>
+        <ul class="sd-more">{c.more.map(([h, t]) => <li><a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel={h.startsWith('http') ? 'noopener' : undefined}>{t} →</a></li>)}</ul>
+        <p class="sd-tm">{c.trademark}</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // 쇼츠는 썸네일만 먼저 보여 주고, 누르면 그 자리에서 재생한다(아이프레임 4개를 한꺼번에 띄우지 않으려고).
+  document.querySelectorAll<HTMLButtonElement>('.sd-short[data-yt]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+      f.title = b.getAttribute('aria-label') || '';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'sd-short';
+      box.appendChild(f);
+      b.replaceWith(box);
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .sd h2 { font-size: clamp(24px, 3.4vw, 34px); margin: 6px 0 10px; color: var(--fg-strong); }
+  .sd-muted { color: var(--muted); max-width: 720px; margin: 0 0 22px; }
+  .sd-small { font-size: 14px; margin-top: 14px; }
+  .sd-sec { padding: 64px 0; border-top: 1px solid var(--border-soft); scroll-margin-top: 70px; }
+  .sd-alt { background: var(--bg-elev); }
+  .sd-narrow { max-width: 780px; }
+
+  .sd-hero { padding: 56px 0 0; background: radial-gradient(ellipse at 70% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%); }
+  .sd-hero-text { max-width: 760px; }
+  .sd-title { display: flex; align-items: center; gap: 16px; margin: 8px 0 6px; }
+  .sd-title img { border-radius: 18px; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+  .sd-title h1 { margin: 0; font-size: clamp(34px, 5.5vw, 54px); color: var(--fg-strong); }
+  .sd-tag { font-size: clamp(19px, 2.4vw, 24px); color: var(--accent); font-weight: 600; margin: 4px 0 12px; }
+  .sd-lead { font-size: 17px; color: var(--fg); margin: 0 0 24px; }
+  .sd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .sd-play { font-size: 17px; padding: 14px 24px; }
+  .sd-badges { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sd-badges li { font-size: 13px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
+  .sd-toc { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 36px; padding-bottom: 14px; font-size: 14px; }
+  .sd-toc a { color: var(--muted); }
+  .sd-toc a:hover { color: var(--accent); }
+
+  .sd-video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+  .sd-video iframe, .sd-shorts :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .sd-h3 { margin: 40px 0 14px; font-size: 19px; color: var(--fg-strong); }
+  .sd-shorts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .sd-shorts figure { margin: 0; }
+  .sd-shorts :global(.sd-short) { position: relative; display: block; width: 100%; padding: 0; cursor: pointer; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+  .sd-short img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sd-playbtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center; padding-left: 4px; transition: background .15s; }
+  .sd-short:hover .sd-playbtn { background: #e62117; }
+  .sd-shorts figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  .sd-feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
+  .sd-feat { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .sd-ico { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--accent); background: var(--bg-elev2); border-radius: 10px; margin-bottom: 10px; }
+  .sd-feat b { display: block; color: var(--fg-strong); font-size: 16px; margin-bottom: 6px; }
+  .sd-feat p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .sd-for { margin-top: 26px; padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--bg-elev2); border-radius: 0 12px 12px 0; }
+  .sd-for b { color: var(--fg-strong); }
+  .sd-for ul { margin: 8px 0 0; padding-left: 20px; color: var(--fg); }
+
+  .sd-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sd-table th, .sd-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sd-table thead th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .sd-table tbody th { color: var(--fg-strong); white-space: nowrap; width: 1%; }
+
+  .sd-steps-toc { columns: 3; column-gap: 28px; padding-left: 20px; margin: 0 0 34px; font-size: 15px; }
+  .sd-steps-toc a { color: var(--fg); }
+  .sd-steps-toc a:hover { color: var(--accent); }
+  .sd-step { display: grid; grid-template-columns: 1fr 300px; gap: 36px; align-items: start; padding: 34px 0; border-top: 1px solid var(--border); scroll-margin-top: 70px; }
+  .sd-step.multi { grid-template-columns: 1fr; }
+  .sd-num { font-family: var(--serif); color: var(--accent); font-size: 26px; }
+  .sd-step h3 { margin: 2px 0 12px; font-size: 22px; color: var(--fg-strong); }
+  .sd-step ul { margin: 0; padding-left: 20px; }
+  .sd-step li { margin: 0 0 8px; line-height: 1.7; }
+  .sd-step-imgs { display: grid; gap: 14px; }
+  .sd-step.multi .sd-step-imgs { grid-template-columns: repeat(4, 1fr); }
+  .sd-step-imgs figure { margin: 0; }
+  .sd-step-imgs img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
+  .sd-step-imgs figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+  .sd-faq { border-bottom: 1px solid var(--border); padding: 4px 0; }
+  .sd-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--fg-strong); }
+  .sd-faq p { margin: 0 0 16px; color: var(--fg); }
+
+  .sd-end { text-align: center; }
+  .sd-end img { border-radius: 16px; }
+  .sd-end .sd-muted { margin: 0 auto 22px; }
+  .sd-more { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 15px; }
+  .sd-tm { font-size: 12px; color: var(--faint); margin-top: 30px; }
+
+  @media (max-width: 900px) {
+    .sd-feats { grid-template-columns: repeat(2, 1fr); }
+    .sd-shorts { grid-template-columns: repeat(2, 1fr); }
+    .sd-step.multi .sd-step-imgs { grid-template-columns: repeat(2, 1fr); }
+    .sd-steps-toc { columns: 2; }
+  }
+  @media (max-width: 640px) {
+    .sd-step { grid-template-columns: 1fr; gap: 18px; }
+    .sd-step-imgs { max-width: 300px; }
+    .sd-step.multi .sd-step-imgs { max-width: none; }
+    .sd-feats { grid-template-columns: 1fr; }
+    .sd-steps-toc { columns: 1; }
+    .sd-sec { padding: 46px 0; }
+  }
+</style>

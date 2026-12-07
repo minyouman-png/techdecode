@@ -1,6 +1,6 @@
 ---
 title: "SmartDocument Guide — Find, Read, Edit Every Document on Your Phone, and Summarize It with AI"
-description: "SmartDocument is an Android app that automatically finds every document on your phone — Hangul files from KakaoTalk, PDFs in Downloads, work spreadsheets — and sorts them by type. A screenshot walkthrough, the new 'Ask AI to analyze' feature for Gemini, ChatGPT and Claude, and how to join the beta."
+description: "SmartDocument is an Android app that automatically finds every document on your phone — Hangul files from KakaoTalk, PDFs in Downloads, work spreadsheets — and sorts them by type. A screenshot walkthrough, the new 'Ask AI to analyze' feature for Gemini, ChatGPT and Claude, and how to install it free from Google Play."
 date: 2026-11-18T10:00:00
 lang: en
 key: smartdocument-guide-2026
@@ -10,7 +10,7 @@ category: ai
 
 Every time I opened a document on my phone, the same thing happened. I couldn't find which folder the file from a messenger chat had landed in, I needed a separate app to open it, and fixing a single typo meant going back to a PC. So I built my own. **SmartDocument** is an Android document app that finds every document on your phone, groups them by type, and lets you read, edit and send them from one app. The latest update adds a way to **hand a document to an AI app for a summary or analysis**.
 
-It's currently in **closed testing** on Google Play. This post walks through how to use it with screenshots, and explains how to join the beta at the end.
+It is **officially out on Google Play** and free to install → [get SmartDocument on Google Play](https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument). This post walks through how to use it as a document reader and editor, with screenshots. The intro video and a quick manual are on the [SmartDocument app page](/en/apps/smartdocument/).
 
 ## Features at a glance
 
@@ -105,14 +105,12 @@ Here's where SmartDocument helps: **AI apps like Gemini can't take Hangul (HWP, 
 
 **Is there anything it can't open?** Distribution-only Hangul files protected by their author can be viewed but not edited or sent to AI. Passwords on old Word (.doc) files and Apple documents can't be opened yet.
 
-## Join the beta
+## Install
 
-SmartDocument is in closed testing. If you have an Android phone, you can join in three steps:
+SmartDocument is now officially available on Google Play, free to install.
 
-1. **Join the tester group**: click "Join group" at [groups.google.com/g/cnklab_tester](https://groups.google.com/g/cnklab_tester)
-2. **Opt in to testing**: click "Become a tester" at [play.google.com/apps/testing/com.menewsoft.smartdocument](https://play.google.com/apps/testing/com.menewsoft.smartdocument)
-3. **Install the app**: [get it on Google Play](https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument)
+**[Get SmartDocument on Google Play](https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument)**
 
-Make sure the Play Store is signed in with the same Google account you used to join the group. Open the documents you use every day — Hangul files especially — and let me know through the [contact page](/en/contact/) if anything fails to open or looks broken.
+Open the documents you use every day — Hangul files especially — and let me know through the [contact page](/en/contact/) if anything fails to open or looks broken. If it's useful, a rating on Google Play helps other people find it.
 
 Like the other tools and games on this site, this app was built together with an AI coding agent. I wrote about that process in [I Let an AI Coding Agent Build Five Browser Games](/en/blog/shipping-five-ai-built-games-2026/).

@@ -1,6 +1,6 @@
 ---
-title: "스마트도큐먼트 사용 가이드 — 폰 속 모든 문서를 찾아 읽고, 고치고, AI로 요약까지"
-description: "카톡으로 받은 한글 파일, 다운로드 폴더의 PDF, 회사 엑셀까지 폰 안의 문서를 자동으로 찾아 종류별로 모아 주는 안드로이드 앱 '스마트도큐먼트'. 화면 캡처로 보는 사용법과, Gemini·ChatGPT·Claude에게 문서 분석을 맡기는 새 기능, 테스터 참여 방법까지 정리했습니다."
+title: "카톡으로 받은 한글(hwp) 파일 폰에서 여는 법 — 한글 뷰어·문서뷰어 앱 스마트도큐먼트 사용 가이드"
+description: "카톡으로 받은 한글 파일, 다운로드 폴더의 PDF, 회사 엑셀까지 폰 안의 문서를 자동으로 찾아 종류별로 모아 주는 안드로이드 앱 '스마트도큐먼트'. 화면 캡처로 보는 사용법과, Gemini·ChatGPT·Claude에게 문서 분석을 맡기는 새 기능, 설치 방법까지 정리했습니다. Google Play에서 무료로 받을 수 있습니다."
 date: 2026-11-18T10:00:00
 lang: ko
 key: smartdocument-guide-2026
@@ -10,7 +10,7 @@ category: ai
 
 휴대폰으로 문서를 열 때마다 같은 일을 겪었다. 카톡으로 받은 한글 파일은 어느 폴더에 있는지 모르겠고, 열려면 앱을 따로 깔아야 하고, 오타 하나 고치려면 결국 PC 앞에 앉아야 했다. 그래서 직접 만들었다. **스마트도큐먼트(SmartDocument)** 는 폰 안의 모든 문서를 자동으로 찾아 종류별로 모아 주고, 앱 하나로 읽고 고치고 보내는 안드로이드 문서 앱이다. 이번 업데이트에서는 **문서를 AI에게 맡겨 요약·분석하는 기능**도 들어갔다.
 
-지금은 Google Play **비공개 테스트** 중이다. 이 글에서 화면 캡처와 함께 사용법을 정리하고, 마지막에 테스터 참여 방법을 적어 두었다.
+**Google Play에 정식 출시**했고 무료로 받을 수 있다 → [Play 스토어에서 스마트도큐먼트 설치](https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument). 이 글에서는 화면 캡처와 함께 한글 뷰어·문서뷰어로 쓰는 방법을 정리했다. 소개 영상과 한눈에 보는 매뉴얼은 [스마트도큐먼트 소개 페이지](/apps/smartdocument/)에 모아 두었다.
 
 ## 한눈에 보는 기능
 
@@ -105,14 +105,12 @@ category: ai
 
 **안 열리는 문서도 있나요?** 작성자가 보호해 둔 배포용 한글 문서는 볼 수만 있고 고치거나 AI로 보낼 수 없다. 옛 워드(.doc)나 Apple 문서에 걸린 암호는 아직 열지 못한다.
 
-## 테스터로 참여하기
+## 설치하기
 
-스마트도큐먼트는 지금 비공개 테스트 중이다. 안드로이드폰이 있다면 아래 세 단계로 참여할 수 있다.
+스마트도큐먼트는 Google Play에 정식 출시돼 있다. 안드로이드폰에서 아래 링크를 누르면 바로 설치된다.
 
-1. **테스터 그룹 가입**: [groups.google.com/g/cnklab_tester](https://groups.google.com/g/cnklab_tester) 에서 '그룹 가입'
-2. **테스트 참여 신청**: [play.google.com/apps/testing/com.menewsoft.smartdocument](https://play.google.com/apps/testing/com.menewsoft.smartdocument) 에서 '테스터 되기'
-3. **앱 설치**: [Play 스토어에서 설치](https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument)
+**[Play 스토어에서 스마트도큐먼트 설치(무료)](https://play.google.com/store/apps/details?id=com.menewsoft.smartdocument)**
 
-그룹에 가입한 구글 계정으로 Play 스토어에 로그인돼 있어야 한다. 평소 쓰는 문서, 특히 한글 파일을 열어 보고 안 열리거나 깨지는 문서가 있으면 [문의 페이지](/contact/)로 알려 주면 큰 도움이 된다.
+Play 스토어에서 '스마트도큐먼트'나 '한글 뷰어'로 검색해도 된다. 평소 쓰는 문서, 특히 한글 파일을 열어 보고 안 열리거나 깨지는 문서가 있으면 [문의 페이지](/contact/)로 알려 주면 큰 도움이 된다. 쓸 만했다면 Play 스토어에 별점과 한 줄 평을 남겨 주면 다른 사람이 앱을 찾는 데 힘이 된다.
 
 이 앱도 이 사이트의 다른 도구·게임처럼 AI 코딩 에이전트와 함께 만들었다. 만드는 과정은 [AI 코딩 에이전트에게 브라우저 게임 5개를 맡겨봤다](/blog/shipping-five-ai-built-games-2026/)에 적어 두었다.

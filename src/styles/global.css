@@ -884,3 +884,14 @@ a.bd-tag:hover { border-color: var(--accent); color: var(--accent); }
 }
 /* 항목 수가 홀수면 마지막 카드를 한 줄 전체로 — 2열 격자에 빈칸이 생기지 않게 */
 .startup-points li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* 홈: 우리가 만든 앱 카드 (2026-12-07) */
+.home-app { padding: 28px 0 40px; }
+.home-app-card { display: flex; align-items: center; gap: 20px; padding: 20px 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-elev); color: var(--fg); transition: border-color .15s, transform .15s; }
+.home-app-card:hover { border-color: var(--accent); transform: translateY(-1px); color: var(--fg); }
+.home-app-card img { border-radius: 14px; flex: none; }
+.home-app-card b { display: block; color: var(--fg-strong); font-size: 18px; margin: 2px 0 4px; }
+.home-app-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.home-app-card .home-app-kicker { color: var(--accent); font-size: 13px; font-weight: 600; }
+.home-app-go { flex: none; color: var(--accent); font-weight: 600; font-size: 15px; }
+@media (max-width: 640px) { .home-app-card { flex-wrap: wrap; } .home-app-go { width: 100%; } }
