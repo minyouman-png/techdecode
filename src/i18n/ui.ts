@@ -24,6 +24,10 @@ export const htmlLang: Record<string, string> = {
   zh: 'zh-Hans',
 };
 
+// ★2026-12-07: **블로그는 이제 5개 언어 모두 색인한다**(BlogIndex·[lang]/blog 에서 이 함수를 안 쓴다).
+//   번역이 LLM 현지화 번역(내부 링크까지 언어별로 바꾼 것)이라 직역 대량생성과 다르고,
+//   글 수도 176→43편으로 줄었다. 사이트맵 필터(astro.config)도 함께 풀었다.
+//   아래 noindexLangs 는 이제 **가게·업체 소식(shops·news)** 에만 쓴다.
 // ★색인에서 빼는 언어(2026-08-20). 글 176편 중 140편이 **기계번역 다국어판**이라
 // 그대로 색인시키면 '다국어 대량 자동생성'으로 도메인 전체 평가가 깎인다.
 // 한국어(원문)와 영어(원문)만 검색에 내보내고, 나머지는 읽을 수는 있되 색인하지 않는다.
@@ -98,7 +102,7 @@ export const ui = {
     view_all_tools: 'All tools',
     play_label: '▶ Play',
     about_game: 'Details',
-    archive_title: 'Blog',
+    archive_title: 'MeNew Soft Blog',
     archive_desc: 'The MeNew Soft blog — reviews of the latest AI, chip and market news, plus what we learn by building things ourselves.',
     related_label: 'Keep reading',
     break_label: 'Take a break — play an AI-built game',
@@ -309,8 +313,8 @@ export const ui = {
     view_all_tools: 'すべてのツール',
     play_label: '▶ プレイ',
     about_game: '紹介',
-    archive_title: 'ブログ',
-    archive_desc: 'Tech Decodeのすべての記事 — AIトレンド、企業リサーチ、市場分析。',
+    archive_title: 'MeNew Soft ブログ',
+    archive_desc: 'MeNew Soft ブログ — AI・半導体・市場の最新ニュースを検証・分析した記事と、実際に作って確かめたことを韓国から。',
     related_label: '続けて読む',
     break_label: 'ひと休み — AIが作ったゲームをどうぞ',
     weekly_label: '今週のチャレンジ',
@@ -401,8 +405,8 @@ export const ui = {
     view_all_tools: 'Todas las herramientas',
     play_label: '▶ Jugar',
     about_game: 'Detalles',
-    archive_title: 'Blog',
-    archive_desc: 'Todos los artículos de Tech Decode — tendencias de IA, investigación de empresas y análisis de mercado.',
+    archive_title: 'Blog de MeNew Soft',
+    archive_desc: 'El blog de MeNew Soft — análisis de las últimas noticias de IA, semiconductores y mercados, y lo que aprendemos construyendo cosas desde Corea.',
     related_label: 'Sigue leyendo',
     break_label: 'Un descanso — juega a un juego hecho con IA',
     weekly_label: 'Reto de la semana',
@@ -493,8 +497,8 @@ export const ui = {
     view_all_tools: '全部工具',
     play_label: '▶ 开始游戏',
     about_game: '介绍',
-    archive_title: '博客',
-    archive_desc: 'Tech Decode 的全部文章——AI 趋势、企业研究与市场分析。',
+    archive_title: 'MeNew Soft 博客',
+    archive_desc: 'MeNew Soft 博客——来自韩国的 AI、半导体与市场最新新闻解读，以及我们亲手做出来、验证过的经验。',
     related_label: '继续阅读',
     break_label: '休息一下——玩一局 AI 制作的游戏',
     weekly_label: '本周挑战',

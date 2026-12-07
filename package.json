@@ -19,7 +19,8 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.2.0",
     "astro": "^5.0.0",
-    "js-yaml": "^4.3.2"
+    "js-yaml": "^4.3.2",
+    "remark-cjk-friendly": "^2.3.4"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2"

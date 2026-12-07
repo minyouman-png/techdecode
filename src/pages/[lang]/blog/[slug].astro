@@ -1,10 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { languages, defaultLang, isNoindexLang, type Lang } from '../../../i18n/ui';
+import { languages, defaultLang, type Lang } from '../../../i18n/ui';
 import { useTranslations, blogUrl } from '../../../i18n/utils';
 import { categoryLabel, categoryUrl } from '../../../i18n/categories';
 import RelatedBlock from '../../../components/RelatedBlock.astro';
+import { blogLd } from '../../../i18n/blogLd';
 
 const localeMap: Record<string, string> = {
   ko: 'ko-KR', ja: 'ja-JP', es: 'es-ES', zh: 'zh-CN', en: 'en-US',
@@ -38,30 +39,18 @@ const dateStr = d.date.toLocaleDateString(localeMap[lang] ?? 'en-US', {
 });
 // 글마다 제목을 새긴 공유 카드 이미지(tools/make_og.py 로 생성).
 const ogImage = `/og/blog/${d.key}.${lang}.png`;
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: d.title,
-  description: d.description,
-  inLanguage: lang,
-  datePublished: d.date.toISOString(),
-  author: { '@type': 'Person', name: d.author },
-  publisher: { '@type': 'Organization', name: 'Tech Decode' },
-  image: new URL(ogImage, Astro.site).href,
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
-  ...(d.category ? { articleSection: d.category } : {}),
-};
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ld = blogLd(d, lang, pageUrl, new URL(ogImage, Astro.site).href, Astro.site!);
 ---
-{/* ⚠️기계번역 언어(ja·es·zh)는 색인에서 뺀다 — 읽을 수는 있되 검색에는 원문만 내보낸다.
-    nofollow 가 아니라 follow 다: 이 페이지에서 한국어·영어 원문으로 가는 길은 살려 둔다. */}
+{/* ★2026-12-07: 5개 언어 모두 색인한다(예전엔 ja·es·zh 를 noindex 로 뺐다 — ui.ts 의 noindexLangs 주석 참고). */}
 <BaseLayout lang={lang} title={d.title} description={d.description} alternates={alternates} image={ogImage}
-  robots={isNoindexLang(lang) ? 'noindex, follow' : undefined}>
+  ogType="article" publishedTime={d.date.toISOString()}>
   <article class="article">
     <div class="wrap">
       <div class="article-head">
         {d.category && <a class="cat" href={categoryUrl(d.category, lang)}>{categoryLabel(d.category, lang)}</a>}
         <h1>{d.title}</h1>
-        <p class="post-meta">{d.author} · {dateStr}</p>
+        <p class="post-meta">{d.author} · <time datetime={d.date.toISOString()}>{dateStr}</time></p>
       </div>
       <div class="ad-slot" data-ad-slot="article-top"></div>
       <div class="post-body"><Content /></div>

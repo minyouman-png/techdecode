@@ -5,6 +5,7 @@ import { languages, type Lang } from '../../i18n/ui';
 import { useTranslations, blogUrl } from '../../i18n/utils';
 import { categoryLabel, categoryUrl } from '../../i18n/categories';
 import RelatedBlock from '../../components/RelatedBlock.astro';
+import { blogLd } from '../../i18n/blogLd';
 
 export async function getStaticPaths() {
   const all = await getCollection('blog');
@@ -25,30 +26,20 @@ const { post, alternates } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const t = useTranslations('ko');
-const dateStr = d.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const dateStr = d.date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
 // 글마다 제목을 새긴 공유 카드 이미지(tools/make_og.py 로 생성).
-const ogImage = `/og/blog/${d.key}.en.png`;
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: d.title,
-  description: d.description,
-  inLanguage: 'ko',
-  datePublished: d.date.toISOString(),
-  author: { '@type': 'Person', name: d.author },
-  publisher: { '@type': 'Organization', name: 'Tech Decode' },
-  image: new URL(ogImage, Astro.site).href,
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
-  ...(d.category ? { articleSection: d.category } : {}),
-};
+// ★2026-12-07: 한국어 글인데 영어 카드(.en.png)를 쓰던 것을 한국어 카드로.
+const ogImage = `/og/blog/${d.key}.ko.png`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ld = blogLd(d, 'ko', pageUrl, new URL(ogImage, Astro.site).href, Astro.site!);
 ---
-<BaseLayout lang="ko" title={d.title} description={d.description} alternates={alternates} image={ogImage}>
+<BaseLayout lang="ko" title={d.title} description={d.description} alternates={alternates} image={ogImage} ogType="article" publishedTime={d.date.toISOString()}>
   <article class="article">
     <div class="wrap">
       <div class="article-head">
         {d.category && <a class="cat" href={categoryUrl(d.category, 'ko')}>{categoryLabel(d.category, 'ko')}</a>}
         <h1>{d.title}</h1>
-        <p class="post-meta">By {d.author} · {dateStr}</p>
+        <p class="post-meta">{d.author} · <time datetime={d.date.toISOString()}>{dateStr}</time></p>
       </div>
       <div class="ad-slot" data-ad-slot="article-top"></div>
       <div class="post-body"><Content /></div>

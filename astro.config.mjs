@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import fs from 'node:fs';
 
 // ★2026-08-28: 사이트맵에 **글의 발행일(`lastmod`)** 을 붙인다.
@@ -42,6 +43,10 @@ const NEWEST_POST = [...BLOG_DATES.values()].sort().pop();
 //   트래픽이 하루 9명이라 잃을 색인 자산이 사실상 없었다(GoatCounter 실측).
 export default defineConfig({
   site: 'https://menewsoft.com',
+  // ★2026-12-07: 한·중·일 글에서 `**굵게**` 가 안 먹고 별표가 그대로 보이던 것(사이트 전체 355곳)을 고친다.
+  //   CommonMark 는 닫는 ** 앞이 문장부호(」·）·" 등)이고 뒤에 바로 글자가 붙으면 굵게로 안 친다
+  //   (띄어쓰기 없는 일본어·중국어, 조사 붙는 한국어에서 늘 걸림). remark-cjk-friendly 가 그 규칙을 CJK 에 맞게 푼다.
+  markdown: { remarkPlugins: [remarkCjkFriendly] },
   i18n: {
     locales: ['ko', 'en', 'ja', 'es', 'zh'],
     defaultLocale: 'ko',
@@ -106,17 +111,25 @@ export default defineConfig({
   //   · `/apps/*`(랜딩이 대표) · `/play/*`(게임 상세가 대표) · `/shops/admin`(가게 전용 작성기).
   //   ⚠️`/shops/` 제외도 함께 풀었다 — 홈이 더는 가게 목록이 아니라서 이제 **`/shops/` 가
   //     가게 디렉토리의 대표 주소**다(src/pages/shops/index.astro 와 세트).
+  //   ★2026-12-07: **블로그는 다시 5개 언어 전부 색인**(ja·es·zh 글·목록을 사이트맵에 되돌림).
+  //     글이 43편으로 줄었고 번역은 LLM 현지화 번역이라 직역 대량생성과 다르다.
+  //     가게·업체 소식(shops·news)의 ja·es·zh 제외는 그대로. 페이지 쪽 robots 해제와 세트.
+  //     사이트맵에 언어별 대응 주소(xhtml:link hreflang)도 싣는다 — 페이지의 <link rel=alternate> 와 같은 내용.
   integrations: [
     sitemap({
+      i18n: {
+        defaultLocale: 'ko',
+        locales: { ko: 'ko', en: 'en', ja: 'ja', es: 'es', zh: 'zh' }, // 페이지의 hreflang(ko·en·ja·es·zh)과 같은 값
+      },
       // 글 상세는 그 글의 발행일, 글 목록은 가장 최근 글의 날짜.
       // 그 밖의 페이지는 실제 변경일을 알 수 없으므로 **비워 둔다**(위 주석 참고).
       serialize: (item) => {
         const p = new URL(item.url).pathname;
-        const m = p.match(/^\/(?:en\/)?blog\/([^/]+)\/$/);
+        const m = p.match(/^\/(?:(?:en|ja|es|zh)\/)?blog\/([^/]+)\/$/);
         if (m) {
           const d = BLOG_DATES.get(m[1]);
           if (d) item.lastmod = d;
-        } else if ((p === '/blog/' || p === '/en/blog/') && NEWEST_POST) {
+        } else if (/^\/(?:(?:en|ja|es|zh)\/)?blog\/$/.test(p) && NEWEST_POST) {
           item.lastmod = NEWEST_POST;
         }
         return item;
@@ -125,7 +138,7 @@ export default defineConfig({
         const p = new URL(page).pathname;
         if (/\/category(\/|$)/.test(p)) return false;
         if (/\/glossary(\/|$)/.test(p)) return false;
-        if (/^\/(ja|es|zh)\/(blog|shops|news)(\/|$)/.test(p)) return false;
+        if (/^\/(ja|es|zh)\/(shops|news)(\/|$)/.test(p)) return false;
         if (p.startsWith('/apps/') || p.startsWith('/play/')) return false;
         if (p.includes('/shops/admin')) return false;
         // 게시판 글 상세는 `?id=` 로만 열리는 빈 껍데기(내용은 Firestore 에서 온다) →
