@@ -23,6 +23,8 @@ const [brandA, brandB] = SITE_NAME.split(' ');
     <a class="brand" href={localizeUrl('/', lang)}>{brandA}<span>{brandB}</span></a>
     <nav class="nav">
       <a href={localizeUrl('/', lang)}>{t('nav_home')}</a>
+      {/* 2026-12-11: 우리 앱 스마트도큐먼트 소개(`/apps/smartdocument/`). 페이지가 한국어·영어뿐이라 그 밖의 언어는 영어판으로 보낸다. */}
+      <a href={lang === 'ko' ? '/apps/smartdocument/' : '/en/apps/smartdocument/'}>{lang === 'ko' ? '스마트도큐먼트' : 'SmartDocument'}</a>
       <a href={localizeUrl('/shops/', lang)}>{t('nav_shops')}</a>
       <a href={localizeUrl('/news/', lang)}>{t('nav_news')}</a>
       <a href={localizeUrl('/games/', lang)}>{t('nav_games')}</a>

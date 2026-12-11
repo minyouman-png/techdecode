@@ -1,5 +1,6 @@
 ---
 // 스마트도큐먼트 앱 소개 페이지(`/apps/smartdocument/`, `/en/apps/smartdocument/`) — 2026-12-07
+// 2026-12-11: 1.2 새 기능(PDF 압축·암호·나누기 · 양식 · HWP 저장 · 기기 속 AI 요약) 섹션·기능·가이드 g10~g12·FAQ 추가, 상단 메뉴에 링크.
 // 소개 영상 + 쇼츠 + 기능 + 사용 매뉴얼(화면 캡처) + 자주 묻는 질문 + 설치.
 // ⚠️화면 캡처는 블로그 가이드와 같은 파일(`/blog-assets/smartdocument-guide/`)을 같이 쓴다.
 // ⚠️기능 설명은 스토어 문구(~/smartdocument/store/aso/listing_*_v2.txt)와 어긋나지 않게 고친다.
@@ -17,7 +18,7 @@ const PRIVACY = 'https://minyouman-png.github.io/yujalegend-privacy/smartdocumen
 
 const ko = {
   metaTitle: '스마트도큐먼트 — 한글 뷰어·문서뷰어·HWP 편집 앱 소개와 사용 가이드',
-  metaDesc: '카톡으로 받은 한글(HWP·HWPX)·워드·엑셀·파워포인트·PDF를 폰 하나로 찾고, 열고, 고치고, 보내는 무료 안드로이드 앱. 소개 영상과 화면으로 보는 사용 매뉴얼.',
+  metaDesc: '카톡으로 받은 한글(HWP·HWPX)·워드·엑셀·파워포인트·PDF를 폰 하나로 찾고, 열고, 고치고, 보내는 무료 안드로이드 앱. PDF 압축·암호·나누기, 이력서 등 양식, 폰 안에서 하는 AI 요약까지. 소개 영상과 화면으로 보는 사용 매뉴얼.',
   kicker: '미뉴소프트가 만든 앱 · Android · 무료',
   name: '스마트도큐먼트',
   tagline: '폰 속 모든 문서를, 한 손에.',
@@ -25,7 +26,15 @@ const ko = {
   install: 'Google Play에서 무료로 받기',
   toGuide: '사용 가이드 보기',
   badges: ['무료', '회원가입 없음', '인터넷 없이도', '40여 가지 형식', '한국어·English·日本語·Español'],
-  toc: [['video', '소개 영상'], ['features', '주요 기능'], ['formats', '여는 형식'], ['guide', '사용 가이드'], ['faq', '자주 묻는 질문'], ['install', '설치']],
+  toc: [['new', '새 기능'], ['video', '소개 영상'], ['features', '주요 기능'], ['formats', '여는 형식'], ['guide', '사용 가이드'], ['faq', '자주 묻는 질문'], ['install', '설치']],
+  newLabel: '새 기능 · 버전 1.2',
+  newTitle: 'PDF 도구·양식·폰 안 AI 요약이 생겼어요',
+  newItems: [
+    { img: 'new_compress_ko.jpg', pos: 'bottom', alt: 'PDF 압축 창: 보통(인쇄해도 또렷하게)·강하게(가장 작게, 메신저·메일용)', title: 'PDF 줄이기·암호·나누기', body: '사진 많은 PDF를 메신저로 보내기 좋게 가볍게 줄이고, AES-256 암호를 걸고, 쪽마다 또는 쪽 범위로 나눠요. 합치기·서명·스캔도 홈 도구에 모여 있어요.', to: 'g10' },
+    { img: 'new_form_ko.jpg', alt: '이력서 양식 입력 화면: 이름·생년월일·연락처 칸과 파일 형식(한글 HWPX·HWP·워드·PDF)', title: '양식으로 바로 만들기', body: '이력서·자기소개서·사직서·차용증·영수증·회의록 등 12종. 아는 칸만 채우면 한글(HWPX·예전 HWP)·워드·PDF 문서가 만들어져요.', to: 'g11' },
+    { img: 'new_ai_ko.jpg', alt: '기기 속 AI 요약 화면: 회의록을 글머리표 4개로 요약하고 복사·공유·문서로 저장 단추', title: '이 폰에서 AI 요약', body: 'Gemini Nano가 들어 있는 폰(갤럭시 Z 폴드7 등)에서는 문서를 밖으로 보내지 않고 폰 안에서 요약해요. 인터넷도 필요 없어요.', to: 'g12' },
+  ],
+  newMore: '자세한 사용법 보기',
   videoLabel: '소개 영상',
   videoTitle: '1분 20초로 보는 스마트도큐먼트',
   videoBody: '실제 앱 화면을 녹화했습니다. 문서 찾기부터 한글·엑셀 편집, PDF로 보내기, AI 요약까지 한 번에 보여 드려요.',
@@ -42,6 +51,10 @@ const ko = {
     ['🤖', 'AI에게 분석 맡기기', '요약·핵심 정리·표 분석·검토·쉽게 설명을 골라 Gemini·ChatGPT·Claude 앱으로 넘겨요. AI 앱이 못 받는 한글 파일은 PDF로 바꿔서 보냅니다.'],
     ['🔐', '비밀번호 문서 열기', '카드·급여 명세서 PDF, 비밀번호 걸린 한글·워드·엑셀·파워포인트를 비밀번호를 넣어 보기 전용으로 엽니다.'],
     ['🛡️', '원본은 안전하게', '저장할 때마다 이전 판을 폰 안에 보관해 언제든 되돌릴 수 있어요. 문서는 서버로 보내지 않고 폰 안에서만 처리합니다.'],
+    ['🗜️', 'PDF 압축·암호·나누기', '사진 많은 PDF를 가볍게 줄이고(보통·강하게), AES-256 암호를 걸고, 쪽마다·쪽 범위로 나눠요. 합치기·서명·쪽 정리·스캔·사진→PDF도 있어요.'],
+    ['📝', '양식 모음', '이력서·자기소개서·경력기술서·사직서·차용증·위임장·영수증·회의록 등 12종. 몇 칸만 채우면 문서 완성.'],
+    ['💾', '예전 한글(HWP)로도 저장', '양식·형식 바꾸기·사진에서 글자 결과를 HWPX뿐 아니라 예전 한글(HWP) 형식으로도 저장해요.'],
+    ['📱', '폰 안에서 AI 요약', 'Gemini Nano 지원 폰에서는 업로드 없이 폰 안에서 요약하고, 복사·공유·문서로 저장까지.'],
   ],
   forTitle: '이런 분께 맞아요',
   forList: [
@@ -83,11 +96,20 @@ const ko = {
       body: ['카드·급여 명세서 같은 PDF, 한글(HWP·HWPX·HWP 3.0), 워드·엑셀·파워포인트에 걸린 비밀번호를 넣으면 <b>보기 전용</b>으로 열립니다.', '원래 파일의 비밀번호는 그대로 둡니다. 비밀번호 없는 사본이 필요하면 <b>더 보기 → 다른 이름으로 저장</b>을 쓰세요.'] },
     { id: 'g9', title: '설정', imgs: [['6_settings.jpg', '설정 화면: 언어, 문서 찾기, 사용 방법, 문서를 누르면']],
       body: ['<b>문서를 누르면</b>: 물어보기 / 바로 보기 / 바로 편집 중에서 고릅니다.', '<b>이전 버전 보관</b>: 저장할 때마다 이전 내용을 보관해 ‘정보·버전 기록’에서 되돌립니다(5~50개).', '<b>본문 내용 검색</b>, <b>숨김 파일</b>, <b>지금 다시 찾기</b>, 언어 바꾸기, 처음 안내(사용 방법) 다시 보기도 여기에 있어요.'] },
+    { id: 'g10', title: 'PDF 줄이기·암호·나누기', imgs: [['new_compress_ko.jpg', 'PDF 압축 창: 보통·강하게'], ['new_pdftools_ko.jpg', 'PDF 도구 더 보기: PDF 나누기·PDF 암호 걸기·쪽 정리·사진→PDF']],
+      caps: ['① 홈 › PDF 압축 → 파일 고르고 세기 선택', '② 홈 › PDF 도구 더 보기'],
+      body: ['홈 화면 <b>도구</b>의 <b>PDF 압축</b>을 누르고 PDF를 고른 뒤 <b>보통</b>(인쇄해도 또렷하게) 또는 <b>강하게</b>(가장 작게, 메신저·메일용)를 고릅니다. 원본은 그대로 두고 새 파일로 저장해요.', '<b>PDF 도구 더 보기</b>에서 <b>PDF 암호 걸기</b>(AES-256, 두 번 입력), <b>PDF 나누기</b>(쪽마다 / ‘1-2, 3’ 같은 쪽 범위), <b>쪽 정리</b>(돌리기·지우기·순서), <b>사진 → PDF</b>를 씁니다.', '이미 작게 만들어진 PDF는 더 줄지 않을 수 있어요. 그럴 땐 ‘더 줄일 수 없어요’라고 알려 드립니다.'] },
+    { id: 'g11', title: '양식으로 문서 만들기', imgs: [['new_templates_ko.jpg', '양식 목록: 취업(이력서·자기소개서·경력기술서)·회사(사직서·경위서·시말서·휴가 신청서·회의록)'], ['new_form_ko.jpg', '이력서 입력 화면과 파일 형식 선택']],
+      caps: ['① 홈 › 양식에서 고르기', '② 아는 칸만 채우고 형식 고르기'],
+      body: ['홈 화면 <b>도구 › 양식</b>을 누르면 취업·회사·생활 양식 12종이 나옵니다.', '아는 칸만 채우세요. 비워 둔 칸은 <b>[항목]</b>으로 남아 나중에 문서에서 채울 수 있어요.', '파일 형식은 <b>한글(HWPX)</b>, <b>한글 예전 형식(HWP)</b>, <b>워드(DOCX)</b>, <b>PDF</b> 중에서 고릅니다. 만든 문서는 바로 열리고 편집할 수 있어요.', '양식은 일반적인 예시(참고용)이니 제출처 서식이 따로 있으면 그에 맞춰 고쳐 쓰세요.'] },
+    { id: 'g12', title: '이 폰에서 AI 요약(업로드 없음)', imgs: [['new_ai_ko.jpg', '기기 속 AI 요약 결과 화면']],
+      body: ['Gemini Nano가 들어 있는 폰(갤럭시 Z 폴드7 등)에서는 <b>더 보기 → AI에게 분석 맡기기</b> 맨 위에 <b>‘이 폰에서 요약(업로드 없음)’</b>이 보입니다.', '누르면 요약 글이 실시간으로 채워지며 나옵니다. 문서는 폰 밖으로 나가지 않고, 인터넷이 없어도 돼요. 처음 한 번은 AI 모델을 내려받을 수 있어요.', '<b>복사</b>·<b>공유</b>·<b>문서로 저장</b>(한글 HWPX)을 할 수 있고, 요약이 이상하면 <b>‘이 요약의 문제 신고하기’</b>로 알려 주세요.', '요약하는 동안에는 앱을 켜 둔 채 화면이 꺼지지 않게 해 주세요. 지원하지 않는 폰에서는 이 단추가 보이지 않고, 기존 ‘AI에게 분석 맡기기’를 쓰면 됩니다.'] },
   ],
   faqLabel: '자주 묻는 질문',
   faq: [
     ['카톡으로 받은 문서가 목록에 안 보여요.', '최근 안드로이드는 카카오톡 전용 폴더를 다른 앱이 읽지 못하게 막습니다. 카톡에서 문서를 연 뒤 <b>‘다른 앱으로 열기 → 스마트도큐먼트’</b>를 고르면 사본이 보관되어 다음부터 목록에 나옵니다.'],
-    ['문서가 밖으로 나가나요?', '읽기·고치기·검색은 모두 폰 안에서만 처리합니다. 문서가 밖으로 나가는 건 직접 공유하거나 ‘AI에게 분석 맡기기’로 AI 앱에 보낼 때뿐이에요.'],
+    ['문서가 밖으로 나가나요?', '읽기·고치기·검색·‘이 폰에서 요약’은 모두 폰 안에서만 처리합니다. 문서가 밖으로 나가는 건 직접 공유하거나 ‘AI에게 분석 맡기기’로 AI 앱에 보낼 때뿐이에요.'],
+    ['‘이 폰에서 요약’이 안 보여요.', 'Gemini Nano를 지원하는 일부 최신 폰(갤럭시 Z 폴드7 등)에서만 보입니다. 다른 폰에서는 <b>AI에게 분석 맡기기</b>로 Gemini·ChatGPT·Claude 앱에 맡기면 돼요.'],
     ['‘모든 파일 접근’ 권한은 왜 필요한가요?', '폰 안의 문서를 찾아 보여 주는 데만 씁니다. 원하지 않으면 폴더만 골라서 쓸 수도 있어요.'],
     ['정말 무료인가요?', '네, 무료입니다. 화면 아래에 배너 광고가 나올 수 있고, 설정에서 한 번 결제로 광고를 없앨 수 있어요.'],
     ['안 열리는 문서도 있나요?', '작성자가 보호해 둔 배포용 한글 문서는 볼 수만 있고 고치거나 AI로 보낼 수 없습니다. 옛 워드(.doc)나 Apple 문서에 걸린 암호는 아직 열지 못해요. 안 열리거나 깨지는 문서가 있으면 아래 문의로 알려 주세요.'],
@@ -102,7 +124,7 @@ const ko = {
 
 const en: typeof ko = {
   metaTitle: 'SmartDocument — Document Reader & Editor for Android: Intro Video and User Guide',
-  metaDesc: 'A free Android app that finds, opens, edits and sends Word, Excel, PowerPoint, PDF and HWP files from one screen. Watch the intro video and follow the illustrated user guide.',
+  metaDesc: 'A free Android app that finds, opens, edits and sends Word, Excel, PowerPoint, PDF and HWP files from one screen — now with PDF compress, password and split, document templates and on-device AI summaries. Watch the intro video and follow the illustrated user guide.',
   kicker: 'An app by MeNewSoft · Android · Free',
   name: 'SmartDocument',
   tagline: 'Every document on your phone, in one hand.',
@@ -110,7 +132,15 @@ const en: typeof ko = {
   install: 'Get it free on Google Play',
   toGuide: 'Read the guide',
   badges: ['Free', 'No sign-up', 'Works offline', '40+ file types', 'English · 한국어 · 日本語 · Español'],
-  toc: [['video', 'Intro video'], ['features', 'Features'], ['formats', 'File types'], ['guide', 'User guide'], ['faq', 'FAQ'], ['install', 'Install']],
+  toc: [['new', 'What’s new'], ['video', 'Intro video'], ['features', 'Features'], ['formats', 'File types'], ['guide', 'User guide'], ['faq', 'FAQ'], ['install', 'Install']],
+  newLabel: 'What’s new · version 1.2',
+  newTitle: 'PDF tools, templates and on-device AI summaries',
+  newItems: [
+    { img: 'new_compress_en.jpg', pos: 'bottom', alt: 'Compress PDF sheet: Normal (still sharp for printing) and Strong (smallest, for messages and email)', title: 'Compress, lock and split PDFs', body: 'Shrink photo-heavy PDFs so they’re easy to send, add an AES-256 password, and split by page or page range. Merge, sign and scan are on the home screen too.', to: 'g10' },
+    { img: 'new_form_en.jpg', alt: 'Resume template form with name, job title and phone fields and a file format choice', title: 'Make it from a template', body: 'Resume, cover letter, resignation letter, invoice, receipt, meeting minutes and more. Fill in what you know and get a Word, Hangul or PDF document.', to: 'g11' },
+    { img: 'new_ai_ko.jpg', alt: 'On-device AI summary screen with four bullet points and Copy, Share, Save as document buttons (Korean interface)', title: 'Summarize on this phone', body: 'On phones with Gemini Nano (e.g. Galaxy Z Fold7) documents are summarized on the phone itself — nothing is uploaded, and no internet connection is needed.', to: 'g12' },
+  ],
+  newMore: 'How to use it',
   videoLabel: 'Intro video',
   videoTitle: 'SmartDocument in 80 seconds',
   videoBody: 'Recorded from the real app: finding documents, editing HWP and Excel files, sending as PDF and asking AI for a summary. (Narration in Korean.)',
@@ -127,6 +157,10 @@ const en: typeof ko = {
     ['🤖', 'Ask AI to analyze', 'Pick summary, key points, table analysis, review or plain-language explanation and hand the file to Gemini, ChatGPT or Claude. Formats AI apps can’t read are converted first.'],
     ['🔐', 'Open password-protected files', 'Enter the password to open protected PDFs, HWP, Word, Excel and PowerPoint files in read-only mode.'],
     ['🛡️', 'Your originals stay safe', 'Every save keeps the previous version on the phone so you can roll back. Documents are processed on the phone, never sent to our servers.'],
+    ['🗜️', 'Compress, lock, split PDFs', 'Make photo-heavy PDFs lighter (normal or strong), add an AES-256 password, split by page or range. Merge, sign, organize pages, scan and photos→PDF too.'],
+    ['📝', 'Templates', 'Resume, cover letter, resignation letter, invoice, receipt, meeting minutes and more. Fill in a few fields and you’re done.'],
+    ['💾', 'Save as classic HWP', 'Templates, conversions and text-from-photo results can be saved as HWPX or as the older HWP format.'],
+    ['📱', 'On-device AI summary', 'On phones with Gemini Nano, summarize without uploading anything — then copy, share or save it as a document.'],
   ],
   forTitle: 'Made for',
   forList: [
@@ -168,11 +202,20 @@ const en: typeof ko = {
       body: ['Enter the password for protected PDFs (bank or payslip statements), HWP, Word, Excel or PowerPoint files and they open <b>read-only</b>.', 'The original file keeps its password. Need an unprotected copy? Use <b>More → Save as</b>.'] },
     { id: 'g9', title: 'Settings', imgs: [['6_settings.jpg', 'Settings screen: language, document search, how to use, tap action']],
       body: ['<b>When I tap a document</b>: ask / open to read / open to edit.', '<b>Keep previous versions</b>: each save keeps the old content so you can restore it from Info & version history (5–50 versions).', '<b>Search document text</b>, <b>hidden files</b>, <b>scan again now</b>, language and the intro tour are here too.'] },
+    { id: 'g10', title: 'Compress, lock and split PDFs', imgs: [['new_compress_en.jpg', 'Compress PDF sheet: Normal or Strong'], ['new_pdftools_en.jpg', 'More PDF tools: Split PDF, Add a password, Organize pages, Photos → PDF']],
+      caps: ['① Home › Compress PDF → pick a file and a strength', '② Home › More PDF tools'],
+      body: ['Tap <b>Compress PDF</b> under <b>Tools</b> on the home screen, pick a PDF and choose <b>Normal</b> (still sharp for printing) or <b>Strong</b> (smallest, for messages and email). The original stays; a new file is saved.', '<b>More PDF tools</b> adds an <b>AES-256 password</b> (typed twice), <b>splits</b> a PDF into single pages or page ranges like “1-2, 3”, <b>organizes pages</b> (rotate, delete, reorder) and turns <b>photos into a PDF</b>.', 'A PDF that is already small may not shrink further — the app tells you when that happens.'] },
+    { id: 'g11', title: 'Make a document from a template', imgs: [['new_templates_en.jpg', 'Template list: Jobs (Resume, Cover letter) and Work (Resignation letter, Meeting minutes)'], ['new_form_en.jpg', 'Resume form with a file format choice']],
+      caps: ['① Home › Templates', '② Fill in what you know, pick a format'],
+      body: ['Tap <b>Tools › Templates</b> on the home screen and pick one — resume, cover letter, resignation letter, meeting minutes, invoice, receipt (Korean has 12 templates, English, Japanese and Spanish 6 each).', 'Fill in only what you know. Blank fields stay as <b>[item]</b> so you can complete them in the document later.', 'Save as <b>Word (DOCX)</b>, <b>Hangul (HWPX)</b> or <b>PDF</b>. The new document opens right away and can be edited.', 'Templates are general examples for reference; if an organization has its own form, adjust it to match.'] },
+    { id: 'g12', title: 'Summarize on this phone (no upload)', imgs: [['new_ai_ko.jpg', 'On-device AI summary result (Korean interface)']],
+      body: ['On phones with Gemini Nano (e.g. Galaxy Z Fold7), <b>More → Ask AI to analyze</b> shows <b>“Summarize on this phone (no upload)”</b> at the top.', 'The summary appears as it’s written. The document never leaves the phone and no internet connection is needed; the AI model may download once the first time.', '<b>Copy</b>, <b>Share</b> or <b>Save as document</b>. If a summary looks wrong, tap <b>“Report a problem with this summary”</b>.', 'Keep the app open with the screen on while it summarizes. On phones without Gemini Nano the button doesn’t appear — use “Ask AI to analyze” as before.'] },
   ],
   faqLabel: 'FAQ',
   faq: [
     ['A file I got in a messenger isn’t in the list.', 'Recent Android versions block other apps from reading some messengers’ private folders. Open the file in the messenger, choose <b>Share / Open with → SmartDocument</b>, and a copy is kept so it shows up from then on.'],
-    ['Do my documents leave the phone?', 'Reading, editing and searching all happen on the phone. A document only leaves when you share it yourself or send it to an AI app with “Ask AI to analyze”.'],
+    ['Do my documents leave the phone?', 'Reading, editing, searching and “Summarize on this phone” all happen on the phone. A document only leaves when you share it yourself or send it to an AI app with “Ask AI to analyze”.'],
+    ['I don’t see “Summarize on this phone”.', 'It only appears on recent phones that support Gemini Nano (e.g. Galaxy Z Fold7). On other phones, use <b>Ask AI to analyze</b> to hand the file to Gemini, ChatGPT or Claude.'],
     ['Why does it ask for “All files access”?', 'Only to find and list the documents on your phone. If you prefer, you can pick folders instead.'],
     ['Is it really free?', 'Yes. A banner ad may appear at the bottom; a one-time purchase in Settings removes ads.'],
     ['Are there files it can’t open?', 'Distribution-protected HWP files can be viewed but not edited or sent to AI. Passwords on old Word (.doc) and Apple documents aren’t supported yet. If something won’t open or looks broken, please tell us.'],
@@ -218,6 +261,23 @@ const jsonLd = {
         </div>
       </div>
       <nav class="wrap sd-toc">{c.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    </section>
+
+    <section id="new" class="sd-sec sd-new">
+      <div class="wrap">
+        <p class="section-label">{c.newLabel}</p>
+        <h2>{c.newTitle}</h2>
+        <div class="sd-new-grid">
+          {c.newItems.map((n) => (
+            <article class="sd-new-card">
+              <a href={`#${n.to}`} class="sd-new-img"><img src={IMG + n.img} alt={n.alt} loading="lazy" style={n.pos ? `object-position:${n.pos}` : undefined} /></a>
+              <b>{n.title}</b>
+              <p>{n.body}</p>
+              <a class="sd-new-more" href={`#${n.to}`}>{c.newMore} →</a>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
 
     <section id="video" class="sd-sec">
@@ -278,7 +338,7 @@ const jsonLd = {
         <p class="sd-muted">{c.guideLead}</p>
         <ol class="sd-steps-toc">{c.steps.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
         {c.steps.map((s, i) => (
-          <article class={`sd-step${s.imgs.length > 1 ? ' multi' : ''}`} id={s.id}>
+          <article class={`sd-step${s.imgs.length > 1 ? ' multi' : ''}${s.imgs.length === 2 ? ' two' : ''}`} id={s.id}>
             <div class="sd-step-text">
               <span class="sd-num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.title}</h3>
@@ -370,6 +430,14 @@ const jsonLd = {
   .sd-short:hover .sd-playbtn { background: #e62117; }
   .sd-shorts figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
 
+  .sd-new { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent); }
+  .sd-new-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 18px; }
+  .sd-new-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+  .sd-new-img { display: block; height: 340px; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; background: var(--bg-elev2); }
+  .sd-new-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .sd-new-card b { color: var(--fg-strong); font-size: 18px; margin-bottom: 6px; }
+  .sd-new-card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.65; flex: 1; }
+  .sd-new-more { font-size: 14px; }
   .sd-feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
   .sd-feat { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
   .sd-ico { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--accent); background: var(--bg-elev2); border-radius: 10px; margin-bottom: 10px; }
@@ -395,6 +463,7 @@ const jsonLd = {
   .sd-step li { margin: 0 0 8px; line-height: 1.7; }
   .sd-step-imgs { display: grid; gap: 14px; }
   .sd-step.multi .sd-step-imgs { grid-template-columns: repeat(4, 1fr); }
+  .sd-step.two .sd-step-imgs { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
   .sd-step-imgs figure { margin: 0; }
   .sd-step-imgs img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
   .sd-step-imgs figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; }
@@ -411,6 +480,7 @@ const jsonLd = {
 
   @media (max-width: 900px) {
     .sd-feats { grid-template-columns: repeat(2, 1fr); }
+    .sd-new-grid { grid-template-columns: 1fr; max-width: 520px; }
     .sd-shorts { grid-template-columns: repeat(2, 1fr); }
     .sd-step.multi .sd-step-imgs { grid-template-columns: repeat(2, 1fr); }
     .sd-steps-toc { columns: 2; }
