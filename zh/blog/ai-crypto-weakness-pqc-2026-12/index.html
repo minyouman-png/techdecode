@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-Hans"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速 — MeNew Soft</title><meta name="description" content="11月30日，Anthropic公布了借助未发布的Claude模型得出的格密码理论成果；12月5日，又与OpenAI发表联合声明，称各自发现了部分互联网加密的弱点。哪些是事实、哪些是夸大，普通用户和开发者现在该做什么，本文一次讲清。"><meta name="google-site-verification" content="Vlehh_NC5drUpj3OCzbr48VPtCNTlL20dHI1HQCL4Ok"><meta name="naver-site-verification" content="8308368b2377cbbbd03c2db29c88cf5524ea888d"><link rel="canonical" href="https://menewsoft.com/zh/blog/ai-crypto-weakness-pqc-2026-12/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)"><link rel="alternate" hreflang="ko" href="https://menewsoft.com/blog/ai-crypto-weakness-pqc-2026-12/"><link rel="alternate" hreflang="en" href="https://menewsoft.com/en/blog/ai-crypto-weakness-pqc-2026-12/"><link rel="alternate" hreflang="ja" href="https://menewsoft.com/ja/blog/ai-crypto-weakness-pqc-2026-12/"><link rel="alternate" hreflang="es" href="https://menewsoft.com/es/blog/ai-crypto-weakness-pqc-2026-12/"><link rel="alternate" hreflang="zh" href="https://menewsoft.com/zh/blog/ai-crypto-weakness-pqc-2026-12/"><link rel="alternate" hreflang="x-default" href="https://menewsoft.com/blog/ai-crypto-weakness-pqc-2026-12/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="es_ES"><meta property="article:published_time" content="2026-12-07T11:00:00.000Z"><meta property="og:title" content="AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速 — MeNew Soft"><meta property="og:description" content="11月30日，Anthropic公布了借助未发布的Claude模型得出的格密码理论成果；12月5日，又与OpenAI发表联合声明，称各自发现了部分互联网加密的弱点。哪些是事实、哪些是夸大，普通用户和开发者现在该做什么，本文一次讲清。"><meta property="og:url" content="https://menewsoft.com/zh/blog/ai-crypto-weakness-pqc-2026-12/"><meta property="og:site_name" content="MeNew Soft"><meta property="og:image" content="https://menewsoft.com/og/blog/ai-crypto-weakness-pqc-2026-12.zh.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://menewsoft.com/og/blog/ai-crypto-weakness-pqc-2026-12.zh.png"><link rel="sitemap" href="/sitemap-index.xml"><!-- ★2026-12-07: 블로그를 5개 언어 모두 색인하면서 언어별 RSS 링크를 되살렸다(네이버·빙 등이 새 글을 빨리 찾는다). --><link rel="alternate" type="application/rss+xml" title="MeNew Soft RSS" href="/zh/rss.xml"><!-- GoatCounter 방문자 집계 (쿠키 없음, localhost 자동 제외) --><script data-goatcounter="https://minyouman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- 사이트 이름 별칭 (한글 표기 검색 대응) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MeNew Soft","alternateName":["menewsoft","menewsoft.com","미뉴소프트","메뉴소프트","Tech Decode"],"url":"https://menewsoft.com/"}</script><link rel="stylesheet" href="/_astro/smartdocument.Bhj8vyec.css">
+<style>.related[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:48px auto 0;padding-top:8px}.game-break[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:34px auto 0;display:flex;align-items:center;gap:20px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg-elev)}.gb-cover[data-astro-cid-y2nmntto]{flex:none;width:190px;aspect-ratio:16 / 10;display:block;background:#1a2433}.gb-cover[data-astro-cid-y2nmntto] img[data-astro-cid-y2nmntto]{width:100%;height:100%;object-fit:cover;display:block}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 14px 0;min-width:0}.gb-label[data-astro-cid-y2nmntto]{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}.gb-body[data-astro-cid-y2nmntto] h3[data-astro-cid-y2nmntto]{margin:0 0 8px;font-family:var(--serif);font-size:1.15rem;color:var(--fg-strong)}.gb-play[data-astro-cid-y2nmntto]{color:var(--accent);font-weight:600;font-size:14.5px}@media(max-width:560px){.game-break[data-astro-cid-y2nmntto]{flex-direction:column;align-items:stretch;gap:0}.gb-cover[data-astro-cid-y2nmntto]{width:100%}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 16px}}
+</style></head> <body> <header class="site-header"> <div class="wrap header-inner"> <a class="brand" href="/zh/">MeNew<span>Soft</span></a> <nav class="nav"> <a href="/zh/">首页</a>  <a href="/en/apps/smartdocument/">SmartDocument</a> <a href="/zh/shops/">本地老店</a> <a href="/zh/news/">商家动态</a> <a href="/zh/games/">游戏厅</a> <a href="/zh/blog/">博客</a>           <a href="/zh/about/">关于</a> <a href="/zh/contact/">联系</a> <div class="lang-switch" aria-label="Language"> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path> </svg> <ul> <li> <a href="/blog/ai-crypto-weakness-pqc-2026-12/" class hreflang="ko">한국어</a> </li><li> <a href="/en/blog/ai-crypto-weakness-pqc-2026-12/" class hreflang="en">English</a> </li><li> <a href="/ja/blog/ai-crypto-weakness-pqc-2026-12/" class hreflang="ja">日本語</a> </li><li> <a href="/es/blog/ai-crypto-weakness-pqc-2026-12/" class hreflang="es">Español</a> </li><li> <a href="/zh/blog/ai-crypto-weakness-pqc-2026-12/" class="active" hreflang="zh">中文</a> </li> </ul> </div> </nav> </div> </header> <main> <article class="article"><div class="wrap"><div class="article-head"><a class="cat" href="/zh/category/ai/">人工智能</a><h1>AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速</h1><p class="post-meta">menew · <time datetime="2026-12-07T11:00:00.000Z">2026年12月7日</time></p></div><div class="ad-slot" data-ad-slot="article-top"></div><div class="post-body"><p>上周的安全新闻几乎被同一件事占满：<strong>“AI找到了互联网加密的弱点。”</strong> 光看标题，仿佛银行App和聊天软件马上就要被攻破。可把官方声明和主要报道逐一读下来，画面就不一样了。<strong>目前没有任何一种在用的加密被攻破。</strong> 只是，“迟早要换的加密”的更换时钟明显加快了。本文按日期梳理这一周的各项发布，滤掉夸大的说法，再写下现在该做什么。</p>
+<blockquote>
+<p>事先说明：MeNew Soft在开发App和游戏时会使用包括Claude在内的AI工具。本文不偏袒任何一家公司，而是对照官方声明与多家媒体的报道写成。</p>
+</blockquote>
+<h2 id="这一周发生了什么">这一周发生了什么</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>日期</th><th>谁</th><th>做了什么</th></tr></thead><tbody><tr><td>11月30日</td><td>Anthropic</td><td>公布由未发布Claude模型协助完成的<strong>4篇格密码理论论文</strong></td></tr><tr><td>12月1日</td><td>主要媒体</td><td>CNBC、Malwarebytes等首批报道，强调”并非迫在眉睫的威胁”</td></tr><tr><td>12月2日</td><td>美国NSA、CISA、国家网络总监办公室</td><td>警告AI解数学题的能力对加密构成威胁，敦促向抗量子密码迁移</td></tr><tr><td>12月3日</td><td>美国NIST</td><td>表示仍然信任本机构的抗量子密码标准（据报道）</td></tr><tr><td>12月5日</td><td>OpenAI与Anthropic联合声明</td><td>在测试未发布模型时<strong>各自独立发现部分互联网加密的弱点</strong>，并已报告美国政府</td></tr></tbody></table>
+<h3 id="-11月30日anthropic的理论成果">① 11月30日，Anthropic的理论成果</h3>
+<p>据<a href="https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html">CNBC报道</a>，Anthropic表示其内部Claude模型帮助找到了一种<strong>理论上的量子算法</strong>。该算法能比以往更高效地求解美国两项抗量子密码标准——用于密钥交换的<strong>ML-KEM</strong>和用于数字签名的<strong>ML-DSA</strong>——所依赖的数学问题。</p>
+<p>关键在后面。据<a href="https://www.malwarebytes.com/blog/ai/2026/12/can-ai-break-post-quantum-encryption-heres-what-anthropic-found">Malwarebytes的梳理</a>，在实际使用的密钥规模下，这种方法<strong>比已知攻击慢得多</strong>，也没有让普通计算机上的攻击变快。提前拿到论文进行审阅的外部密码学家团体CIRG认为，这一攻击距离攻破NIST标准”还差得很远”。但他们同时建议<strong>”继续推进向抗量子密码的迁移”</strong>，并补充说这一攻击可能在不久后得到改进。</p>
+<p>归纳一下：<strong>对建立在”结构化格”这一特定数学之上的密码，人们的长期信心略有动摇。</strong> 没有任何东西被攻破。</p>
+<h3 id="-12月2日美国政府的警告">② 12月2日，美国政府的警告</h3>
+<p>据<a href="https://www.digitaltoday.co.kr/en/view/135618/openai-anthropic-find-new-weakness-in-internet-encryption-why-alarm-if-no-immediate-risk">Digital Today</a>和<a href="https://breachnews.com/research/anthropic-openai-ai-cryptography-weaknesses/">Breach News</a>报道，NSA、CISA和白宫国家网络总监办公室就AI解数学题能力增强所带来的加密威胁发出警告。他们特别强调的是<strong>”现在收集，日后解密（harvest now, decrypt later）“</strong>：把现在传输的密文存下来，等将来有了更强的技术再破解。越是需要长期保密的信息，越应该现在就更换加密。</p>
+<h3 id="-12月5日openai与anthropic联合声明">③ 12月5日，OpenAI与Anthropic联合声明</h3>
+<p>故事到这里又多了一层。两家公司在联合声明中表示，过去几个月在测试未发布模型的过程中，<strong>各自独立发现了互联网所用部分加密的弱点</strong>。声明的核心有三句话：</p>
+<ul>
+<li>弱点<strong>原本就存在于数学本身</strong>。</li>
+<li><strong>对普通大众不构成迫在眉睫的威胁。</strong></li>
+<li><strong>不影响NIST发布的抗量子标准。</strong> 新标准依赖不同的数学原理，不存在同样的弱点。这也与11月30日的格密码论文无关。</li>
+</ul>
+<p>反过来读，弱点在于<strong>目前广泛使用的传统加密</strong>一侧。所以声明的结论也是”尽快迁移到新标准”。</p>
+<p>据称，两家公司第一时间向美国政府报告了这些弱点，并与政府协调了公开什么、何时公开。它们表示，将在<strong>2027年上半年</strong>前完成自家系统的抗量子密码迁移——原本这件事被排在”几年之后”。两家还表示，今后在发布模型前会测试其密码攻击能力，并加入安全措施，防止模型协助开发针对广泛使用的加密的新攻击。</p>
+<h2 id="需要打个折扣听的说法">需要打个折扣听的说法</h2>
+<p>同一周出现的文章里，也有不少跑在了事实前面。</p>
+<ul>
+<li><strong>“哪种加密变弱了”并未公开。</strong> 两家公司没有点名任何算法，也没有发布论文或实际攻击演示。“RSA被攻破了""椭圆曲线（P-256）被攻破了”之类的文章，都是未经证实的传言。Breach News也将其标为未证实。</li>
+<li><strong>“安全大地震""红色警报”之类的标题</strong>，与报道正文里”并非迫在眉睫的威胁”自相矛盾。</li>
+<li><strong>催你马上购买”量子安全”产品的广告</strong>可以无视。Malwarebytes也给出了同样的建议。</li>
+</ul>
+<h2 id="那么现在该做什么">那么现在该做什么</h2>
+<p><strong>普通用户</strong>要做的事不多。银行、聊天软件、密码并没有在今天变得危险。</p>
+<ol>
+<li>把操作系统、浏览器和App<strong>更新到最新</strong>。加密的更换最终都会通过更新到来。</li>
+<li>每个服务使用不同的密码，尽可能开启<strong>通行密钥（Passkey）和两步验证</strong>。</li>
+<li>凡是”你的加密已被攻破”的短信或邮件，一律当作钓鱼。</li>
+</ol>
+<p><strong>企业和开发者</strong>是时候把这件事从”总有一天”变成<strong>”写进计划表的事”</strong>了。</p>
+<ol>
+<li><strong>先列一份清单：在哪里用了哪种加密。</strong> 包括VPN、TLS证书、代码签名、固件，乃至设备里的安全芯片。</li>
+<li>在支持的地方，开启传统密钥交换与ML-KEM并用的<strong>混合方式</strong>（例如X25519MLKEM768）。主流浏览器和CDN已经支持。</li>
+<li><strong>长期使用的设备和长期保存的数据</strong>优先。要用十年的IoT设备、医疗和金融记录这类需要长期保密的信息，正是”现在收集，日后解密”的目标。</li>
+<li>向供应设备和服务的厂商询问其<strong>抗量子迁移时间表</strong>。</li>
+</ol>
+<h2 id="总结">总结</h2>
+<p>这件事的本质并不是”AI攻破了加密”，而是<strong>AI开始改变数学研究的速度，因此更换加密的日程也在提前</strong>。原本说要好几年的迁移，AI公司自己把它压缩到了一年以内。美国政府也正式喊出了”抓紧”。眼下没什么好害怕的。只是对开发者来说，一份拖延已久的作业到期了。</p>
+<h3 id="来源">来源</h3>
+<ul>
+<li><a href="https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html">CNBC — Anthropic says cryptography standards are vulnerable, but it poses no immediate threat (2026-12-01)</a></li>
+<li><a href="https://www.malwarebytes.com/blog/ai/2026/12/can-ai-break-post-quantum-encryption-heres-what-anthropic-found">Malwarebytes — Can AI break post-quantum encryption? Here’s what Anthropic found</a></li>
+<li><a href="https://breachnews.com/research/anthropic-openai-ai-cryptography-weaknesses/">Breach News — Anthropic and OpenAI confirm AI models found weaknesses in internet cryptography</a></li>
+<li><a href="https://www.digitaltoday.co.kr/en/view/135618/openai-anthropic-find-new-weakness-in-internet-encryption-why-alarm-if-no-immediate-risk">Digital Today — OpenAI, Anthropic find new weakness in internet encryption</a></li>
+<li><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic — Joint statement on recent advances in cryptography</a></li>
+<li><a href="https://cirg.org/statements/1">CIRG — Statement 1</a></li>
+</ul></div><p class="disclosure">本文可能包含联盟营销链接。文中内容均不构成金融或投资建议。</p><aside class="related" data-astro-cid-y2nmntto><p class="section-label" data-astro-cid-y2nmntto>继续阅读</p><ul class="post-list compact" data-astro-cid-y2nmntto><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/smartdocument-guide-2026/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>手机怎么打开KakaoTalk收到的HWP文件？HWP阅读器、文档阅读器应用SmartDocument使用指南</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/ai-model-race-2026-10/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>Claude vs ChatGPT vs Gemini，2026年10月成绩单：从基准测试、实测与价格看三强格局与未来走向</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/candklab-partner-site-2026/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>一起成长的邻居网站：C&amp;K LAB 介绍</h3></a></li></ul></aside><aside class="game-break" data-astro-cid-y2nmntto> <a class="gb-cover" href="/play/fruit-blocks/?lang=zh" target="_blank" rel="noopener" title="在新标签页打开" data-astro-cid-y2nmntto> <img src="/games/fruit/cover.jpg" alt="水果方块" loading="lazy" data-astro-cid-y2nmntto> </a> <div class="gb-body" data-astro-cid-y2nmntto> <p class="gb-label" data-astro-cid-y2nmntto>休息一下——玩一局 AI 制作的游戏</p> <h3 data-astro-cid-y2nmntto>水果方块</h3> <a class="gb-play" href="/play/fruit-blocks/?lang=zh" target="_blank" rel="noopener" data-astro-cid-y2nmntto>▶ 立即游玩</a> </div> </aside> </div></article><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速","description":"11月30日，Anthropic公布了借助未发布的Claude模型得出的格密码理论成果；12月5日，又与OpenAI发表联合声明，称各自发现了部分互联网加密的弱点。哪些是事实、哪些是夸大，普通用户和开发者现在该做什么，本文一次讲清。","inLanguage":"zh-Hans","datePublished":"2026-12-07T11:00:00.000Z","dateModified":"2026-12-07T11:00:00.000Z","author":{"@type":"Person","name":"menew","url":"https://menewsoft.com/zh/about/"},"publisher":{"@type":"Organization","name":"MeNew Soft","url":"https://menewsoft.com/","logo":{"@type":"ImageObject","url":"https://menewsoft.com/logo-512.png"}},"image":"https://menewsoft.com/og/blog/ai-crypto-weakness-pqc-2026-12.zh.png","url":"https://menewsoft.com/zh/blog/ai-crypto-weakness-pqc-2026-12/","mainEntityOfPage":{"@type":"WebPage","@id":"https://menewsoft.com/zh/blog/ai-crypto-weakness-pqc-2026-12/"},"isPartOf":{"@type":"Blog","name":"MeNew Soft 博客","url":"https://menewsoft.com/zh/blog/"},"articleSection":"ai"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeNew Soft","item":"https://menewsoft.com/zh/"},{"@type":"ListItem","position":2,"name":"MeNew Soft 博客","item":"https://menewsoft.com/zh/blog/"},{"@type":"ListItem","position":3,"name":"AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速","item":"https://menewsoft.com/zh/blog/ai-crypto-weakness-pqc-2026-12/"}]}]</script> </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="wrap" data-astro-cid-sz7xmlte> <div class="foot-top" data-astro-cid-sz7xmlte> <span class="foot-brand" data-astro-cid-sz7xmlte>MeNew Soft</span> <div class="links" data-astro-cid-sz7xmlte> <!-- ⚠️2026-08-20 복귀: 블로그·용어사전·도구를 다시 건다. 상단 메뉴는 칸이 좁아 글까지만
+             넣었고(Header.astro 주석), 용어사전·도구로 가는 유일한 길이 여기다. --> <a href="/zh/" data-astro-cid-sz7xmlte>首页</a> <a href="/zh/shops/" data-astro-cid-sz7xmlte>本地老店</a> <a href="/zh/news/" data-astro-cid-sz7xmlte>商家动态</a> <a href="/zh/games/" data-astro-cid-sz7xmlte>游戏厅</a> <a href="/zh/blog/" data-astro-cid-sz7xmlte>博客</a> <a href="/zh/glossary/" data-astro-cid-sz7xmlte>术语表</a> <a href="/zh/tools/" data-astro-cid-sz7xmlte>工具</a>     <a href="/zh/about/" data-astro-cid-sz7xmlte>关于</a> <a href="/zh/contact/" data-astro-cid-sz7xmlte>联系</a> <a href="/zh/privacy/" data-astro-cid-sz7xmlte>Privacy</a> </div> </div> <p class="foot-note" data-astro-cid-sz7xmlte>© 2026 MeNew Soft · menewsoft.com — 我们为街边小店制作网页。若登记内容有误，请告知我们。</p> <p class="foot-visits" id="footVisits" hidden data-astro-cid-sz7xmlte>
+👁 今日 <b id="fvToday" data-astro-cid-sz7xmlte>–</b> · 累计 <b id="fvTotal" data-astro-cid-sz7xmlte>–</b> </p> </div> </footer>  <script>
+  // GoatCounter 공개 카운터 API로 오늘/전체 방문수 표시 (실패 시 조용히 숨김 유지)
+  (function () {
+    var base = 'https://minyouman.goatcounter.com/counter/';
+    function num(s) { return (s || '').replace(/[^0-9]/g, ''); }
+    function get(url) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      });
+    }
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    Promise.all([
+      get(base + 'TOTAL.json?start=' + today),
+      get(base + 'TOTAL.json')
+    ]).then(function (res) {
+      var t = num(res[0].count), a = num(res[1].count);
+      if (t === '' || a === '') return;
+      document.getElementById('fvToday').textContent = Number(t).toLocaleString();
+      document.getElementById('fvTotal').textContent = Number(a).toLocaleString();
+      document.getElementById('footVisits').hidden = false;
+    }).catch(function () { /* 계정 미생성·차단기 등 → 표시 생략 */ });
+  })();
+</script> </body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="zh-Hans"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>用Mac mini跑本地大模型（LLM）意味着什么——M6与M5 Pro改变了这笔账 — MeNew Soft</title><meta name="description" content="2026年8月，Mac mini换上M6与M5 Pro，苹果整场发布会都把端侧AI摆在最前面。本文梳理Mac mini本地部署LLM在结构上的优势，以及参数表上看不到的坑。先说结论：首先要看的不是GPU核心数，而是内存。"><meta name="google-site-verification" content="Vlehh_NC5drUpj3OCzbr48VPtCNTlL20dHI1HQCL4Ok"><meta name="naver-site-verification" content="8308368b2377cbbbd03c2db29c88cf5524ea888d"><link rel="canonical" href="https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)"><link rel="alternate" hreflang="ko" href="https://menewsoft.com/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="en" href="https://menewsoft.com/en/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="ja" href="https://menewsoft.com/ja/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="es" href="https://menewsoft.com/es/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="zh" href="https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="x-default" href="https://menewsoft.com/blog/mac-mini-local-llm-2026/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="es_ES"><meta property="article:published_time" content="2026-08-28T10:00:00.000Z"><meta property="og:title" content="用Mac mini跑本地大模型（LLM）意味着什么——M6与M5 Pro改变了这笔账 — MeNew Soft"><meta property="og:description" content="2026年8月，Mac mini换上M6与M5 Pro，苹果整场发布会都把端侧AI摆在最前面。本文梳理Mac mini本地部署LLM在结构上的优势，以及参数表上看不到的坑。先说结论：首先要看的不是GPU核心数，而是内存。"><meta property="og:url" content="https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/"><meta property="og:site_name" content="MeNew Soft"><meta property="og:image" content="https://menewsoft.com/og/blog/mac-mini-local-llm-2026.zh.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="用Mac mini跑本地大模型（LLM）意味着什么——M6与M5 Pro改变了这笔账"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://menewsoft.com/og/blog/mac-mini-local-llm-2026.zh.png"><link rel="sitemap" href="/sitemap-index.xml"><!-- ★2026-12-07: 블로그를 5개 언어 모두 색인하면서 언어별 RSS 링크를 되살렸다(네이버·빙 등이 새 글을 빨리 찾는다). --><link rel="alternate" type="application/rss+xml" title="MeNew Soft RSS" href="/zh/rss.xml"><!-- GoatCounter 방문자 집계 (쿠키 없음, localhost 자동 제외) --><script data-goatcounter="https://minyouman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- 사이트 이름 별칭 (한글 표기 검색 대응) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MeNew Soft","alternateName":["menewsoft","menewsoft.com","미뉴소프트","메뉴소프트","Tech Decode"],"url":"https://menewsoft.com/"}</script><link rel="stylesheet" href="/_astro/smartdocument.Bhj8vyec.css">
+<style>.related[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:48px auto 0;padding-top:8px}.game-break[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:34px auto 0;display:flex;align-items:center;gap:20px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg-elev)}.gb-cover[data-astro-cid-y2nmntto]{flex:none;width:190px;aspect-ratio:16 / 10;display:block;background:#1a2433}.gb-cover[data-astro-cid-y2nmntto] img[data-astro-cid-y2nmntto]{width:100%;height:100%;object-fit:cover;display:block}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 14px 0;min-width:0}.gb-label[data-astro-cid-y2nmntto]{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}.gb-body[data-astro-cid-y2nmntto] h3[data-astro-cid-y2nmntto]{margin:0 0 8px;font-family:var(--serif);font-size:1.15rem;color:var(--fg-strong)}.gb-play[data-astro-cid-y2nmntto]{color:var(--accent);font-weight:600;font-size:14.5px}@media(max-width:560px){.game-break[data-astro-cid-y2nmntto]{flex-direction:column;align-items:stretch;gap:0}.gb-cover[data-astro-cid-y2nmntto]{width:100%}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 16px}}
+</style></head> <body> <header class="site-header"> <div class="wrap header-inner"> <a class="brand" href="/zh/">MeNew<span>Soft</span></a> <nav class="nav"> <a href="/zh/">首页</a>  <a href="/en/apps/smartdocument/">SmartDocument</a> <a href="/zh/shops/">本地老店</a> <a href="/zh/news/">商家动态</a> <a href="/zh/games/">游戏厅</a> <a href="/zh/blog/">博客</a>           <a href="/zh/about/">关于</a> <a href="/zh/contact/">联系</a> <div class="lang-switch" aria-label="Language"> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path> </svg> <ul> <li> <a href="/blog/mac-mini-local-llm-2026/" class hreflang="ko">한국어</a> </li><li> <a href="/en/blog/mac-mini-local-llm-2026/" class hreflang="en">English</a> </li><li> <a href="/ja/blog/mac-mini-local-llm-2026/" class hreflang="ja">日本語</a> </li><li> <a href="/es/blog/mac-mini-local-llm-2026/" class hreflang="es">Español</a> </li><li> <a href="/zh/blog/mac-mini-local-llm-2026/" class="active" hreflang="zh">中文</a> </li> </ul> </div> </nav> </div> </header> <main> <article class="article"><div class="wrap"><div class="article-head"><a class="cat" href="/zh/category/ai/">人工智能</a><h1>用Mac mini跑本地大模型（LLM）意味着什么——M6与M5 Pro改变了这笔账</h1><p class="post-meta">menew · <time datetime="2026-08-28T10:00:00.000Z">2026年8月28日</time></p></div><div class="ad-slot" data-ad-slot="article-top"></div><div class="post-body"><p>如今个人或小团队想在本地跑LLM时，选择大致收窄到三种：插着游戏显卡的Windows PC、租用云GPU，以及Mac。其中Mac mini被提到的次数格外多，这不只是因为”它是苹果产品”，而是有结构上的原因。</p>
+<p>2026年8月25日，<a href="https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/">新款Mac mini换上了M6和M5 Pro</a>，苹果整场发布会都把端侧AI摆在最前面。借这个时间点，来梳理一下Mac mini作为本地LLM机器，好在哪里、又有哪些不足。</p>
+<h2 id="统一内存近乎作弊的结构">统一内存：近乎”作弊”的结构</h2>
+<p>跑本地LLM时最先撞上的墙不是速度，而是模型能不能装进内存。装不进去，就不是慢的问题，而是根本跑不了。</p>
+<p>在普通PC上，这堵墙就是显卡的显存（VRAM）。显存很贵，更重要的是不好扩充。消费级顶级显卡也就32GB左右，再往上就得换成数据中心级的卡，价格直接多一位数。</p>
+<p>Mac的CPU和GPU共享同一块统一内存。所以只要把系统内存配大，那就是能装模型的空间。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>产品</th><th>芯片</th><th>最大统一内存</th></tr></thead><tbody><tr><td>Mac mini</td><td>M6</td><td>32GB</td></tr><tr><td>Mac mini</td><td>M5 Pro</td><td>64GB</td></tr><tr><td>Mac Studio</td><td>M5 Max</td><td>128GB</td></tr><tr><td>Mac Studio</td><td>M5 Ultra</td><td><strong>512GB</strong></td></tr></tbody></table>
+<p>个人把一块512GB的”GPU”摆上桌面，走其他路线基本不现实。当然这套配置<a href="https://www.apple.com/kr/shop/buy-mac/mac-studio">在韩国949万韩元起售</a>，但和用独立GPU凑出同等容量的成本相比，就是另一回事了。</p>
+<p>有一点要注意。<strong>统一内存并不能全部给模型用。</strong> macOS对GPU可占用的内存设有上限，默认值大约在75%左右。可以通过<code>iogpu.wired_limit_mb</code>调整，但操作系统和其他应用也要运行，所以规划时把实际可用量按标称容量的70~80%来算比较稳妥。</p>
+<h2 id="可以24小时开着">可以24小时开着</h2>
+<p>这一点参数表上看不出来，实际使用中却感受很深。</p>
+<p>插着高性能GPU的台式机一上负载就要吃掉几百瓦，风扇也很吵，放在桌边整天开着让人有负担。Mac mini待机功耗非常低，满载时也几乎没有噪音。只有巴掌大小，也不占地方。</p>
+<p>于是就有了”常驻Agent机器”这种用法：让Mac mini一直开着，跑一个本地API服务器，需要时从笔记本或手机连上去用。把代码审查自动化、文档摘要流水线、公司内部搜索后端之类的东西放上去，不花云端费用也能一直运转。</p>
+<p>苹果这次发布会也直接用了”在桌边常驻运行的Agent计算（always-on, deskside agentic computing）“这种说法。这是营销文案，但也反映了人们确实在这样用。</p>
+<h2 id="决定速度的不是核心数而是带宽">决定速度的不是核心数，而是带宽</h2>
+<p>LLM推理分为两个阶段，各自的瓶颈不同。</p>
+<p><strong>提示词处理（prefill）。</strong> 一次性读入输入内容的阶段。瓶颈在算力，GPU性能和专用加速器有影响。体感上就是”第一个字出来之前的等待时间”。</p>
+<p><strong>token生成（decode）。</strong> 一个字一个字吐出回答的阶段。每生成一个token都要从内存读取整个模型权重，所以内存带宽实际上决定了速度上限。体感上就是”文字流出来的速度”。</p>
+<p>所以从本地LLM的角度看Mac的参数，比起GPU核心数，应该先看带宽数字。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>芯片</th><th>内存带宽</th><th>最大内存</th></tr></thead><tbody><tr><td>M4（旧款Mac mini）</td><td>120GB/s</td><td>32GB</td></tr><tr><td>M6（16GB配置）</td><td><strong>153GB/s</strong></td><td>16GB</td></tr><tr><td>M6（24·32GB配置）</td><td>170GB/s</td><td>32GB</td></tr><tr><td>M5 Pro</td><td>307GB/s</td><td>64GB</td></tr><tr><td>M5 Max</td><td>614GB/s</td><td>128GB</td></tr><tr><td>M5 Ultra</td><td>1.2TB/s</td><td>512GB</td></tr></tbody></table>
+<p>跑同一个模型时，大致可以认为生成速度的差距就和这些数字的比例相当。</p>
+<p>这里有一项苹果没在发布资料里加粗强调的内容。<strong>基础款16GB的M6是153GB/s，要升到24GB或32GB才是170GB/s。</strong> 这是9to5Mac<a href="https://9to5mac.com/2026/08/27/m6-mac-mini-three-things-apple-didnt-highlight-in-the-announcement/">点出的发布会上没有强调的内容</a>之一。也就是说，买基础款会<strong>在容量和带宽上同时吃亏</strong>。后面”把内存加上去”的建议，在这里又多了一分分量。</p>
+<p>prefill这一侧在这一代有了大幅改善。每个GPU核心都加入了神经网络加速器（Neural Accelerator），苹果称以LM Studio为基准，<strong>M6的LLM提示词处理性能最高可达M4的4.8倍</strong>。对于把长文档或整个代码库一次性塞进去的用法，这是有意义的差距。</p>
+<h2 id="不同内存容量能跑什么">不同内存容量能跑什么</h2>
+<p>以下是以4比特量化（Q4）为基准的大致感觉。实际上KV缓存会随上下文长度额外占用内存，所以要留出余量。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>统一内存</th><th>现实中能跑的模型</th><th>定位</th></tr></thead><tbody><tr><td>16GB</td><td>7~8B，勉强能跑14B</td><td>摘要、分类、简单的代码辅助</td></tr><tr><td>24~32GB</td><td>14B很从容，27~32B可行</td><td>实用的下限</td></tr><tr><td>64GB</td><td>进入70B级</td><td>可以正经干活</td></tr><tr><td>128GB以上</td><td>100B以上，长上下文也有余量</td><td>专业工作负载</td></tr></tbody></table>
+<p>这里有一个常见的误区。<strong>比起把小模型跑得很快，把大模型跑得慢一点通常更有用。</strong> 与其用14B每秒出40个token，不如用32B每秒出15个token，产出质量更好。速度可以等，但模型的智力不会因为你等着就提高。</p>
+<p>所以如果在旧款M4 32GB和新款M6 16GB之间纠结，就本地LLM用途而言，M4 32GB更有利。32B模型在一台上能跑、在另一台上根本装不进去，这种差距不是带宽能弥补的。</p>
+<h2 id="软件已经成熟">软件已经成熟</h2>
+<p>几年前在Mac上跑LLM还近乎瞎折腾，现在不一样了。</p>
+<p><strong>Ollama。</strong> 一行命令下载并运行模型。会自动开启本地API服务器，方便接入其他应用。入门最省事。</p>
+<p><strong>LM Studio。</strong> 基于图形界面。浏览和下载模型、选择量化、聊天，都能在一个应用里完成。也是苹果引用性能数据时使用的应用。</p>
+<p><strong>llama.cpp。</strong> 需要底层控制时使用。可以精细地调整量化选项和内存分配。</p>
+<p><strong>MLX。</strong> 苹果亲自打造的Apple芯片专用机器学习框架。以统一内存架构为前提设计，在同样的硬件上往往能跑出更好的性能。也可以做微调实验。</p>
+<p>和CUDA生态相比还比较单薄，但对于”下载模型来跑”这个目的，已经绰绰有余。</p>
+<h2 id="隐私与成本">隐私与成本</h2>
+<p>这不是性能话题，却是选择本地LLM的实际理由。</p>
+<p><strong>数据不出门。</strong> 需要处理公司源代码、客户信息、未公开文件时，很多组织干脆禁止调用外部API。如果是内网隔离环境，选择就只有本地。</p>
+<p><strong>token费用为零。</strong> 在反复处理大量文档、或试验性地把提示词跑几百遍的工作中，API费用会迅速累积。本地只花电费。用量大的话，有时几个月就能收回硬件成本。</p>
+<p><strong>随时可用。</strong> 不受服务故障、套餐变更、模型下架、用量限制的影响。下载好的模型会一直留在那里。</p>
+<h2 id="坦白说的缺点">坦白说的缺点</h2>
+<p>为了平衡，这些也必须指出。</p>
+<p><strong>提示词处理速度仍然不及NVIDIA。</strong> 凭借带宽，token生成还撑得住，但在大量灌入输入的场景下，独立GPU明显更快。如果工作流里经常要整份塞入长文档，这个差距会不断累积。</p>
+<p><strong>训练和微调依然吃亏。</strong> 推理没问题，但训练是另一回事。生态和工具都是CUDA那边占压倒性优势。把Mac当作推理机器来看才对。</p>
+<p><strong>内存以后没法加。</strong> 统一内存是焊在芯片上的，买了之后无法升级。这引出了最重要的实务建议：SSD可以用外接的凑合，内存却凑合不了。<strong>预算紧张的话，就少要点存储，把内存加上去。</strong></p>
+<p><strong>大模型终究慢。</strong> 512GB能装下200B的模型，和它能流畅运行是两码事。能装进去，但速度可能只有每秒几个token。</p>
+<p><strong>内存在涨价。</strong> 有分析认为，这一代涨价的相当一部分来自RAM成本。实际上M6 Mac mini<a href="https://zdnet.co.kr/view/?no=20260826075145">起售价为899美元，比上一代涨了100美元</a>（韩国售价149.9万韩元，M5 Pro为299万韩元）。这正是”内存配足”的建议与预算正面相撞的地方。</p>
+<h2 id="那么该买哪种配置">那么该买哪种配置</h2>
+<p>按用途整理如下。</p>
+<p><strong>如果是第一次接触LLM</strong>，M6 Mac mini基础款也能起步。但买之前要知道，16GB会停在7~8B模型。如果打算多用一些，<strong>M6 32GB配置是实际的最低推荐线</strong>。前面说过，带宽也会在这里升到170GB/s。</p>
+<p><strong>如果要认真用作开发辅助</strong>，选M5 Pro配64GB。能装下70B级模型，带宽也有307GB/s，体感速度明显不同。Thunderbolt 5也是从这一档开始有（M6是Thunderbolt 4）。</p>
+<p><strong>如果打算把多台机器串起来用</strong>，选有Thunderbolt 5的M5 Pro及以上。</p>
+<p><strong>如果要驾驭最大的模型</strong>，就得跳出Mac mini，选Mac Studio。韩国售价M5 Max 429万韩元起、M5 Ultra 949万韩元起。苹果称M5 Ultra的AI算力最高可达M3 Ultra的4.3倍，能”把庞大的LLM完全放在端侧运行”。<strong>512GB配置于10月底上市</strong>。</p>
+<p>新款Mac mini和Mac Studio都<strong>从9月22日起开售</strong>。</p>
+<h2 id="结语">结语</h2>
+<p>把Mac mini适合当本地LLM机器的理由压缩成一句话，就是：<strong>能以相对合理的价格，把大容量内存装进一个安静、省电的小盒子里。</strong></p>
+<p>这不是说它在绝对性能上能赢过顶级GPU。而是跨过”能不能跑”这道第一关的成本比其他路线低，而且保持这种状态24小时开着的负担也小。作为个人工作环境或小团队的常驻推理服务器，这个组合相当有说服力。</p>
+<p>如果正在考虑购买，顺序很明确：<strong>先决定要跑多大的模型，再算出需要多少内存，最后再选芯片。</strong> 顺序反过来的话，多半会后悔。</p>
+<h3 id="来源">来源</h3>
+<ul>
+<li><a href="https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/">Apple Newsroom — Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro</a></li>
+<li><a href="https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/">Apple Newsroom — Apple introduces new Mac Studio with M5 Max and M5 Ultra</a></li>
+<li><a href="https://www.macrumors.com/2026/08/25/apple-announces-2026-mac-mini/">MacRumors — Apple Announces New Mac Mini With M6 and M5 Pro Chips</a></li>
+<li><a href="https://www.macrumors.com/2026/08/25/mac-studio-m5-ultra-512gb-ram-october/">MacRumors — Mac Studio With M5 Ultra Chip and 512GB of RAM Launching in October</a></li>
+<li><a href="https://9to5mac.com/2026/08/27/m6-mac-mini-three-things-apple-didnt-highlight-in-the-announcement/">9to5Mac — M6 Mac mini: Three things Apple didn’t highlight in the announcement</a></li>
+<li><a href="https://zdnet.co.kr/view/?no=20260826075145">ZDNet Korea — 苹果发布2纳米M6 Mac mini…涨价100美元</a></li>
+<li><a href="https://www.apple.com/kr/shop/buy-mac/mac-studio">Apple Store (KR) — Mac Studio</a></li>
+</ul></div><p class="disclosure">本文可能包含联盟营销链接。文中内容均不构成金融或投资建议。</p><aside class="related" data-astro-cid-y2nmntto><p class="section-label" data-astro-cid-y2nmntto>继续阅读</p><ul class="post-list compact" data-astro-cid-y2nmntto><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/ai-crypto-weakness-pqc-2026-12/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>AI找到了密码数学的漏洞——眼下并无危险，为何抗量子密码（后量子密码）迁移却在提速</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/smartdocument-guide-2026/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>手机怎么打开KakaoTalk收到的HWP文件？HWP阅读器、文档阅读器应用SmartDocument使用指南</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/ai-model-race-2026-10/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>Claude vs ChatGPT vs Gemini，2026年10月成绩单：从基准测试、实测与价格看三强格局与未来走向</h3></a></li></ul></aside><aside class="game-break" data-astro-cid-y2nmntto> <a class="gb-cover" href="/play/menew-empires/?lang=zh" target="_blank" rel="noopener" title="在新标签页打开" data-astro-cid-y2nmntto> <img src="/games/empires/cover.jpg" alt="MENEW EMPIRES" loading="lazy" data-astro-cid-y2nmntto> </a> <div class="gb-body" data-astro-cid-y2nmntto> <p class="gb-label" data-astro-cid-y2nmntto>休息一下——玩一局 AI 制作的游戏</p> <h3 data-astro-cid-y2nmntto>MENEW EMPIRES</h3> <a class="gb-play" href="/play/menew-empires/?lang=zh" target="_blank" rel="noopener" data-astro-cid-y2nmntto>▶ 立即游玩</a> </div> </aside> </div></article><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"用Mac mini跑本地大模型（LLM）意味着什么——M6与M5 Pro改变了这笔账","description":"2026年8月，Mac mini换上M6与M5 Pro，苹果整场发布会都把端侧AI摆在最前面。本文梳理Mac mini本地部署LLM在结构上的优势，以及参数表上看不到的坑。先说结论：首先要看的不是GPU核心数，而是内存。","inLanguage":"zh-Hans","datePublished":"2026-08-28T10:00:00.000Z","dateModified":"2026-08-28T10:00:00.000Z","author":{"@type":"Person","name":"menew","url":"https://menewsoft.com/zh/about/"},"publisher":{"@type":"Organization","name":"MeNew Soft","url":"https://menewsoft.com/","logo":{"@type":"ImageObject","url":"https://menewsoft.com/logo-512.png"}},"image":"https://menewsoft.com/og/blog/mac-mini-local-llm-2026.zh.png","url":"https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/","mainEntityOfPage":{"@type":"WebPage","@id":"https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/"},"isPartOf":{"@type":"Blog","name":"MeNew Soft 博客","url":"https://menewsoft.com/zh/blog/"},"articleSection":"ai"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeNew Soft","item":"https://menewsoft.com/zh/"},{"@type":"ListItem","position":2,"name":"MeNew Soft 博客","item":"https://menewsoft.com/zh/blog/"},{"@type":"ListItem","position":3,"name":"用Mac mini跑本地大模型（LLM）意味着什么——M6与M5 Pro改变了这笔账","item":"https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/"}]}]</script> </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="wrap" data-astro-cid-sz7xmlte> <div class="foot-top" data-astro-cid-sz7xmlte> <span class="foot-brand" data-astro-cid-sz7xmlte>MeNew Soft</span> <div class="links" data-astro-cid-sz7xmlte> <!-- ⚠️2026-08-20 복귀: 블로그·용어사전·도구를 다시 건다. 상단 메뉴는 칸이 좁아 글까지만
+             넣었고(Header.astro 주석), 용어사전·도구로 가는 유일한 길이 여기다. --> <a href="/zh/" data-astro-cid-sz7xmlte>首页</a> <a href="/zh/shops/" data-astro-cid-sz7xmlte>本地老店</a> <a href="/zh/news/" data-astro-cid-sz7xmlte>商家动态</a> <a href="/zh/games/" data-astro-cid-sz7xmlte>游戏厅</a> <a href="/zh/blog/" data-astro-cid-sz7xmlte>博客</a> <a href="/zh/glossary/" data-astro-cid-sz7xmlte>术语表</a> <a href="/zh/tools/" data-astro-cid-sz7xmlte>工具</a>     <a href="/zh/about/" data-astro-cid-sz7xmlte>关于</a> <a href="/zh/contact/" data-astro-cid-sz7xmlte>联系</a> <a href="/zh/privacy/" data-astro-cid-sz7xmlte>Privacy</a> </div> </div> <p class="foot-note" data-astro-cid-sz7xmlte>© 2026 MeNew Soft · menewsoft.com — 我们为街边小店制作网页。若登记内容有误，请告知我们。</p> <p class="foot-visits" id="footVisits" hidden data-astro-cid-sz7xmlte>
+👁 今日 <b id="fvToday" data-astro-cid-sz7xmlte>–</b> · 累计 <b id="fvTotal" data-astro-cid-sz7xmlte>–</b> </p> </div> </footer>  <script>
+  // GoatCounter 공개 카운터 API로 오늘/전체 방문수 표시 (실패 시 조용히 숨김 유지)
+  (function () {
+    var base = 'https://minyouman.goatcounter.com/counter/';
+    function num(s) { return (s || '').replace(/[^0-9]/g, ''); }
+    function get(url) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      });
+    }
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    Promise.all([
+      get(base + 'TOTAL.json?start=' + today),
+      get(base + 'TOTAL.json')
+    ]).then(function (res) {
+      var t = num(res[0].count), a = num(res[1].count);
+      if (t === '' || a === '') return;
+      document.getElementById('fvToday').textContent = Number(t).toLocaleString();
+      document.getElementById('fvTotal').textContent = Number(a).toLocaleString();
+      document.getElementById('footVisits').hidden = false;
+    }).catch(function () { /* 계정 미생성·차단기 등 → 표시 생략 */ });
+  })();
+</script> </body></html>

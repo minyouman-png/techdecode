@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="es"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ejecutar un LLM local en un Mac mini: cómo cambian las cuentas con el M6 y el M5 Pro — MeNew Soft</title><meta name="description" content="El Mac mini estrena M6 y M5 Pro: dónde tiene ventaja para ejecutar un LLM en local, qué trampas oculta la ficha técnica y por qué lo primero es la memoria, no los núcleos de GPU."><meta name="google-site-verification" content="Vlehh_NC5drUpj3OCzbr48VPtCNTlL20dHI1HQCL4Ok"><meta name="naver-site-verification" content="8308368b2377cbbbd03c2db29c88cf5524ea888d"><link rel="canonical" href="https://menewsoft.com/es/blog/mac-mini-local-llm-2026/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)"><link rel="alternate" hreflang="ko" href="https://menewsoft.com/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="en" href="https://menewsoft.com/en/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="ja" href="https://menewsoft.com/ja/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="es" href="https://menewsoft.com/es/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="zh" href="https://menewsoft.com/zh/blog/mac-mini-local-llm-2026/"><link rel="alternate" hreflang="x-default" href="https://menewsoft.com/blog/mac-mini-local-llm-2026/"><meta property="og:type" content="article"><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="article:published_time" content="2026-08-28T10:00:00.000Z"><meta property="og:title" content="Ejecutar un LLM local en un Mac mini: cómo cambian las cuentas con el M6 y el M5 Pro — MeNew Soft"><meta property="og:description" content="El Mac mini estrena M6 y M5 Pro: dónde tiene ventaja para ejecutar un LLM en local, qué trampas oculta la ficha técnica y por qué lo primero es la memoria, no los núcleos de GPU."><meta property="og:url" content="https://menewsoft.com/es/blog/mac-mini-local-llm-2026/"><meta property="og:site_name" content="MeNew Soft"><meta property="og:image" content="https://menewsoft.com/og/blog/mac-mini-local-llm-2026.es.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ejecutar un LLM local en un Mac mini: cómo cambian las cuentas con el M6 y el M5 Pro"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://menewsoft.com/og/blog/mac-mini-local-llm-2026.es.png"><link rel="sitemap" href="/sitemap-index.xml"><!-- ★2026-12-07: 블로그를 5개 언어 모두 색인하면서 언어별 RSS 링크를 되살렸다(네이버·빙 등이 새 글을 빨리 찾는다). --><link rel="alternate" type="application/rss+xml" title="MeNew Soft RSS" href="/es/rss.xml"><!-- GoatCounter 방문자 집계 (쿠키 없음, localhost 자동 제외) --><script data-goatcounter="https://minyouman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- 사이트 이름 별칭 (한글 표기 검색 대응) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MeNew Soft","alternateName":["menewsoft","menewsoft.com","미뉴소프트","메뉴소프트","Tech Decode"],"url":"https://menewsoft.com/"}</script><link rel="stylesheet" href="/_astro/smartdocument.Bhj8vyec.css">
+<style>.related[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:48px auto 0;padding-top:8px}.game-break[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:34px auto 0;display:flex;align-items:center;gap:20px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg-elev)}.gb-cover[data-astro-cid-y2nmntto]{flex:none;width:190px;aspect-ratio:16 / 10;display:block;background:#1a2433}.gb-cover[data-astro-cid-y2nmntto] img[data-astro-cid-y2nmntto]{width:100%;height:100%;object-fit:cover;display:block}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 14px 0;min-width:0}.gb-label[data-astro-cid-y2nmntto]{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}.gb-body[data-astro-cid-y2nmntto] h3[data-astro-cid-y2nmntto]{margin:0 0 8px;font-family:var(--serif);font-size:1.15rem;color:var(--fg-strong)}.gb-play[data-astro-cid-y2nmntto]{color:var(--accent);font-weight:600;font-size:14.5px}@media(max-width:560px){.game-break[data-astro-cid-y2nmntto]{flex-direction:column;align-items:stretch;gap:0}.gb-cover[data-astro-cid-y2nmntto]{width:100%}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 16px}}
+</style></head> <body> <header class="site-header"> <div class="wrap header-inner"> <a class="brand" href="/es/">MeNew<span>Soft</span></a> <nav class="nav"> <a href="/es/">Inicio</a>  <a href="/en/apps/smartdocument/">SmartDocument</a> <a href="/es/shops/">Locales</a> <a href="/es/news/">Novedades</a> <a href="/es/games/">Sala de juegos</a> <a href="/es/blog/">Blog</a>           <a href="/es/about/">Acerca de</a> <a href="/es/contact/">Contacto</a> <div class="lang-switch" aria-label="Language"> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path> </svg> <ul> <li> <a href="/blog/mac-mini-local-llm-2026/" class hreflang="ko">한국어</a> </li><li> <a href="/en/blog/mac-mini-local-llm-2026/" class hreflang="en">English</a> </li><li> <a href="/ja/blog/mac-mini-local-llm-2026/" class hreflang="ja">日本語</a> </li><li> <a href="/es/blog/mac-mini-local-llm-2026/" class="active" hreflang="es">Español</a> </li><li> <a href="/zh/blog/mac-mini-local-llm-2026/" class hreflang="zh">中文</a> </li> </ul> </div> </nav> </div> </header> <main> <article class="article"><div class="wrap"><div class="article-head"><a class="cat" href="/es/category/ai/">IA</a><h1>Ejecutar un LLM local en un Mac mini: cómo cambian las cuentas con el M6 y el M5 Pro</h1><p class="post-meta">menew · <time datetime="2026-08-28T10:00:00.000Z">28 de agosto de 2026</time></p></div><div class="ad-slot" data-ad-slot="article-top"></div><div class="post-body"><p>Hoy en día, cuando una persona o un equipo pequeño quiere ejecutar un LLM en local, las opciones se reducen más o menos a tres: un PC con Windows y una GPU para juegos, alquilar GPU en la nube o un Mac. Entre ellas, el Mac mini aparece con una frecuencia llamativa, y no solo “porque es de Apple”: hay una razón estructural.</p>
+<p>El 25 de agosto de 2026, <a href="https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/">el nuevo Mac mini dio el salto al M6 y al M5 Pro</a>, y Apple puso la IA en el dispositivo en primer plano durante toda la presentación. Es un buen momento para repasar qué tiene de bueno y qué de malo el Mac mini como máquina para LLM locales.</p>
+<h2 id="la-memoria-unificada-una-estructura-casi-tramposa">La memoria unificada, una estructura casi tramposa</h2>
+<p>El primer muro con el que te topas con un LLM local no es la velocidad. Es si el modelo cabe en la memoria. Si no cabe, no es que vaya lento: es que directamente no se puede ejecutar.</p>
+<p>En un PC normal, ese muro es la VRAM de la tarjeta gráfica. Y la VRAM es cara y, sobre todo, no es fácil ampliarla. Incluso las GPU de consumo de gama más alta rondan los 32 GB, y si quieres más tienes que pasar a tarjetas para centros de datos, donde el precio sube un orden de magnitud.</p>
+<p>En el Mac, la CPU y la GPU comparten una única memoria unificada. Así que, si configuras mucha memoria del sistema, esa misma memoria se convierte en el espacio donde cargar el modelo.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Producto</th><th>Chip</th><th>Memoria unificada máxima</th></tr></thead><tbody><tr><td>Mac mini</td><td>M6</td><td>32 GB</td></tr><tr><td>Mac mini</td><td>M5 Pro</td><td>64 GB</td></tr><tr><td>Mac Studio</td><td>M5 Max</td><td>128 GB</td></tr><tr><td>Mac Studio</td><td>M5 Ultra</td><td><strong>512 GB</strong></td></tr></tbody></table>
+<p>Poner una “GPU” de 512 GB sobre el escritorio de un particular no es realista por ningún otro camino. Por supuesto, en Corea esta configuración <a href="https://www.apple.com/kr/shop/buy-mac/mac-studio">parte de 9.490.000 wones</a>, pero si se compara con lo que costaría reunir la misma capacidad con GPU, la historia cambia.</p>
+<p>Una advertencia. <strong>El modelo no puede usar toda la memoria unificada.</strong> macOS limita la cantidad que puede ocupar la GPU, y el valor predeterminado ronda el 75 %. Se puede ajustar con <code>iogpu.wired_limit_mb</code>, pero el sistema operativo y otras apps también tienen que funcionar, así que lo sensato es planificar contando con que la capacidad útil real será del 70–80 % de la anunciada.</p>
+<h2 id="poder-dejarlo-encendido-24-horas">Poder dejarlo encendido 24 horas</h2>
+<p>Esto no aparece en la ficha técnica, pero en el uso diario se nota muchísimo.</p>
+<p>Un ordenador de sobremesa con una GPU de alto rendimiento consume cientos de vatios cuando trabaja a plena carga y los ventiladores hacen ruido. Tenerlo encendido todo el día junto a la mesa resulta incómodo. El Mac mini consume muy poco en reposo y apenas hace ruido incluso a plena carga. Además, cabe en la palma de la mano y no ocupa sitio.</p>
+<p>De ahí surge un uso concreto: la máquina de agentes siempre encendida. Dejas el Mac mini encendido con un servidor de API local y te conectas desde el portátil o el móvil cuando lo necesitas. Si montas encima la revisión automática de código, un flujo de resumen de documentos o el motor de búsqueda interno de la empresa, todo sigue funcionando sin coste de nube.</p>
+<p>Apple usó en esta presentación la expresión “computación agéntica siempre encendida, junto al escritorio” (<em>always-on, deskside agentic computing</em>). Es un eslogan de marketing, pero también refleja que la gente ya lo usa así.</p>
+<h2 id="la-velocidad-la-marca-el-ancho-de-banda-no-el-número-de-núcleos">La velocidad la marca el ancho de banda, no el número de núcleos</h2>
+<p>La inferencia de un LLM se divide en dos fases, y cada una tiene un cuello de botella distinto.</p>
+<p><strong>Procesamiento del prompt (prefill).</strong> La fase en la que se lee de una vez todo lo que has escrito. El cuello de botella es la capacidad de cálculo, así que influyen el rendimiento de la GPU y los aceleradores dedicados. En la práctica, es “el tiempo de espera hasta que aparece el primer carácter”.</p>
+<p><strong>Generación de tokens (decode).</strong> La fase en la que la respuesta sale palabra a palabra. Por cada token hay que leer de la memoria todos los pesos del modelo, así que el ancho de banda de la memoria marca, en la práctica, el techo de velocidad. En la práctica, es “la velocidad a la que fluye el texto”.</p>
+<p>Por eso, al mirar las especificaciones de un Mac pensando en LLM locales, hay que fijarse antes en el ancho de banda que en el número de núcleos de GPU.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Chip</th><th>Ancho de banda de memoria</th><th>Memoria máxima</th></tr></thead><tbody><tr><td>M4 (Mac mini anterior)</td><td>120 GB/s</td><td>32 GB</td></tr><tr><td>M6 (configuración de 16 GB)</td><td><strong>153 GB/s</strong></td><td>16 GB</td></tr><tr><td>M6 (configuraciones de 24 y 32 GB)</td><td>170 GB/s</td><td>32 GB</td></tr><tr><td>M5 Pro</td><td>307 GB/s</td><td>64 GB</td></tr><tr><td>M5 Max</td><td>614 GB/s</td><td>128 GB</td></tr><tr><td>M5 Ultra</td><td>1,2 TB/s</td><td>512 GB</td></tr></tbody></table>
+<p>Si ejecutas el mismo modelo, no te equivocarás mucho si supones que la velocidad de generación varía en la misma proporción que estas cifras.</p>
+<p>Aquí hay un dato que Apple no destacó en negrita en sus materiales. <strong>El M6 básico de 16 GB tiene 153 GB/s; para llegar a 170 GB/s hay que subir a 24 o 32 GB.</strong> Es uno de los puntos que 9to5Mac <a href="https://9to5mac.com/2026/08/27/m6-mac-mini-three-things-apple-didnt-highlight-in-the-announcement/">señaló como no destacados en la presentación</a>. Es decir, si compras el modelo básico <strong>pierdes a la vez en capacidad y en ancho de banda.</strong> El consejo de “amplía la memoria”, que veremos más adelante, se refuerza todavía más.</p>
+<p>La fase de prefill ha mejorado mucho en esta generación. Al incorporar un Neural Accelerator en cada núcleo de GPU, Apple afirma que, según LM Studio, <strong>el M6 procesa los prompts de un LLM hasta 4,8 veces más rápido que el M4.</strong> Es una diferencia significativa si sueles introducir documentos largos o bases de código enteras.</p>
+<h2 id="qué-modelos-puedes-ejecutar-según-la-memoria">Qué modelos puedes ejecutar según la memoria</h2>
+<p>Una idea aproximada con cuantización de 4 bits (Q4). En la práctica, la caché KV consume memoria adicional según la longitud del contexto, así que hay que dejar margen.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Memoria unificada</th><th>Modelos que funcionan de forma realista</th><th>Perfil</th></tr></thead><tbody><tr><td>16 GB</td><td>7–8B; 14B forzando</td><td>Resúmenes, clasificación, ayuda sencilla con código</td></tr><tr><td>24–32 GB</td><td>14B con holgura; 27–32B posibles</td><td>El mínimo práctico</td></tr><tr><td>64 GB</td><td>Entra en la gama de 70B</td><td>Permite trabajo serio</td></tr><tr><td>128 GB o más</td><td>Más de 100B, con margen para contextos largos</td><td>Cargas de trabajo profesionales</td></tr></tbody></table>
+<p>Aquí se suele cometer un error. <strong>Por lo general, es más útil ejecutar un modelo grande despacio que uno pequeño deprisa.</strong> Un 32B a 15 tokens por segundo da resultados de mejor calidad que un 14B a 40 tokens por segundo. La velocidad se compensa esperando, pero la inteligencia del modelo no aumenta por mucho que esperes.</p>
+<p>Por eso, si dudas entre un M4 antiguo de 32 GB y un M6 nuevo de 16 GB, para LLM locales es mejor el M4 de 32 GB. La diferencia entre que un modelo de 32B funcione en uno y ni siquiera cargue en el otro no se compensa con más ancho de banda.</p>
+<h2 id="el-software-ya-está-maduro">El software ya está maduro</h2>
+<p>Hace unos años, ejecutar un LLM en un Mac era casi una odisea, pero ya no.</p>
+<p><strong>Ollama.</strong> Descarga y lanza un modelo con un solo comando. Abre automáticamente un servidor de API local, así que es fácil conectarlo con otras apps. Es lo más cómodo para empezar.</p>
+<p><strong>LM Studio.</strong> Con interfaz gráfica. Permite buscar y descargar modelos, elegir la cuantización y chatear, todo en la misma app. Es también la app que usa Apple cuando cita cifras de rendimiento.</p>
+<p><strong>llama.cpp.</strong> Para cuando necesitas control a bajo nivel. Permite ajustar con detalle las opciones de cuantización y la distribución de la memoria.</p>
+<p><strong>MLX.</strong> El framework de aprendizaje automático que la propia Apple creó para Apple silicon. Está diseñado partiendo de la memoria unificada, así que a menudo saca más rendimiento del mismo hardware. También permite experimentar con ajuste fino (fine-tuning).</p>
+<p>Todavía es un ecosistema delgado comparado con CUDA, pero para “descargar un modelo y ejecutarlo” no le falta nada.</p>
+<h2 id="privacidad-y-coste">Privacidad y coste</h2>
+<p>No es una cuestión de rendimiento, pero es una razón práctica para elegir un LLM local.</p>
+<p><strong>Los datos no salen.</strong> Muchas organizaciones prohíben directamente las llamadas a API externas cuando hay que manejar código fuente interno, datos de clientes o documentos no publicados. En una red aislada, la única opción es lo local.</p>
+<p><strong>El coste por token es cero.</strong> En tareas que procesan grandes volúmenes de documentos una y otra vez, o en las que se prueba un prompt cientos de veces, la factura de la API crece rápido. En local solo pagas la luz. Si el uso es intenso, a veces el hardware se amortiza en pocos meses.</p>
+<p><strong>Siempre está disponible.</strong> No te afectan las caídas del servicio, los cambios de tarifas, la retirada de modelos ni los límites de uso. Un modelo que ya has descargado se queda ahí.</p>
+<h2 id="los-inconvenientes-sin-rodeos">Los inconvenientes, sin rodeos</h2>
+<p>Para ser justos, hay que señalar también esto.</p>
+<p><strong>El procesamiento de prompts sigue por detrás de NVIDIA.</strong> Gracias al ancho de banda, la generación de tokens aguanta bien, pero cuando hay que meter grandes volúmenes de entrada, una GPU dedicada es claramente más rápida. Si tu flujo de trabajo consiste en introducir documentos largos enteros con frecuencia, esa diferencia se acumula.</p>
+<p><strong>El entrenamiento y el ajuste fino siguen en desventaja.</strong> La inferencia va bien, pero el entrenamiento es otra historia. Tanto el ecosistema como las herramientas están abrumadoramente del lado de CUDA. Lo correcto es ver el Mac como una máquina de inferencia.</p>
+<p><strong>No puedes ampliar la memoria después.</strong> La memoria unificada está integrada en el chip, así que no se puede ampliar tras la compra. Esto lleva al consejo práctico más importante: el almacenamiento se puede suplir con un disco externo, la memoria no. <strong>Si el presupuesto es ajustado, recorta almacenamiento y sube la memoria.</strong></p>
+<p><strong>Los modelos grandes, al final, son lentos.</strong> Que se pueda cargar un modelo de 200B en 512 GB no significa que funcione con fluidez. Carga, sí, pero puede quedarse en unos pocos tokens por segundo.</p>
+<p><strong>La memoria está subiendo de precio.</strong> Hay análisis que atribuyen buena parte de la subida de precios de esta generación al coste de la RAM. De hecho, el Mac mini con M6 parte de <a href="https://zdnet.co.kr/view/?no=20260826075145">899 dólares, 100 más que la generación anterior</a> (en Corea, 1.499.000 wones; el M5 Pro, 2.990.000 wones). Es justo el punto en el que el consejo de ir sobrado de memoria choca de frente con el presupuesto.</p>
+<h2 id="entonces-qué-configuración-comprar">Entonces, ¿qué configuración comprar?</h2>
+<p>Por usos, quedaría así:</p>
+<p><strong>Si estás dando tus primeros pasos con los LLM,</strong> puedes empezar con el Mac mini M6 básico. Pero tienes que comprarlo sabiendo que con 16 GB te quedarás en modelos de 7–8B. Si vas a usarlo algo más, <strong>la configuración M6 de 32 GB es el mínimo recomendable en la práctica.</strong> Como vimos, es también donde el ancho de banda sube a 170 GB/s.</p>
+<p><strong>Si vas a usarlo en serio como asistente de desarrollo,</strong> M5 Pro con 64 GB. Caben modelos de la gama de 70B y, con 307 GB/s de ancho de banda, la velocidad se nota claramente distinta. Thunderbolt 5 también aparece a partir de aquí (el M6 tiene Thunderbolt 4).</p>
+<p><strong>Si piensas conectar varias unidades entre sí,</strong> M5 Pro o superior, por Thunderbolt 5.</p>
+<p><strong>Si necesitas trabajar con los modelos más grandes,</strong> toca salir del Mac mini e ir al Mac Studio: en Corea, el M5 Max desde 4.290.000 wones y el M5 Ultra desde 9.490.000 wones. Apple afirma que el M5 Ultra ofrece hasta 4,3 veces más rendimiento de cálculo de IA que el M3 Ultra y puede “ejecutar LLM enormes íntegramente en el dispositivo”. <strong>La configuración de 512 GB sale a la venta a finales de octubre.</strong></p>
+<p>Tanto el nuevo Mac mini como el Mac Studio <strong>se venden a partir del 22 de septiembre.</strong></p>
+<h2 id="conclusión">Conclusión</h2>
+<p>Si hubiera que resumir en una frase por qué el Mac mini es una buena máquina para LLM locales, sería esta: <strong>permite meter mucha memoria, a un precio relativamente razonable, en una caja pequeña, silenciosa y que consume poca electricidad.</strong></p>
+<p>No se trata de que supere en rendimiento absoluto a las mejores GPU. Se trata de que el coste de superar la primera barrera, “¿se puede ejecutar?”, es menor que por otros caminos, y de que dejarlo encendido las 24 horas apenas supone una carga. Como entorno de trabajo personal o como servidor de inferencia permanente para un equipo pequeño, esta combinación resulta bastante convincente.</p>
+<p>Si estás pensando en comprar uno, el orden está claro. <strong>Primero decide qué tamaño de modelo vas a ejecutar, calcula la memoria que necesita y solo entonces elige el chip.</strong> Si lo haces al revés, lo normal es arrepentirse.</p>
+<h3 id="fuentes">Fuentes</h3>
+<ul>
+<li><a href="https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/">Apple Newsroom — Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro</a></li>
+<li><a href="https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/">Apple Newsroom — Apple introduces new Mac Studio with M5 Max and M5 Ultra</a></li>
+<li><a href="https://www.macrumors.com/2026/08/25/apple-announces-2026-mac-mini/">MacRumors — Apple Announces New Mac Mini With M6 and M5 Pro Chips</a></li>
+<li><a href="https://www.macrumors.com/2026/08/25/mac-studio-m5-ultra-512gb-ram-october/">MacRumors — Mac Studio With M5 Ultra Chip and 512GB of RAM Launching in October</a></li>
+<li><a href="https://9to5mac.com/2026/08/27/m6-mac-mini-three-things-apple-didnt-highlight-in-the-announcement/">9to5Mac — M6 Mac mini: Three things Apple didn’t highlight in the announcement</a></li>
+<li><a href="https://zdnet.co.kr/view/?no=20260826075145">ZDNet Korea — Apple presenta el Mac mini M6 de 2 nm… 100 dólares más caro</a></li>
+<li><a href="https://www.apple.com/kr/shop/buy-mac/mac-studio">Apple Store (KR) — Mac Studio</a></li>
+</ul></div><p class="disclosure">Este artículo puede contener enlaces de afiliados. Nada de lo aquí escrito es asesoramiento financiero o de inversión.</p><aside class="related" data-astro-cid-y2nmntto><p class="section-label" data-astro-cid-y2nmntto>Sigue leyendo</p><ul class="post-list compact" data-astro-cid-y2nmntto><li data-astro-cid-y2nmntto><a class="post-row" href="/es/blog/ai-crypto-weakness-pqc-2026-12/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>IA</span><h3 data-astro-cid-y2nmntto>La IA encontró grietas en las matemáticas del cifrado: no hay peligro inmediato, ¿por qué se acelera la criptografía poscuántica?</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/es/blog/smartdocument-guide-2026/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>IA</span><h3 data-astro-cid-y2nmntto>Cómo abrir archivos HWP (Hangul) en el móvil: guía de SmartDocument, lector de documentos para Android</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/es/blog/ai-model-race-2026-10/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>IA</span><h3 data-astro-cid-y2nmntto>Claude vs ChatGPT vs Gemini, boletín de octubre de 2026: benchmarks, pruebas reales, precios y lo que viene</h3></a></li></ul></aside><aside class="game-break" data-astro-cid-y2nmntto> <a class="gb-cover" href="/play/menew-empires/?lang=es" target="_blank" rel="noopener" title="Se abre en una pestaña nueva" data-astro-cid-y2nmntto> <img src="/games/empires/cover.jpg" alt="MENEW EMPIRES" loading="lazy" data-astro-cid-y2nmntto> </a> <div class="gb-body" data-astro-cid-y2nmntto> <p class="gb-label" data-astro-cid-y2nmntto>Un descanso — juega a un juego hecho con IA</p> <h3 data-astro-cid-y2nmntto>MENEW EMPIRES</h3> <a class="gb-play" href="/play/menew-empires/?lang=es" target="_blank" rel="noopener" data-astro-cid-y2nmntto>▶ Jugar ahora</a> </div> </aside> </div></article><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ejecutar un LLM local en un Mac mini: cómo cambian las cuentas con el M6 y el M5 Pro","description":"El Mac mini estrena M6 y M5 Pro: dónde tiene ventaja para ejecutar un LLM en local, qué trampas oculta la ficha técnica y por qué lo primero es la memoria, no los núcleos de GPU.","inLanguage":"es","datePublished":"2026-08-28T10:00:00.000Z","dateModified":"2026-08-28T10:00:00.000Z","author":{"@type":"Person","name":"menew","url":"https://menewsoft.com/es/about/"},"publisher":{"@type":"Organization","name":"MeNew Soft","url":"https://menewsoft.com/","logo":{"@type":"ImageObject","url":"https://menewsoft.com/logo-512.png"}},"image":"https://menewsoft.com/og/blog/mac-mini-local-llm-2026.es.png","url":"https://menewsoft.com/es/blog/mac-mini-local-llm-2026/","mainEntityOfPage":{"@type":"WebPage","@id":"https://menewsoft.com/es/blog/mac-mini-local-llm-2026/"},"isPartOf":{"@type":"Blog","name":"Blog de MeNew Soft","url":"https://menewsoft.com/es/blog/"},"articleSection":"ai"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeNew Soft","item":"https://menewsoft.com/es/"},{"@type":"ListItem","position":2,"name":"Blog de MeNew Soft","item":"https://menewsoft.com/es/blog/"},{"@type":"ListItem","position":3,"name":"Ejecutar un LLM local en un Mac mini: cómo cambian las cuentas con el M6 y el M5 Pro","item":"https://menewsoft.com/es/blog/mac-mini-local-llm-2026/"}]}]</script> </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="wrap" data-astro-cid-sz7xmlte> <div class="foot-top" data-astro-cid-sz7xmlte> <span class="foot-brand" data-astro-cid-sz7xmlte>MeNew Soft</span> <div class="links" data-astro-cid-sz7xmlte> <!-- ⚠️2026-08-20 복귀: 블로그·용어사전·도구를 다시 건다. 상단 메뉴는 칸이 좁아 글까지만
+             넣었고(Header.astro 주석), 용어사전·도구로 가는 유일한 길이 여기다. --> <a href="/es/" data-astro-cid-sz7xmlte>Inicio</a> <a href="/es/shops/" data-astro-cid-sz7xmlte>Locales</a> <a href="/es/news/" data-astro-cid-sz7xmlte>Novedades</a> <a href="/es/games/" data-astro-cid-sz7xmlte>Sala de juegos</a> <a href="/es/blog/" data-astro-cid-sz7xmlte>Blog</a> <a href="/es/glossary/" data-astro-cid-sz7xmlte>Glosario</a> <a href="/es/tools/" data-astro-cid-sz7xmlte>Herramientas</a>     <a href="/es/about/" data-astro-cid-sz7xmlte>Acerca de</a> <a href="/es/contact/" data-astro-cid-sz7xmlte>Contacto</a> <a href="/es/privacy/" data-astro-cid-sz7xmlte>Privacy</a> </div> </div> <p class="foot-note" data-astro-cid-sz7xmlte>© 2026 MeNew Soft · menewsoft.com — Hacemos páginas web para locales de barrio. Avísanos si hay algún dato mal.</p> <p class="foot-visits" id="footVisits" hidden data-astro-cid-sz7xmlte>
+👁 Hoy <b id="fvToday" data-astro-cid-sz7xmlte>–</b> · Total <b id="fvTotal" data-astro-cid-sz7xmlte>–</b> </p> </div> </footer>  <script>
+  // GoatCounter 공개 카운터 API로 오늘/전체 방문수 표시 (실패 시 조용히 숨김 유지)
+  (function () {
+    var base = 'https://minyouman.goatcounter.com/counter/';
+    function num(s) { return (s || '').replace(/[^0-9]/g, ''); }
+    function get(url) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      });
+    }
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    Promise.all([
+      get(base + 'TOTAL.json?start=' + today),
+      get(base + 'TOTAL.json')
+    ]).then(function (res) {
+      var t = num(res[0].count), a = num(res[1].count);
+      if (t === '' || a === '') return;
+      document.getElementById('fvToday').textContent = Number(t).toLocaleString();
+      document.getElementById('fvTotal').textContent = Number(a).toLocaleString();
+      document.getElementById('footVisits').hidden = false;
+    }).catch(function () { /* 계정 미생성·차단기 등 → 표시 생략 */ });
+  })();
+</script> </body></html>
