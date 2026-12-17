@@ -90,6 +90,18 @@ canvas{width:100%;height:100%;display:block}
 .trail{margin-top:8px;font-size:13px;color:var(--muted);text-align:center;max-width:520px;line-height:1.7}
 .trail .x{text-decoration:line-through;opacity:.75}
 .pop .msg2{font-size:20px;font-weight:800;margin:4px 0 18px}
+.pop{max-height:calc(100vh - 32px);overflow-y:auto}
+.tally{margin:-4px 0 18px;text-align:left}
+.tally .tt{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px;text-align:center}
+.tally table{width:100%;border-collapse:collapse;font-size:14px}
+.tally th{font-size:12px;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--line);padding:4px 6px}
+.tally td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.tally td.n,.tally th.n{text-align:center}
+.tally td.c{text-align:right;font-weight:800;white-space:nowrap}
+.tally .bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.tally tr.win td{background:rgba(255,209,102,.28);font-weight:800}
+.tally tr.zero td{opacity:.5}
+.tally tr.win td{opacity:1}
 </style>
 </head>
 <body>
@@ -145,6 +157,7 @@ canvas{width:100%;height:100%;display:block}
     <div>최종 당첨 커피쿠폰 복불복 당첨자는</div>
     <div class="who" id="who"></div>
     <div class="msg2">입니다! 축하합니다 🎉</div>
+    <div class="tally" id="tally"></div>
     <button id="ok">확인</button>
   </div>
 </div>
@@ -262,7 +275,7 @@ $("spin").onclick = async () => {
   const total = getRounds(); setRounds(total);
   spinning = true; $("spin").disabled = true; roundsEl.disabled = true;
   $("result").innerHTML = ""; $("interim").classList.remove("show"); $("trail").innerHTML = "";
-  const trail = [];
+  const trail = [], trailIdx = [];
   let p = 0;
   for (let k = 1; k <= total; k++){
     const last = k === total;
@@ -271,7 +284,7 @@ $("spin").onclick = async () => {
     // 중간 회차는 조금 빠르게, 마지막(확정) 회차는 길게
     p = await spinOnce(last ? [5200, 6500] : [3000, 3800]);
     if (!last){
-      trail.push(NAMES[p]);
+      trail.push(NAMES[p]); trailIdx.push(p);
       $("trail").innerHTML = "지나간 결과: " + trail.map((t, i) => `<span class="x">${i + 1}번째 ${t}</span>`).join(" · ");
       $("interim").innerHTML = `${k}번째는 <b>${NAMES[p]}</b>님, 당신이지만…<br>당첨자는 <b>${total}번째</b> 돌렸을 때 나온 사람입니다. 넘어갑니다! ▶`;
       $("interim").classList.add("show");
@@ -280,7 +293,7 @@ $("spin").onclick = async () => {
   }
   $("progress").textContent = total > 1 ? `${total}번째 결과로 확정!` : "";
   $("interim").classList.remove("show");
-  finish(p, total);
+  finish(p, total, trailIdx);
 };
 
 function spinOnce(range){
@@ -306,7 +319,7 @@ function spinOnce(range){
   });
 }
 
-function finish(p, total){
+function finish(p, total, mids){
   spinning = false; $("spin").disabled = false; roundsEl.disabled = false;
   const nm = NAMES[p];
   $("result").innerHTML = `<div class="label">최종 당첨 커피쿠폰 복불복 당첨자</div><div class="name">${nm}</div>`;
@@ -314,7 +327,20 @@ function finish(p, total){
   const d = new Date(); history.unshift({n: nm, d: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`});
   history = history.slice(0, 5); save(); renderList();
   document.getElementById("who").textContent = nm;
+  renderTally(p, total, mids || []);
   document.getElementById("ov").classList.add("show"); fanfare(); confetti();
+}
+function renderTally(p, total, mids){
+  const el = $("tally");
+  if (total < 2){ el.innerHTML = ""; return; }
+  const cnt = NAMES.map(() => 0); mids.forEach(i => cnt[i]++);
+  const max = Math.max(1, ...cnt);
+  const order = NAMES.map((_, i) => i).sort((a, b) => cnt[b] - cnt[a] || scores[b] - scores[a] || a - b);
+  el.innerHTML = `<div class="tt">중간 ${total - 1}번 동안 누가 몇 번 나왔나</div>
+<table><thead><tr><th>이름</th><th class="n">점수</th><th class="c" style="text-align:right">중간에 뽑힘</th></tr></thead><tbody>` +
+  order.map(i => `<tr class="${i === p ? "win" : ""}${cnt[i] ? "" : " zero"}"><td>${i === p ? "🏆 " : ""}${NAMES[i]}</td><td class="n">${scores[i]}</td>` +
+    `<td class="c"><span class="bar" style="width:${Math.round(cnt[i] / max * 48)}px;background:${COLORS[i]}"></span>${cnt[i]}번</td></tr>`).join("") +
+  `</tbody></table>`;
 }
 document.getElementById("ok").onclick = () => document.getElementById("ov").classList.remove("show");
 
