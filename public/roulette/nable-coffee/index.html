@@ -75,6 +75,21 @@ canvas{width:100%;height:100%;display:block}
 .pop .msg{font-size:16px;margin-bottom:18px}
 .pop button{font:800 16px "Noto Sans KR";background:var(--accent2);color:#fff;border:0;border-radius:14px;padding:12px 30px;cursor:pointer}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
+.rounds{padding:16px 18px;margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;text-align:center}
+.rounds label{font-weight:800;font-size:16px}
+.rounds-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.rounds-ctl button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 22px "Noto Sans KR";cursor:pointer}
+.rounds-ctl input{width:76px;height:42px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--ink);
+  font:800 22px "Noto Sans KR";text-align:center}
+.rounds-unit{font-size:14px;color:var(--muted)}
+.progress{margin-top:10px;font-weight:800;font-size:16px;color:var(--accent2);min-height:22px}
+.interim{margin-top:10px;width:100%;max-width:520px;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;
+  font-size:15px;line-height:1.6;text-align:center;display:none}
+.interim.show{display:block;animation:pop .3s ease-out}
+.interim b{color:var(--accent)}
+.trail{margin-top:8px;font-size:13px;color:var(--muted);text-align:center;max-width:520px;line-height:1.7}
+.trail .x{text-decoration:line-through;opacity:.75}
+.pop .msg2{font-size:20px;font-weight:800;margin:4px 0 18px}
 </style>
 </head>
 <body>
@@ -85,6 +100,16 @@ canvas{width:100%;height:100%;display:block}
     <p class="sub">참석 점수만큼 칸이 늘어나요. 점수가 높을수록 당첨 확률 UP! ☕</p>
   </header>
 
+  <section class="card rounds">
+    <label for="rounds">총 몇 번 돌려서 당첨자를 확정할지 입력하세요</label>
+    <div class="rounds-ctl">
+      <button type="button" id="rminus" aria-label="한 번 줄이기">−</button>
+      <input id="rounds" type="number" inputmode="numeric" min="1" max="20" value="1">
+      <button type="button" id="rplus" aria-label="한 번 늘리기">+</button>
+      <span class="rounds-unit" id="runit"></span>
+    </div>
+  </section>
+
   <div class="grid">
     <section class="card wheel-card">
       <div class="wheel-box">
@@ -94,6 +119,9 @@ canvas{width:100%;height:100%;display:block}
       </div>
       <button class="spin" id="spin">돌리기!</button>
       <div class="meta" id="meta"></div>
+      <div class="progress" id="progress"></div>
+      <div class="interim" id="interim"></div>
+      <div class="trail" id="trail"></div>
       <div class="result" id="result"></div>
     </section>
 
@@ -113,9 +141,10 @@ canvas{width:100%;height:100%;display:block}
 <div class="overlay" id="ov">
   <div class="pop">
     <div class="cup">☕</div>
-    <div>오늘의 커피는</div>
+    <div id="popnote"></div>
+    <div>최종 당첨 커피쿠폰 복불복 당첨자는</div>
     <div class="who" id="who"></div>
-    <div class="msg">님이 쏩니다! 잘 마실게요 🙏</div>
+    <div class="msg2">입니다! 축하합니다 🎉</div>
     <button id="ok">확인</button>
   </div>
 </div>
@@ -211,9 +240,49 @@ function fanfare(){ try { ac = ac || new (window.AudioContext || window.webkitAu
 
 function rnd(){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
 
-document.getElementById("spin").onclick = () => {
+// ── 몇 번째 결과로 확정할지 ──
+const roundsEl = document.getElementById("rounds");
+function getRounds(){ let v = parseInt(roundsEl.value, 10); if (!(v >= 1)) v = 1; return Math.min(20, v); }
+function unit(){ const n = getRounds(); document.getElementById("runit").innerHTML = (n === 1 ? "1번 돌려서 나온 사람이 바로 당첨" : `${n}번 돌려서 <b>${n}번째</b>에 나온 사람이 당첨`) + " <small>(최대 20번)</small>"; }
+function setRounds(v){ roundsEl.value = Math.min(20, Math.max(1, v)); unit(); try { localStorage.setItem(KEY + "-rounds", roundsEl.value); } catch (e) {} }
+try { const r = parseInt(localStorage.getItem(KEY + "-rounds"), 10); if (r >= 1) roundsEl.value = Math.min(20, r); } catch (e) {}
+roundsEl.addEventListener("change", () => setRounds(getRounds()));
+roundsEl.addEventListener("input", unit);
+unit();
+document.getElementById("rminus").onclick = () => { if (!spinning) setRounds(getRounds() - 1); };
+document.getElementById("rplus").onclick = () => { if (!spinning) setRounds(getRounds() + 1); };
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+
+$("spin").onclick = async () => {
   if (spinning) return;
-  spinning = true; document.getElementById("spin").disabled = true; document.getElementById("result").innerHTML = "";
+  const total = getRounds(); setRounds(total);
+  spinning = true; $("spin").disabled = true; roundsEl.disabled = true;
+  $("result").innerHTML = ""; $("interim").classList.remove("show"); $("trail").innerHTML = "";
+  const trail = [];
+  let p = 0;
+  for (let k = 1; k <= total; k++){
+    const last = k === total;
+    $("progress").textContent = total > 1 ? `${k} / ${total}번째 돌리는 중…` : "";
+    $("interim").classList.remove("show");
+    // 중간 회차는 조금 빠르게, 마지막(확정) 회차는 길게
+    p = await spinOnce(last ? [5200, 6500] : [3000, 3800]);
+    if (!last){
+      trail.push(NAMES[p]);
+      $("trail").innerHTML = "지나간 결과: " + trail.map((t, i) => `<span class="x">${i + 1}번째 ${t}</span>`).join(" · ");
+      $("interim").innerHTML = `${k}번째는 <b>${NAMES[p]}</b>님, 당신이지만…<br>당첨자는 <b>${total}번째</b> 돌렸을 때 나온 사람입니다. 넘어갑니다! ▶`;
+      $("interim").classList.add("show");
+      await sleep(2300);
+    }
+  }
+  $("progress").textContent = total > 1 ? `${total}번째 결과로 확정!` : "";
+  $("interim").classList.remove("show");
+  finish(p, total);
+};
+
+function spinOnce(range){
+  return new Promise(resolve => {
   const n = slots.length, step = Math.PI * 2 / n;
   const win = Math.floor(rnd() * n);                     // 모든 칸이 같은 확률 → 칸 많은 사람이 더 잘 걸림
   const inSlot = (0.15 + rnd() * 0.7) * step;            // 칸 안의 아무 지점(경계는 피함)
@@ -222,7 +291,7 @@ document.getElementById("spin").onclick = () => {
   const start = angle % (Math.PI * 2);
   const target = base + Math.PI * 2 * (6 + Math.floor(rnd() * 3));
   const delta = target - start + (target - start < 0 ? Math.PI * 2 : 0);
-  const dur = 5200 + rnd() * 1300, t0 = performance.now();
+  const dur = range[0] + rnd() * (range[1] - range[0]), t0 = performance.now();
   let lastIdx = -1;
   angle = start;
   (function frame(now){
@@ -230,14 +299,16 @@ document.getElementById("spin").onclick = () => {
     angle = start + delta * e; draw();
     const idx = Math.floor((((-angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) / step);
     if (idx !== lastIdx){ if (lastIdx !== -1) tick(); lastIdx = idx; }
-    if (t < 1) requestAnimationFrame(frame); else finish(slots[win]);
+    if (t < 1) requestAnimationFrame(frame); else resolve(slots[win]);
   })(t0);
-};
+  });
+}
 
-function finish(p){
-  spinning = false; document.getElementById("spin").disabled = false;
+function finish(p, total){
+  spinning = false; $("spin").disabled = false; roundsEl.disabled = false;
   const nm = NAMES[p];
-  document.getElementById("result").innerHTML = `<div class="label">오늘의 커피 당첨</div><div class="name">${nm}</div>`;
+  $("result").innerHTML = `<div class="label">최종 당첨 커피쿠폰 복불복 당첨자</div><div class="name">${nm}</div>`;
+  $("popnote").textContent = total > 1 ? `${total}번 돌려 ${total}번째에 나온 사람!` : "";
   const d = new Date(); history.unshift({n: nm, d: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`});
   history = history.slice(0, 5); save(); renderList();
   document.getElementById("who").textContent = nm;
