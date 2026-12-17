@@ -131,7 +131,7 @@ canvas{width:100%;height:100%;display:block}
       <div id="list"></div>
       <div class="foot">
         <span>총 <b id="total">0</b>칸</span>
-        <button class="reset" id="reset">점수 모두 1점으로</button>
+        <button class="reset" id="reset">기본 점수로 되돌리기</button>
       </div>
       <div class="hist" id="hist"></div>
     </aside>
@@ -154,14 +154,16 @@ canvas{width:100%;height:100%;display:block}
 const NAMES = ["최영옥","황명호","심정섭","정찬","이동용","김정우","김민유","권태현","박태민","윤수정"];
 const COLORS = ["#e4572e","#f3a712","#29bf12","#2e86ab","#a23b72","#ff7f50","#3d5a80","#8ac926","#ff595e","#6a4c93"];
 const KEY = "nable-coffee-roulette-2026";
-let scores = NAMES.map(() => 1);
+const DEFAULTS = [5,4,4,4,1,2,5,3,2,1];
+const DV = "d1";
+let scores = DEFAULTS.slice();
 let history = [];
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "{}");
-  if (Array.isArray(s.scores) && s.scores.length === NAMES.length) scores = s.scores.map(v => Math.min(5, Math.max(1, v | 0)));
+  if (s.dv === DV && Array.isArray(s.scores) && s.scores.length === NAMES.length) scores = s.scores.map(v => Math.min(5, Math.max(1, v | 0)));
   if (Array.isArray(s.history)) history = s.history.slice(0, 5);
 } catch (e) {}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({scores, history})); } catch (e) {} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({dv: DV, scores, history})); } catch (e) {} }
 
 // 칸 배치: 사람마다 점수만큼 칸, 같은 사람이 몰리지 않게 돌아가며 섞어 배치
 function buildSlots(){
@@ -225,7 +227,7 @@ document.getElementById("list").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || spinning) return;
   scores[+b.dataset.i] = +b.dataset.v; slots = buildSlots(); save(); renderList(); draw();
 });
-document.getElementById("reset").onclick = () => { if (spinning) return; scores = NAMES.map(() => 1); slots = buildSlots(); save(); renderList(); draw(); };
+document.getElementById("reset").onclick = () => { if (spinning) return; scores = DEFAULTS.slice(); slots = buildSlots(); save(); renderList(); draw(); };
 
 // 소리(틱·팡파르) — 소리를 못 내는 환경이면 조용히 넘어감
 let ac = null;
