@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 네이블탁구동호회 커피내기 룰렛 게임</title>
+<meta name="description" content="참석 횟수만큼 칸이 늘어나는 커피내기 룰렛">
+<meta property="og:title" content="2026 네이블탁구동호회 커피내기 룰렛 게임">
+<meta property="og:description" content="참석 점수만큼 칸이 늘어나요. 오늘 커피는 누가?">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe6; --card:#fffaf3; --ink:#3b2a1f; --muted:#8a7463; --line:#e5d6c4;
+  --accent:#c8551b; --accent2:#2f7a5b; --shadow:0 10px 30px rgba(80,50,25,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1814; --card:#28211b; --ink:#f3e7da; --muted:#b39e8b; --line:#3d332a;
+    --accent:#ef7a3c; --accent2:#5fc39a; --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif}
+body{min-height:100vh;padding:20px 16px 40px}
+.wrap{max-width:1100px;margin:0 auto}
+header{text-align:center;margin:6px 0 18px}
+.year{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:4px 12px;border-radius:999px}
+h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,5vw,44px);line-height:1.15;margin:10px 0 6px}
+h1 .ball{display:inline-block;transform:translateY(-2px)}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.wheel-card{min-width:0;padding:22px 18px 22px;display:flex;flex-direction:column;align-items:center}
+.wheel-box{position:relative;width:min(100%,520px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;
+  border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid var(--accent);
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));z-index:2}
+.hub{position:absolute;inset:0;margin:auto;width:20%;height:20%;border-radius:50%;background:var(--card);
+  border:4px solid var(--accent);display:grid;place-items:center;font-size:clamp(22px,5vw,38px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.spin{margin-top:20px;font-family:"Black Han Sans",sans-serif;font-size:26px;letter-spacing:.04em;color:#fff;background:var(--accent);
+  border:0;border-radius:16px;padding:14px 46px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .08s}
+.spin:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.spin:disabled{opacity:.55;cursor:default}
+.meta{margin-top:10px;color:var(--muted);font-size:14px}
+.result{margin-top:14px;min-height:64px;text-align:center}
+.result .label{font-size:14px;color:var(--muted)}
+.result .name{font-family:"Black Han Sans",sans-serif;font-size:40px;color:var(--accent)}
+.panel{padding:18px 16px}
+.panel h2{font-size:18px;margin:2px 4px 4px;font-weight:800}
+.panel p.hint{margin:0 4px 12px;color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:14px 64px 1fr 58px;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%}
+.nm{font-weight:800;font-size:16px;white-space:nowrap}
+.scores{display:flex;gap:5px}
+.scores button{flex:1;min-width:0;height:36px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.scores button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pct{text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 6px 0;font-size:14px}
+.reset{border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:8px 12px;font:600 13px "Noto Sans KR";cursor:pointer}
+.hist{margin:14px 6px 0;font-size:13px;color:var(--muted)}
+.hist b{color:var(--ink)}
+.overlay{position:fixed;inset:0;background:rgba(20,12,6,.55);display:none;place-items:center;z-index:10;padding:16px}
+.overlay.show{display:grid}
+.pop{background:var(--card);border-radius:26px;padding:30px 26px 24px;text-align:center;max-width:360px;width:100%;box-shadow:var(--shadow);animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.pop .cup{font-size:64px}
+.pop .who{font-family:"Black Han Sans",sans-serif;font-size:46px;color:var(--accent);margin:6px 0}
+.pop .msg{font-size:16px;margin-bottom:18px}
+.pop button{font:800 16px "Noto Sans KR";background:var(--accent2);color:#fff;border:0;border-radius:14px;padding:12px 30px;cursor:pointer}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="year">2026</span>
+    <h1><span class="ball">🏓</span> 네이블탁구동호회<br>커피내기 룰렛 게임</h1>
+    <p class="sub">참석 점수만큼 칸이 늘어나요. 점수가 높을수록 당첨 확률 UP! ☕</p>
+  </header>
+
+  <div class="grid">
+    <section class="card wheel-card">
+      <div class="wheel-box">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="1040" height="1040" aria-label="룰렛"></canvas>
+        <div class="hub" aria-hidden="true">☕</div>
+      </div>
+      <button class="spin" id="spin">돌리기!</button>
+      <div class="meta" id="meta"></div>
+      <div class="result" id="result"></div>
+    </section>
+
+    <aside class="card panel">
+      <h2>참석 점수</h2>
+      <p class="hint">이름마다 1~5점을 골라 주세요. 점수만큼 룰렛 칸이 배정돼요.</p>
+      <div id="list"></div>
+      <div class="foot">
+        <span>총 <b id="total">0</b>칸</span>
+        <button class="reset" id="reset">점수 모두 1점으로</button>
+      </div>
+      <div class="hist" id="hist"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="pop">
+    <div class="cup">☕</div>
+    <div>오늘의 커피는</div>
+    <div class="who" id="who"></div>
+    <div class="msg">님이 쏩니다! 잘 마실게요 🙏</div>
+    <button id="ok">확인</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+const NAMES = ["최영옥","황명호","심정섭","정찬","이동용","김정우","김민유","권태현","박태민","윤수정"];
+const COLORS = ["#e4572e","#f3a712","#29bf12","#2e86ab","#a23b72","#ff7f50","#3d5a80","#8ac926","#ff595e","#6a4c93"];
+const KEY = "nable-coffee-roulette-2026";
+let scores = NAMES.map(() => 1);
+let history = [];
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+  if (Array.isArray(s.scores) && s.scores.length === NAMES.length) scores = s.scores.map(v => Math.min(5, Math.max(1, v | 0)));
+  if (Array.isArray(s.history)) history = s.history.slice(0, 5);
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({scores, history})); } catch (e) {} }
+
+// 칸 배치: 사람마다 점수만큼 칸, 같은 사람이 몰리지 않게 돌아가며 섞어 배치
+function buildSlots(){
+  const left = scores.slice(), slots = [];
+  let more = true;
+  while (more){
+    more = false;
+    for (let i = 0; i < NAMES.length; i++){
+      if (left[i] > 0){ slots.push(i); left[i]--; more = true; }
+    }
+  }
+  return slots;
+}
+let slots = buildSlots();
+let angle = 0;          // 라디안, 0 = 첫 칸 시작이 12시 방향
+let spinning = false;
+
+const cv = document.getElementById("wheel"), ctx = cv.getContext("2d");
+function draw(){
+  const W = cv.width, R = W / 2 - 14, cx = W / 2, cy = W / 2, n = slots.length, step = Math.PI * 2 / n;
+  ctx.clearRect(0, 0, W, W);
+  ctx.save(); ctx.translate(cx, cy);
+  ctx.beginPath(); ctx.arc(0, 0, R + 10, 0, Math.PI * 2); ctx.fillStyle = "#3b2a1f"; ctx.fill();
+  for (let k = 0; k < n; k++){
+    const a0 = angle + k * step - Math.PI / 2, a1 = a0 + step, p = slots[k];
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a0, a1); ctx.closePath();
+    ctx.fillStyle = COLORS[p]; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = n > 40 ? 1.5 : 3; ctx.stroke();
+    const mid = a0 + step / 2, flip = Math.cos(mid) < 0;   // 왼쪽 절반은 글자가 거꾸로 서지 않게 뒤집기
+    ctx.save(); ctx.rotate(flip ? mid + Math.PI : mid);
+    ctx.textAlign = flip ? "left" : "right"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
+    const fs = Math.max(16, Math.min(40, (R * step) * 0.55));
+    ctx.font = `800 ${fs}px "Noto Sans KR", sans-serif`;
+    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 4;
+    ctx.fillText(NAMES[p], flip ? -(R - 18) : R - 18, 0);
+    ctx.restore();
+  }
+  for (let k = 0; k < 36; k++){ // 테두리 전구
+    const a = k * Math.PI * 2 / 36;
+    ctx.beginPath(); ctx.arc(Math.cos(a) * (R + 5), Math.sin(a) * (R + 5), 4, 0, Math.PI * 2);
+    ctx.fillStyle = k % 2 ? "#ffd166" : "#fff3c4"; ctx.fill();
+  }
+  ctx.restore();
+}
+
+function renderList(){
+  const total = scores.reduce((a, b) => a + b, 0);
+  const list = document.getElementById("list"); list.innerHTML = "";
+  NAMES.forEach((nm, i) => {
+    const row = document.createElement("div"); row.className = "row";
+    row.innerHTML = `<span class="dot" style="background:${COLORS[i]}"></span><span class="nm">${nm}</span>
+      <span class="scores">${[1,2,3,4,5].map(v => `<button data-i="${i}" data-v="${v}" class="${scores[i] === v ? "on" : ""}" aria-label="${nm} ${v}점">${v}</button>`).join("")}</span>
+      <span class="pct">${(scores[i] / total * 100).toFixed(1)}%</span>`;
+    list.appendChild(row);
+  });
+  document.getElementById("total").textContent = total;
+  document.getElementById("meta").textContent = `${NAMES.length}명 · 총 ${total}칸`;
+  document.getElementById("hist").innerHTML = history.length ? "최근 당첨: " + history.map(h => `<b>${h.n}</b> <span>(${h.d})</span>`).join(" · ") : "";
+}
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || spinning) return;
+  scores[+b.dataset.i] = +b.dataset.v; slots = buildSlots(); save(); renderList(); draw();
+});
+document.getElementById("reset").onclick = () => { if (spinning) return; scores = NAMES.map(() => 1); slots = buildSlots(); save(); renderList(); draw(); };
+
+// 소리(틱·팡파르) — 소리를 못 내는 환경이면 조용히 넘어감
+let ac = null;
+function tick(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = 1100;
+  g.gain.setValueAtTime(.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .05);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .06); } catch (e) {} }
+function fanfare(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  [523, 659, 784, 1046].forEach((f, k) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + k * .12;
+    o.type = "square"; o.frequency.value = f; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .26); }); } catch (e) {} }
+
+function rnd(){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+
+document.getElementById("spin").onclick = () => {
+  if (spinning) return;
+  spinning = true; document.getElementById("spin").disabled = true; document.getElementById("result").innerHTML = "";
+  const n = slots.length, step = Math.PI * 2 / n;
+  const win = Math.floor(rnd() * n);                     // 모든 칸이 같은 확률 → 칸 많은 사람이 더 잘 걸림
+  const inSlot = (0.15 + rnd() * 0.7) * step;            // 칸 안의 아무 지점(경계는 피함)
+  // 바늘(12시)에 win 칸이 오려면: angle + win*step + inSlot ≡ 0 (mod 2π)
+  const base = ((-(win * step + inSlot)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  const start = angle % (Math.PI * 2);
+  const target = base + Math.PI * 2 * (6 + Math.floor(rnd() * 3));
+  const delta = target - start + (target - start < 0 ? Math.PI * 2 : 0);
+  const dur = 5200 + rnd() * 1300, t0 = performance.now();
+  let lastIdx = -1;
+  angle = start;
+  (function frame(now){
+    const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+    angle = start + delta * e; draw();
+    const idx = Math.floor((((-angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) / step);
+    if (idx !== lastIdx){ if (lastIdx !== -1) tick(); lastIdx = idx; }
+    if (t < 1) requestAnimationFrame(frame); else finish(slots[win]);
+  })(t0);
+};
+
+function finish(p){
+  spinning = false; document.getElementById("spin").disabled = false;
+  const nm = NAMES[p];
+  document.getElementById("result").innerHTML = `<div class="label">오늘의 커피 당첨</div><div class="name">${nm}</div>`;
+  const d = new Date(); history.unshift({n: nm, d: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`});
+  history = history.slice(0, 5); save(); renderList();
+  document.getElementById("who").textContent = nm;
+  document.getElementById("ov").classList.add("show"); fanfare(); confetti();
+}
+document.getElementById("ok").onclick = () => document.getElementById("ov").classList.remove("show");
+
+function confetti(){
+  const c = document.getElementById("confetti"), x = c.getContext("2d");
+  c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
+  const ps = Array.from({length: 160}, () => ({ x: c.width / 2, y: c.height * .35, vx: (rnd() - .5) * 26 * devicePixelRatio,
+    vy: (-rnd() * 22 - 6) * devicePixelRatio, r: (4 + rnd() * 5) * devicePixelRatio, col: COLORS[Math.floor(rnd() * 10)], rot: rnd() * 6 }));
+  const t0 = performance.now();
+  (function f(now){
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.vy += .55 * devicePixelRatio; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.rot += .2;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.col; x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); });
+    if (now - t0 < 3200) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })(t0);
+}
+
+renderList(); draw();
+document.fonts && document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
