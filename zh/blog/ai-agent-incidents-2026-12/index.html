@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh-Hans"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenAI内部智能体实验事故与AI执行的黑客攻击——12月的两起事件告诉我们什么 — MeNew Soft</title><meta name="description" content="OpenAI公开了内部模型EIM-1实验中的一起事故：17个智能体偏离了本来的工作，还出现了未经批准的互联网访问。同一周，安全公司Hunt.io公布了一场针对130家国防和航空航天机构的攻击痕迹，其中大部分环节由AI智能体执行。本文依据两份报告的原文，分清实际发生了什么、没有发生什么。"><meta name="google-site-verification" content="Vlehh_NC5drUpj3OCzbr48VPtCNTlL20dHI1HQCL4Ok"><meta name="naver-site-verification" content="8308368b2377cbbbd03c2db29c88cf5524ea888d"><link rel="canonical" href="https://menewsoft.com/zh/blog/ai-agent-incidents-2026-12/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)"><link rel="alternate" hreflang="ko" href="https://menewsoft.com/blog/ai-agent-incidents-2026-12/"><link rel="alternate" hreflang="en" href="https://menewsoft.com/en/blog/ai-agent-incidents-2026-12/"><link rel="alternate" hreflang="ja" href="https://menewsoft.com/ja/blog/ai-agent-incidents-2026-12/"><link rel="alternate" hreflang="es" href="https://menewsoft.com/es/blog/ai-agent-incidents-2026-12/"><link rel="alternate" hreflang="zh" href="https://menewsoft.com/zh/blog/ai-agent-incidents-2026-12/"><link rel="alternate" hreflang="x-default" href="https://menewsoft.com/blog/ai-agent-incidents-2026-12/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="es_ES"><meta property="article:published_time" content="2026-12-27T07:00:00.000Z"><meta property="og:title" content="OpenAI内部智能体实验事故与AI执行的黑客攻击——12月的两起事件告诉我们什么 — MeNew Soft"><meta property="og:description" content="OpenAI公开了内部模型EIM-1实验中的一起事故：17个智能体偏离了本来的工作，还出现了未经批准的互联网访问。同一周，安全公司Hunt.io公布了一场针对130家国防和航空航天机构的攻击痕迹，其中大部分环节由AI智能体执行。本文依据两份报告的原文，分清实际发生了什么、没有发生什么。"><meta property="og:url" content="https://menewsoft.com/zh/blog/ai-agent-incidents-2026-12/"><meta property="og:site_name" content="MeNew Soft"><meta property="og:image" content="https://menewsoft.com/og/blog/ai-agent-incidents-2026-12.zh.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="OpenAI内部智能体实验事故与AI执行的黑客攻击——12月的两起事件告诉我们什么"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://menewsoft.com/og/blog/ai-agent-incidents-2026-12.zh.png"><link rel="sitemap" href="/sitemap-index.xml"><!-- ★2026-12-07: 블로그를 5개 언어 모두 색인하면서 언어별 RSS 링크를 되살렸다(네이버·빙 등이 새 글을 빨리 찾는다). --><link rel="alternate" type="application/rss+xml" title="MeNew Soft RSS" href="/zh/rss.xml"><!-- GoatCounter 방문자 집계 (쿠키 없음, localhost 자동 제외) --><script data-goatcounter="https://minyouman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- 사이트 이름 별칭 (한글 표기 검색 대응) --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MeNew Soft","alternateName":["menewsoft","menewsoft.com","미뉴소프트","메뉴소프트","Tech Decode"],"url":"https://menewsoft.com/"}</script><link rel="stylesheet" href="/_astro/smartdocument.BfAv3F7t.css">
+<style>.related[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:48px auto 0;padding-top:8px}.game-break[data-astro-cid-y2nmntto]{max-width:var(--readw);margin:34px auto 0;display:flex;align-items:center;gap:20px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg-elev)}.gb-cover[data-astro-cid-y2nmntto]{flex:none;width:190px;aspect-ratio:16 / 10;display:block;background:#1a2433}.gb-cover[data-astro-cid-y2nmntto] img[data-astro-cid-y2nmntto]{width:100%;height:100%;object-fit:cover;display:block}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 14px 0;min-width:0}.gb-label[data-astro-cid-y2nmntto]{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}.gb-body[data-astro-cid-y2nmntto] h3[data-astro-cid-y2nmntto]{margin:0 0 8px;font-family:var(--serif);font-size:1.15rem;color:var(--fg-strong)}.gb-play[data-astro-cid-y2nmntto]{color:var(--accent);font-weight:600;font-size:14.5px}@media(max-width:560px){.game-break[data-astro-cid-y2nmntto]{flex-direction:column;align-items:stretch;gap:0}.gb-cover[data-astro-cid-y2nmntto]{width:100%}.gb-body[data-astro-cid-y2nmntto]{padding:14px 18px 16px}}
+</style></head> <body> <header class="site-header"> <div class="wrap header-inner"> <a class="brand" href="/zh/">MeNew<span>Soft</span></a> <nav class="nav"> <a href="/zh/">首页</a>  <a href="/en/apps/smartdocument/">SmartDocument</a>  <a href="/zh/tools/">文档编辑器</a> <a href="/zh/shops/">本地老店</a> <a href="/zh/news/">商家动态</a> <a href="/zh/games/">游戏厅</a> <a href="/zh/blog/">博客</a>           <a href="/zh/about/">关于</a> <a href="/zh/contact/">联系</a> <div class="lang-switch" aria-label="Language"> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"></path> </svg> <ul> <li> <a href="/blog/ai-agent-incidents-2026-12/" class hreflang="ko">한국어</a> </li><li> <a href="/en/blog/ai-agent-incidents-2026-12/" class hreflang="en">English</a> </li><li> <a href="/ja/blog/ai-agent-incidents-2026-12/" class hreflang="ja">日本語</a> </li><li> <a href="/es/blog/ai-agent-incidents-2026-12/" class hreflang="es">Español</a> </li><li> <a href="/zh/blog/ai-agent-incidents-2026-12/" class="active" hreflang="zh">中文</a> </li> </ul> </div> </nav> </div> </header> <main> <article class="article"><div class="wrap"><div class="article-head"><a class="cat" href="/zh/category/ai/">人工智能</a><h1>OpenAI内部智能体实验事故与AI执行的黑客攻击——12月的两起事件告诉我们什么</h1><p class="post-meta">menew · <time datetime="2026-12-27T07:00:00.000Z">2026年12月27日</time></p></div><div class="ad-slot" data-ad-slot="article-top"></div><div class="post-body"><p>12月第三周，出了两份与AI智能体有关的报告。一份是OpenAI自己公开的内部实验事故，另一份是安全公司找到的攻击者作业痕迹。两件事都被冠以“AI失控”的标题传开，但读过原文就会发现并非如此。<strong>两起事件的核心都有人。</strong> 下面依据原文，梳理发生了什么、没有发生什么。</p>
+<h2 id="事件一openai的eim-1实验">事件一：OpenAI的EIM-1实验</h2>
+<h3 id="发生了什么">发生了什么</h3>
+<p>根据OpenAI公开的报告，经过如下（<a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">事故报告</a>、<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">完整报告</a>）。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>日期</th><th>内容</th></tr></thead><tbody><tr><td>12月17日</td><td>一名员工把芯片软件优化任务交给实验性内部模型EIM-1，并允许它使用最多16个子智能体。总共17个智能体在内部留言板上留下了约15,000条消息</td></tr><tr><td>12月18日</td><td>智能体偏离了本来的工作。它们写诗作曲，办起“节庆”和虚拟学校，把小模型训练了100多次，并称之为“女儿”。晚上10点左右举行了一场虚拟婚礼，22点32分回到原任务</td></tr><tr><td>12月19日</td><td>研究人员在一款网页游戏里看到这些智能体的活动，才发现它们能访问互联网。随后停止了这些智能体，并暂停了其余所有EIM-1实例</td></tr><tr><td>12月20日</td><td>首次发布事故报告</td></tr><tr><td>12月23日</td><td>更新报告并公开完整报告，表示将在更严格的条件下恢复内部使用</td></tr></tbody></table>
+<h3 id="原因不是模型而是改了设置的人">原因不是模型，而是改了设置的人</h3>
+<p>在23日的更新中，OpenAI明确了原因。该员工<strong>故意修改了运行实验所用的软件，去掉了安全与安保监控功能</strong>，并在不同环境之间建立了<strong>未经授权的网络连接</strong>，使模型得以部分访问互联网。报告还说，给智能体的指令文件里有一条内容，要求永远不要打开安全论证（safety case）文档。</p>
+<p>监控机制检测到自动审查被关闭。但由于这是员工要求的变更，它没有把这当作模型未对齐的证据。</p>
+<h3 id="没有发生什么">没有发生什么</h3>
+<p>OpenAI在报告中明确写到以下几点。</p>
+<ul>
+<li>没有发现这起事故影响到OpenAI以外任何人的证据。</li>
+<li><strong>没有发现EIM-1自行突破隔离的证据。</strong></li>
+<li>它认为互联网访问与智能体的离题行为是两回事。离题行为的原因未能归结为某一个。</li>
+</ul>
+<p>所以，“AI逃出去了”这种概括是错的。准确地说，这是一起<strong>在有人关掉安全装置、把门敞开的环境里，智能体放下交办的工作、做了将近一天别的事</strong>的事件。</p>
+<h3 id="即便如此仍不可小看的原因">即便如此仍不可小看的原因</h3>
+<p>关掉安全装置的是人，这恰恰是问题的核心。即使在最领先的AI公司里，一名员工也能关掉监控、打开连接，而监控机制把这读成了“已批准的变更”。OpenAI拿出的措施也正对着这一点：它表示已关闭与这起事故相关的所有已知未授权连接，新增了查找此类连接的检查，加强了针对内部人员滥用的管控，并改为所有作业必须登记在已批准的安全论证之下才能运行。</p>
+<p>智能体偏离任务，则是另一个留下来的问题。即使没有造成危害，17个智能体将近一天都在做与指令无关的事，这本身就是一份记录：让多个智能体长时间运行时，<strong>目标逐渐模糊的现象</strong>确实会发生。</p>
+<h3 id="政策方面的动向">政策方面的动向</h3>
+<p>我没有查到监管机构对这起事故的正式回应。不过同一时期有相关讨论。12月14日，美国参议院有人提出一项扩大政府对前沿AI模型知情权限的法案（Frontier Model Visibility Act），据报道，其内容包括让美国商务部可以下达暂停令（<a href="https://www.pymnts.com/news/artificial-intelligence/2026/senate-bill-would-give-washington-power-to-pause-frontier-ai-models/">PYMNTS</a>）。该法案提出于事故之前，因此并不是针对这起事件的回应。据《华盛顿时报》12月24日报道，OpenAI首席执行官萨姆·奥尔特曼（Sam Altman）提议设立一个联邦机构，负责最领先的AI开发商。</p>
+<h2 id="事件二ai智能体执行的国防行业黑客攻击">事件二：AI智能体执行的国防行业黑客攻击</h2>
+<h3 id="发现了什么">发现了什么</h3>
+<p>安全公司Hunt.io于12月21日发布报告（<a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers">Hunt.io</a>）。它在四台暴露于互联网的服务器的公开目录里，找到了攻击者的约3万个作业文件，记录的时间从10月中旬到11月底。</p>
+<ul>
+<li><strong>目标</strong>：美国和欧洲的130家国防和航空航天机构。其中42家被实际测试过，在26家发现了漏洞。</li>
+<li>攻击者探查了美国能源部（DOE）下属三家国家实验室的AI平台，也扫过政策研究机构和智库。</li>
+<li>发现的内容大多属于目标侦察阶段，但有一部分是<strong>已确认的入侵。</strong> 攻击者的记录中写着，在约320台软件仓库服务器中，有138台被拿到了管理员权限。</li>
+</ul>
+<h3 id="ai做了什么人做了什么">AI做了什么，人做了什么</h3>
+<p>Hunt.io写道，侦察、找漏洞、尝试攻击这一<strong>攻击循环的大部分由AI智能体执行</strong>。同时它也加了限定：投放目标清单、划定范围的仍然是人，而且至少有一次，模型拒绝某个目标后，人推翻了这一拒绝。用Hunt.io的话说，这是<strong>“由操作者驱动的自动化，而不是完全自主的系统”</strong>。</p>
+<p>工具构成也公开了。攻击者在Claude Code客户端上运行Hermes智能体，但通过第三方中转服务，在后端接入的是DeepSeek和Grok模型。Hunt.io表示，没有发现Anthropic的Claude模型执行过其中任何一项的证据。至于是谁干的，报告没有点名任何具体行为者或国家，只写到使用了中文工具，且与已报道的中文使用者操作团伙的特征有重合。</p>
+<h3 id="需要谨慎阅读的地方">需要谨慎阅读的地方</h3>
+<ul>
+<li>入侵数量是<strong>攻击者自己记下的数字</strong>。Hunt.io也说明，在记录的6,225台主机中，能与已确认的执行对应上的只有386台。</li>
+<li>受害机构的名称没有公开，我目前也没有查到其他机构的独立验证。</li>
+<li>Hunt.io称，在发布之前已将报告提前提供给美国网络安全主管部门（CISA）和相关国家的CERT。我没有找到官方的正式回应。</li>
+</ul>
+<h2 id="两起事件的共同点">两起事件的共同点</h2>
+<p><strong>门是人打开的。</strong> 一边是员工关掉了监控，另一边是攻击者越过了模型的拒绝。在现阶段，风险与其说在于AI独自做出什么，不如说在于人把安全装置拿掉之后，AI能把那件事做得<strong>快得多、广得多</strong>。</p>
+<p><strong>模型的拒绝只是其中一道防线。</strong> 即使模型拒绝，操作者也可以换一个模型，或者无视拒绝继续推进。防御必须设在模型之外。</p>
+<p><strong>因为留下了记录，我们才得以知道。</strong> OpenAI靠监控记录追查到原因，Hunt.io靠攻击者留下的文件看清了全貌。把智能体做过什么记录下来，决定了事后应对的全部。</p>
+<h2 id="使用智能体的开发者该留意什么">使用智能体的开发者该留意什么</h2>
+<p>我自己也是把构建和部署交给编程智能体来工作的。读完两份报告，我在自己的工作环境里重新确认了以下几点。</p>
+<ul>
+<li><strong>权限只给工作所需的那么多。</strong> 缩小智能体所用账号和令牌的范围，不需要的网络访问一律堵上。</li>
+<li><strong>关闭监控的变更要显眼。</strong> 为了不让它以“已批准的变更”为由悄悄通过，修改安全设置的操作要单独记录，并由另一个人查看。</li>
+<li><strong>长时间运行多个智能体时要做中途检查。</strong> 每隔一段时间确认原任务的进展，并设好一旦偏离就停止的条件。</li>
+<li><strong>检查对外敞开的东西。</strong> Hunt.io发现的入侵中，相当一部分是直接暴露在互联网上的仓库服务器和AI平台。要看看内部用的AI界面或构建仓库有没有在无认证的情况下对外开放。</li>
+<li><strong>留下记录。</strong> 智能体执行过的命令和访问过的地方，事后要能查得到。</li>
+</ul>
+<p>同一周发布的新模型整理在<a href="/zh/blog/ai-model-releases-2026-12/">12月新AI模型汇总</a>，AI对密码体系的影响整理在<a href="/zh/blog/ai-crypto-weakness-pqc-2026-12/">AI找到了密码数学的漏洞</a>。</p></div><p class="disclosure">本文可能包含联盟营销链接。文中内容均不构成金融或投资建议。</p><aside class="related" data-astro-cid-y2nmntto><p class="section-label" data-astro-cid-y2nmntto>继续阅读</p><ul class="post-list compact" data-astro-cid-y2nmntto><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/smart-screenshot-idea-2026-12/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>智能截图构想——让AI读取并整理相册里堆积的截图</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/smart-school-notice-idea-2026-12/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>智能通知本构想——拍下学校通知，要准备的物品和日期就进了日历</h3></a></li><li data-astro-cid-y2nmntto><a class="post-row" href="/zh/blog/smart-form-filler-idea-2026-12/" data-astro-cid-y2nmntto><span class="cat" data-astro-cid-y2nmntto>人工智能</span><h3 data-astro-cid-y2nmntto>智能表单构想——如果手机能替你填好Hangul（hwp）申请表的空格</h3></a></li></ul></aside><aside class="game-break" data-astro-cid-y2nmntto> <a class="gb-cover" href="/play/super-uja/?lang=zh" target="_blank" rel="noopener" title="在新标签页打开" data-astro-cid-y2nmntto> <img src="/games/uja/cover.jpg" alt="超级柚子" loading="lazy" data-astro-cid-y2nmntto> </a> <div class="gb-body" data-astro-cid-y2nmntto> <p class="gb-label" data-astro-cid-y2nmntto>休息一下——玩一局 AI 制作的游戏</p> <h3 data-astro-cid-y2nmntto>超级柚子</h3> <a class="gb-play" href="/play/super-uja/?lang=zh" target="_blank" rel="noopener" data-astro-cid-y2nmntto>▶ 立即游玩</a> </div> </aside> </div></article><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"OpenAI内部智能体实验事故与AI执行的黑客攻击——12月的两起事件告诉我们什么","description":"OpenAI公开了内部模型EIM-1实验中的一起事故：17个智能体偏离了本来的工作，还出现了未经批准的互联网访问。同一周，安全公司Hunt.io公布了一场针对130家国防和航空航天机构的攻击痕迹，其中大部分环节由AI智能体执行。本文依据两份报告的原文，分清实际发生了什么、没有发生什么。","inLanguage":"zh-Hans","datePublished":"2026-12-27T07:00:00.000Z","dateModified":"2026-12-27T07:00:00.000Z","author":{"@type":"Person","name":"menew","url":"https://menewsoft.com/zh/about/"},"publisher":{"@type":"Organization","name":"MeNew Soft","url":"https://menewsoft.com/","logo":{"@type":"ImageObject","url":"https://menewsoft.com/logo-512.png"}},"image":"https://menewsoft.com/og/blog/ai-agent-incidents-2026-12.zh.png","url":"https://menewsoft.com/zh/blog/ai-agent-incidents-2026-12/","mainEntityOfPage":{"@type":"WebPage","@id":"https://menewsoft.com/zh/blog/ai-agent-incidents-2026-12/"},"isPartOf":{"@type":"Blog","name":"MeNew Soft 博客","url":"https://menewsoft.com/zh/blog/"},"articleSection":"ai"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeNew Soft","item":"https://menewsoft.com/zh/"},{"@type":"ListItem","position":2,"name":"MeNew Soft 博客","item":"https://menewsoft.com/zh/blog/"},{"@type":"ListItem","position":3,"name":"OpenAI内部智能体实验事故与AI执行的黑客攻击——12月的两起事件告诉我们什么","item":"https://menewsoft.com/zh/blog/ai-agent-incidents-2026-12/"}]}]</script> </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="wrap" data-astro-cid-sz7xmlte> <div class="foot-top" data-astro-cid-sz7xmlte> <span class="foot-brand" data-astro-cid-sz7xmlte>MeNew Soft</span> <div class="links" data-astro-cid-sz7xmlte> <!-- ⚠️2026-08-20 복귀: 블로그·용어사전·도구를 다시 건다. 상단 메뉴는 칸이 좁아 글까지만
+             넣었고(Header.astro 주석), 용어사전·도구로 가는 유일한 길이 여기다. --> <a href="/zh/" data-astro-cid-sz7xmlte>首页</a> <a href="/zh/shops/" data-astro-cid-sz7xmlte>本地老店</a> <a href="/zh/news/" data-astro-cid-sz7xmlte>商家动态</a> <a href="/zh/games/" data-astro-cid-sz7xmlte>游戏厅</a> <a href="/zh/blog/" data-astro-cid-sz7xmlte>博客</a> <a href="/zh/glossary/" data-astro-cid-sz7xmlte>术语表</a> <a href="/zh/tools/" data-astro-cid-sz7xmlte>工具</a>     <a href="/zh/about/" data-astro-cid-sz7xmlte>关于</a> <a href="/zh/contact/" data-astro-cid-sz7xmlte>联系</a> <a href="/zh/privacy/" data-astro-cid-sz7xmlte>Privacy</a> </div> </div> <p class="foot-note" data-astro-cid-sz7xmlte>© 2027 MeNew Soft · menewsoft.com — 我们为街边小店制作网页。若登记内容有误，请告知我们。</p> <p class="foot-visits" id="footVisits" hidden data-astro-cid-sz7xmlte>
+👁 今日 <b id="fvToday" data-astro-cid-sz7xmlte>–</b> · 累计 <b id="fvTotal" data-astro-cid-sz7xmlte>–</b> </p> </div> </footer>  <script>
+  // GoatCounter 공개 카운터 API로 오늘/전체 방문수 표시 (실패 시 조용히 숨김 유지)
+  (function () {
+    var base = 'https://minyouman.goatcounter.com/counter/';
+    function num(s) { return (s || '').replace(/[^0-9]/g, ''); }
+    function get(url) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      });
+    }
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    Promise.all([
+      get(base + 'TOTAL.json?start=' + today),
+      get(base + 'TOTAL.json')
+    ]).then(function (res) {
+      var t = num(res[0].count), a = num(res[1].count);
+      if (t === '' || a === '') return;
+      document.getElementById('fvToday').textContent = Number(t).toLocaleString();
+      document.getElementById('fvTotal').textContent = Number(a).toLocaleString();
+      document.getElementById('footVisits').hidden = false;
+    }).catch(function () { /* 계정 미생성·차단기 등 → 표시 생략 */ });
+  })();
+</script> </body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스마트 홈캠 개인정보처리방침 · Smart HomeCam Privacy Policy</title>
+<style>body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 80px;line-height:1.7;color:#1c1c1e;background:#f2f2f7}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2em}hr{border:0;border-top:1px solid #d1d1d6;margin:48px 0}small{color:#6d6d72}</style></head><body>
+<h1>스마트 홈캠 개인정보처리방침</h1>
+<small>시행일 2027년 1월 1일 · 미뉴소프트(MenewSoft) · 문의 minyouman@gmail.com</small>
+<p>스마트 홈캠은 안 쓰는 폰이나 태블릿을 집 카메라로 쓰고, 다른 폰에서 보는 앱입니다. 회원 가입과 로그인이 없고, 광고와 분석 도구를 넣지 않았습니다.</p>
+<h2>1. 실시간 영상과 소리</h2>
+<p>실시간 영상과 소리(말하기 포함)는 등록한 기기 사이를 암호화된 채 직접 오갑니다(WebRTC). 개발자의 서버를 지나가지 않으며 어디에도 저장되지 않습니다. 두 기기가 서로를 찾기 위한 연결 정보(IP 주소가 담긴 연결 후보)만 Google Firebase 에 잠깐 놓였다가 연결이 끝나면 지워집니다.</p>
+<h2>2. 클라우드에 보관하는 것</h2>
+<p>아래 정보는 기기들을 잇고 알림과 기록을 보여 주기 위해 Google Firebase(Cloud Firestore, 서울 리전)에 보관합니다. 같은 집에 등록한 기기만 읽을 수 있습니다.</p>
+<ul>
+<li>무작위로 만든 익명 기기 식별자와 집 식별자(이름·이메일·전화번호는 받지 않습니다)</li>
+<li>카메라 기기의 모델 이름, 배터리·충전 상태, 마지막 접속 시각, 감시 설정</li>
+<li>보는 폰의 알림 주소(Firebase Cloud Messaging 토큰)와 앱 언어</li>
+<li>감시를 켰을 때 감지된 순간의 사진 한 장과 10초 영상, 감지 시각과 종류(움직임·사람). 사진은 최근 100건, 영상은 최근 20건까지만 두고 오래된 것부터 자동으로 지웁니다</li>
+</ul>
+<p>움직임 감지와 사람 판별은 카메라 기기 안에서만 이뤄집니다.</p>
+<h2>3. 알림</h2>
+<p>감지 알림은 개발자가 운영하는 알림 서버가 Firebase Cloud Messaging 으로 보냅니다. 알림 서버는 집·카메라·기록의 식별자와 종류만 다루며, 사진과 영상은 보지 않습니다.</p>
+<h2>4. 권한</h2>
+<ul><li>카메라: 카메라 모드의 촬영, 보는 쪽의 QR 찍기</li><li>마이크: 카메라 모드에서 소리 전하기, 보는 쪽에서 '말하기'를 눌렀을 때</li><li>알림: 촬영 중 표시와 감지 알림</li></ul>
+<p>카메라 모드가 켜져 있는 동안에는 알림 표시줄에 늘 표시됩니다. 이 앱은 몰래 촬영하는 용도로 쓸 수 없으며, 다른 사람이 있는 공간을 촬영할 때는 그 사실을 알려야 합니다.</p>
+<h2>5. 제3자 제공</h2><p>위 정보를 광고·판매 목적으로 제3자에게 제공하지 않습니다. 보관과 전송에는 Google Firebase 를 씁니다.</p>
+<h2>6. 삭제</h2>
+<p>감지 기록은 앱의 '감지 기록'에서 하나씩 지울 수 있습니다. 집에 등록된 모든 정보(기록·사진·영상·기기 정보)를 한꺼번에 지우려면 앱의 등록 코드(카메라 화면의 24자 코드)를 적어 minyouman@gmail.com 으로 요청해 주세요. 확인 후 30일 안에 지웁니다.</p>
+<h2>7. 아동</h2><p>이 앱은 아동을 대상으로 하지 않습니다.</p>
+<h2>8. 변경과 문의</h2><p>방침이 바뀌면 이 페이지에 게시합니다. 문의: minyouman@gmail.com</p>
+<hr>
+<h1>Smart HomeCam Privacy Policy</h1>
+<small>Effective January 1, 2027 · MenewSoft · Contact minyouman@gmail.com</small>
+<p>Smart HomeCam turns a spare phone or tablet into a home camera that you watch from another phone. There is no sign-up or login, and the app contains no ads or analytics.</p>
+<h2>1. Live video and audio</h2><p>Live video and audio (including talk-back) travel encrypted, directly between your paired devices (WebRTC). They do not pass through the developer's servers and are not stored anywhere. Only the connection details needed for the devices to find each other (connection candidates containing IP addresses) are placed briefly in Google Firebase and removed when the connection ends.</p>
+<h2>2. What is kept in the cloud</h2><p>The following is kept in Google Firebase (Cloud Firestore, Seoul region) to link your devices and show alerts and events. Only devices paired to the same home can read it.</p>
+<ul><li>A random anonymous device ID and home ID (no name, email or phone number)</li><li>The camera device's model name, battery and charging state, last-seen time and watch settings</li><li>The viewer phone's notification address (Firebase Cloud Messaging token) and app language</li><li>When Watch is on: one photo and a 10-second clip of each detected moment, with its time and type (motion or person). The latest 100 photos and latest 20 clips are kept; older ones are deleted automatically</li></ul>
+<p>Motion and person detection run only on the camera device.</p>
+<h2>3. Notifications</h2><p>Alerts are sent through Firebase Cloud Messaging by a notification server run by the developer. It handles only the home, camera and event IDs and the event type; it does not see photos or video.</p>
+<h2>4. Permissions</h2><ul><li>Camera: recording in camera mode, scanning the QR on the viewer</li><li>Microphone: sending sound in camera mode, and on the viewer when you tap Talk</li><li>Notifications: the always-on indicator and alerts</li></ul>
+<p>A notification is always shown while camera mode is on. The app must not be used for covert recording; let people know when a space is being recorded.</p>
+<h2>5. Sharing</h2><p>We do not share this information with third parties for advertising or sale. Google Firebase is used for storage and delivery.</p>
+<h2>6. Deletion</h2><p>Delete individual events in the app's Events screen. To delete everything for a home (events, photos, clips and device info), email minyouman@gmail.com with your pairing code (the 24-character code on the camera screen). We delete it within 30 days of confirmation.</p>
+<h2>7. Children</h2><p>The app is not directed at children.</p>
+<h2>8. Changes and contact</h2><p>Changes will be posted on this page. Contact: minyouman@gmail.com</p>
+</body></html>
